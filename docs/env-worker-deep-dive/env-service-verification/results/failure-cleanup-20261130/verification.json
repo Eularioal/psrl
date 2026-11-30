@@ -1,0 +1,15 @@
+{
+  "base_commit": "2cfdfcd88d9c9d97884a30cfe531d3e34c001d89",
+  "scope": "CPU production control flow with distributed resources substituted, no GPU or training job",
+  "staged_source_sha256": {
+    "psrl/trainer/main_ppo.py": "b267b449ad9596ec01e1ad604bf81b61e9534bf580febae9c3f8cb19b35f6366",
+    "psrl/utils/cleanup.py": "b04b360bf5e5c8062903659e89ac6ab2a84613aed50a828d69ed62b7dbeedf46",
+    "tests/trainer/test_failure_cleanup.py": "833c8cc91dc31c8347ae137341ca2133f859df4e9bf3c288212cb6493507eec0"
+  },
+  "tests": {
+    "cleanup_cases": 11,
+    "config_cli": "timeout at 120 seconds",
+    "diagnostic": "20-second import stack sample, not proof of full timeout cause"
+  },
+  "physical_release_verified": false
+}

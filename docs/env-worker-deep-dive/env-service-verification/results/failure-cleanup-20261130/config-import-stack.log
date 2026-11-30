@@ -1,0 +1,101 @@
+Timeout (0:00:20)!
+Thread 0x00007f702c527740 (most recent call first):
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/pathlib.py", line 840 in stat
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/pathlib.py", line 860 in exists
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/importlib/metadata/__init__.py", line 498 in <lambda>
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/importlib/metadata/__init__.py", line 498 in skip_missing_files
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/importlib/metadata/_functools.py", line 102 in wrapper
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/importlib/metadata/__init__.py", line 500 in files
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/importlib/metadata/__init__.py", line 959 in _top_level_inferred
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/importlib/metadata/__init__.py", line 947 in packages_distributions
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/transformers/utils/import_utils.py", line 47 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/transformers/utils/generic.py", line 38 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/transformers/utils/auto_docstring.py", line 32 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/transformers/utils/__init__.py", line 22 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1310 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/transformers/dependency_versions_check.py", line 16 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1415 in _handle_fromlist
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/transformers/__init__.py", line 30 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/apdcephfs_zwfy10/share_303541817/lhy/psrl/third_party/verl/verl/utils/torch_functional.py", line 29 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/apdcephfs_zwfy10/share_303541817/lhy/psrl/third_party/verl/verl/protocol.py", line 40 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/apdcephfs_zwfy10/share_303541817/lhy/psrl/third_party/verl/verl/__init__.py", line 21 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1387 in _gcd_import
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1310 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1387 in _gcd_import
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1310 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1387 in _gcd_import
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/importlib/__init__.py", line 90 in import_module
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/importlib/resources/_common.py", line 82 in _
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/functools.py", line 912 in wrapper
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/importlib/resources/_common.py", line 56 in files
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/importlib/resources/_common.py", line 46 in wrapper
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/hydra/_internal/core_plugins/importlib_resources_config_source.py", line 71 in is_group
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/hydra/_internal/config_repository.py", line 134 in _find_object_source
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/hydra/_internal/config_repository.py", line 105 in group_exists
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/hydra/_internal/config_repository.py", line 353 in group_exists
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/hydra/_internal/defaults_list.py", line 74 in __init__
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/hydra/_internal/defaults_list.py", line 744 in create_defaults_list
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/hydra/_internal/config_loader_impl.py", line 253 in _load_configuration_impl
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/hydra/_internal/config_loader_impl.py", line 142 in load_configuration
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/hydra/_internal/hydra.py", line 594 in compose_config
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/hydra/_internal/hydra.py", line 195 in show_cfg
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/hydra/_internal/utils.py", line 405 in <lambda>
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/hydra/_internal/utils.py", line 220 in run_and_report
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/hydra/_internal/utils.py", line 404 in _run_hydra
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/site-packages/hydra/main.py", line 94 in decorated_main
+  File "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/psrl/trainer/main_ppo.py", line 476 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 229 in run_module
+  File "<stdin>", line 6 in <module>

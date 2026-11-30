@@ -9,6 +9,7 @@ from omegaconf import OmegaConf
 from ray.util.scheduling_strategies import NodeAffinitySchedulingStrategy
 
 from psrl.trainer.constants_ppo import get_ppo_ray_runtime_env
+from psrl.utils.cleanup import cleanup_scope, close_replay_buffer
 
 psrl_logger = logging.getLogger(__file__)
 psrl_logger.setLevel(os.getenv("PSRL_LOGGING_LEVEL", "WARN"))
@@ -135,58 +136,60 @@ def run_ppo(config, task_runner_class=None) -> None:
     """
     from verl.utils.device import is_cuda_available
 
-    if not ray.is_initialized():
-        default_runtime_env = get_ppo_ray_runtime_env()
-        ray_init_kwargs = config.ray_kwargs.get("ray_init", {})
-        runtime_env_kwargs = OmegaConf.to_container(OmegaConf.create(ray_init_kwargs.get("runtime_env", {})))
+    with cleanup_scope() as cleanup:
+        cleanup("Ray client", ray.shutdown)
+        if not ray.is_initialized():
+            default_runtime_env = get_ppo_ray_runtime_env()
+            ray_init_kwargs = config.ray_kwargs.get("ray_init", {})
+            runtime_env_kwargs = OmegaConf.to_container(OmegaConf.create(ray_init_kwargs.get("runtime_env", {})))
 
-        if config.transfer_queue.enable:
-            # Add runtime environment variables for transfer queue
-            runtime_env_vars = runtime_env_kwargs.get("env_vars", {})
-            runtime_env_vars["TRANSFER_QUEUE_ENABLE"] = "1"
-            runtime_env_kwargs["env_vars"] = runtime_env_vars
+            if config.transfer_queue.enable:
+                # Add runtime environment variables for transfer queue
+                runtime_env_vars = runtime_env_kwargs.get("env_vars", {})
+                runtime_env_vars["TRANSFER_QUEUE_ENABLE"] = "1"
+                runtime_env_kwargs["env_vars"] = runtime_env_vars
 
-        runtime_env = OmegaConf.merge(default_runtime_env, runtime_env_kwargs)
-        ray_init_kwargs = OmegaConf.create({**ray_init_kwargs, "runtime_env": runtime_env})
-        psrl_logger.info(f"ray init kwargs: {ray_init_kwargs}")
-        ray.init(**OmegaConf.to_container(ray_init_kwargs))
+            runtime_env = OmegaConf.merge(default_runtime_env, runtime_env_kwargs)
+            ray_init_kwargs = OmegaConf.create({**ray_init_kwargs, "runtime_env": runtime_env})
+            psrl_logger.info(f"ray init kwargs: {ray_init_kwargs}")
+            ray.init(**OmegaConf.to_container(ray_init_kwargs))
 
-    # NOTE(claude): Keep the handle list alive for the entire job lifetime so Ray
-    # does not garbage-collect the reservation actors before the job finishes.
-    _slot_reservers = _reserve_excess_nodes(config)
+        # NOTE(claude): Keep the handle list alive for the entire job lifetime so Ray
+        # does not garbage-collect the reservation actors before the job finishes.
+        _slot_reservers = _reserve_excess_nodes(config)
 
-    if task_runner_class is None:
-        task_runner_class = ray.remote(num_cpus=1)(TaskRunner)  # please make sure main_task is not scheduled on head
+        if task_runner_class is None:
+            # Keep the main task off the head node through deployment configuration.
+            task_runner_class = ray.remote(num_cpus=1)(TaskRunner)
 
-    # Subprocesses must join this job's cluster even when its temporary directory is isolated.
-    runner_runtime_env = {"env_vars": {"RAY_ADDRESS": ray.get_runtime_context().gcs_address}}
+        # Subprocesses must join this job's cluster even when its temporary directory is isolated.
+        runner_runtime_env = {"env_vars": {"RAY_ADDRESS": ray.get_runtime_context().gcs_address}}
 
-    # Create a remote instance of the TaskRunner class, and
-    # Execute the `run` method of the TaskRunner instance remotely and wait for it to complete
-    if (
-        is_cuda_available
-        and config.global_profiler.tool == "nsys"
-        and config.global_profiler.get("steps") is not None
-        and len(config.global_profiler.get("steps", [])) > 0
-    ):
-        from verl.utils.import_utils import is_nvtx_available
+        # Create a remote instance of the TaskRunner class, and
+        # Execute the `run` method of the TaskRunner instance remotely and wait for it to complete
+        if (
+            is_cuda_available
+            and config.global_profiler.tool == "nsys"
+            and config.global_profiler.get("steps") is not None
+            and len(config.global_profiler.get("steps", [])) > 0
+        ):
+            from verl.utils.import_utils import is_nvtx_available
 
-        assert is_nvtx_available(), "nvtx is not available in CUDA platform. Please 'pip3 install nvtx'"
-        nsight_options = OmegaConf.to_container(
-            config.global_profiler.global_tool_config.nsys.controller_nsight_options
-        )
-        runner_runtime_env["nsight"] = nsight_options
-        runner = task_runner_class.options(runtime_env=runner_runtime_env).remote()
-    else:
-        runner = task_runner_class.options(runtime_env=runner_runtime_env).remote()
-    ray.get(runner.run.remote(config))
-    ray.shutdown()
+            assert is_nvtx_available(), "nvtx is not available in CUDA platform. Please 'pip3 install nvtx'"
+            nsight_options = OmegaConf.to_container(
+                config.global_profiler.global_tool_config.nsys.controller_nsight_options
+            )
+            runner_runtime_env["nsight"] = nsight_options
+            runner = task_runner_class.options(runtime_env=runner_runtime_env).remote()
+        else:
+            runner = task_runner_class.options(runtime_env=runner_runtime_env).remote()
+        ray.get(runner.run.remote(config))
 
-    # [Optional] get the path of the timeline trace file from the configuration, default to None
-    # This file is used for performance analysis
-    timeline_json_file = config.ray_kwargs.get("timeline_json_file", None)
-    if timeline_json_file:
-        ray.timeline(filename=timeline_json_file)
+        # [Optional] get the path of the timeline trace file from the configuration, default to None
+        # This file is used for performance analysis
+        timeline_json_file = config.ray_kwargs.get("timeline_json_file", None)
+        if timeline_json_file:
+            ray.timeline(filename=timeline_json_file)
 
 
 @ray.remote(num_cpus=1)
@@ -408,24 +411,24 @@ class TaskRunner:
 
         from concurrent.futures import ThreadPoolExecutor
 
-        # Overlap tq.init (network/storage I/O, ~38s) with add_workers (Python imports, ~79s)
-        # since they have no shared dependencies. This reduces total from ~117s to ~79s.
-        with ThreadPoolExecutor(max_workers=1) as executor:
-            tq_future = executor.submit(tq.init, config.transfer_queue)
-            self.add_actor_rollout_worker(config)
-            self.add_critic_worker(config)
-            self.add_ref_policy_worker(config)
+        with cleanup_scope() as cleanup:
+            cleanup("TransferQueue", tq.close)
+            # Overlap tq.init (network/storage I/O, ~38s) with add_workers (Python imports, ~79s)
+            # since they have no shared dependencies. This reduces total from ~117s to ~79s.
+            with ThreadPoolExecutor(max_workers=1) as executor:
+                tq_future = executor.submit(tq.init, config.transfer_queue)
+                self.add_actor_rollout_worker(config)
+                self.add_critic_worker(config)
+                self.add_ref_policy_worker(config)
 
-            # AGENT(VERL): PSRL use reward model worker.
-            self.add_reward_model_worker(config)
+                # AGENT(VERL): PSRL use reward model worker.
+                self.add_reward_model_worker(config)
 
-            # NOTE(linsh): Add a dummy worker so Ray does not classify fused workers as asynchronous.
-            self.add_dummy_worker(config)
+                # NOTE(linsh): Add a dummy worker so Ray does not classify fused workers as asynchronous.
+                self.add_dummy_worker(config)
 
-            tq_future.result()
+                tq_future.result()
 
-        trainer = None
-        try:
             resource_pool_manager = self.init_resource_pool_mgr(config)
 
             # NOTE(linsh): Lazily import `PSRL_RayPPOTrainer` here to avoid implicit `ray.init()`
@@ -438,15 +441,12 @@ class TaskRunner:
                 role_worker_mapping=self.role_worker_mapping,
                 resource_pool_manager=resource_pool_manager,
             )
+            cleanup("Replay buffer", lambda: close_replay_buffer(trainer))
+            cleanup("Env service", trainer.stop_env_service)
             # Initialize the workers of the trainer.
             trainer.init_workers()
             # Start the training process.
             trainer.fit()
-        finally:
-            if trainer:
-                trainer.stop_env_service()
-                trainer.replay_buffer.close()
-            tq.close()
 
 
 if __name__ == "__main__":

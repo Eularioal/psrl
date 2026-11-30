@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /apdcephfs_zwfy10_303541817/share_303541817/lw/psrl
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.14.2, hydra-core-1.3.4
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 11 items
+
+tests/trainer/test_failure_cleanup.py ...........                        [100%]
+
+============================== slowest durations ===============================
+0.01s call     tests/trainer/test_failure_cleanup.py::test_task_runner_cleans_all_created_resources[fit]
+0.01s call     tests/trainer/test_failure_cleanup.py::test_task_runner_cleans_all_created_resources[registration]
+0.01s call     tests/trainer/test_failure_cleanup.py::test_task_runner_cleans_all_created_resources[cleanup]
+
+(30 durations < 0.005s hidden.  Use -vv to show these durations.)
+============================== 11 passed in 0.11s ==============================
