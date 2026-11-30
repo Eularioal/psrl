@@ -17,15 +17,15 @@ def child(path, mode):
     with open(path, "r+b") as stream:
         with mmap.mmap(stream.fileno(), 32768) as view:
             copied = stream.read(1)
-            print("Before: copied={}, mapped={}.".format(copied[0], view[0]), flush=True)
+            print(f"Before: copied={copied[0]}, mapped={view[0]}.", flush=True)
             if mode == "unlink":
                 # Diagram C1: Removing a name preserves the open file object.
                 os.unlink(path)
-                print("After unlink: mapped={}.".format(view[0]), flush=True)
+                print(f"After unlink: mapped={view[0]}.", flush=True)
             else:
                 # Diagram C2: Truncation removes the backing data.
                 os.ftruncate(stream.fileno(), 0)
-                print("After truncate: copied={}.".format(copied[0]), flush=True)
+                print(f"After truncate: copied={copied[0]}.", flush=True)
                 print("Reading the mapping now.", flush=True)
                 print(view[0], flush=True)
 
@@ -44,12 +44,12 @@ def main():
                 text=True,
                 timeout=5,
             )
-            print("Case: {}.".format(mode))
+            print(f"Case: {mode}.")
             print(result.stdout, end="")
-            print("Return code: {}.".format(result.returncode))
+            print(f"Return code: {result.returncode}.")
             expected = 0 if mode == "unlink" else -signal.SIGBUS
             if result.returncode != expected:
-                raise RuntimeError("Unexpected result: {}.".format(result.stderr))
+                raise RuntimeError(f"Unexpected result: {result.stderr}.")
 
 
 if __name__ == "__main__":

@@ -100,13 +100,13 @@ def test_gpu_inference_runs_on_the_assigned_device(monkeypatch):
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", _first_visible_gpu_index())
 
     probe_script = (
-        "python -c \""
+        'python -c "'
         "import torch; "
         "ok = torch.cuda.is_available(); "
         "x = torch.randn(1024, 1024, device='cuda') if ok else None; "
         "y = float((x @ x).sum()) if ok else 0.0; "
         "print(f'GPU_PROBE_RESULT cuda_ok={ok} matmul_sum={y:.2f}')"
-        "\""
+        '"'
     )
 
     async def scenario() -> None:
@@ -133,8 +133,7 @@ def test_two_gpu_sandboxes_never_share_a_device(monkeypatch):
     Regression guard for `_allocate_gpu_indices`'s exclusivity contract, but through
     the real Docker path instead of the pure-Python check in `test_worker.py`.
 
-    Requires at least 2 GPUs to be meaningful; skips itself otherwise so single-GPU
-    CI hosts do not fail spuriously.
+    Requires at least two GPUs. It skips on single-GPU CI hosts.
     """
     visible = os.environ.get("CUDA_VISIBLE_DEVICES", "").strip()
     indices = [p for p in visible.split(",") if p.strip()] if visible else ["0"]

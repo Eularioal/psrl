@@ -10,7 +10,7 @@ exercises the *real, deployed* fix directly:
 
 `GpuDeviceGate` is the module wired into `../runner.py`'s `run_harbor_episode`
 (Gate A): before this change, every GPU episode always mounted the literal
-static device from `gpu-compose-override.yaml`; now each episode calls
+static device from `gpu-compose-override.yaml`. Each episode now calls
 `GpuDeviceGate.acquire()` first, which hands out one *physical* device index
 exclusively (backed by `SlotManager`'s `fcntl` file locks -- see
 `psrl/utils/concurrency/gpu_device_gate.py`) and blocks until one is free,
@@ -60,9 +60,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-# This file lives at <repo_root>/examples/sciaccel_rl/diagnostics/gate_a_after.py;
-# <repo_root> is what needs to be on sys.path for `import psrl...` to resolve,
-# same as how the rest of examples/sciaccel_rl/ resolves that import.
+# Add the repository root to the import path so this script can run directly.
 REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
@@ -114,7 +112,10 @@ async def gated_episode(
     allocated = await gate.acquire()
     assert allocated is not None, "no GPU devices discovered -- set PSRL_SCIACCEL_GPU_DEVICES for this demo"
     start = time.monotonic()
-    print(f"  t={start - t0:6.2f}  BEGIN  episode={episode:<3} device={allocated.device}  (Gate A slot {allocated.index})")
+    print(
+        f"  t={start - t0:6.2f}  BEGIN  episode={episode:<3} device={allocated.device}"
+        f"  (Gate A slot {allocated.index})"
+    )
     interval = Interval(episode=episode, device=allocated.device, start=start)
     intervals.append(interval)
     try:
@@ -128,10 +129,7 @@ async def gated_episode(
 async def run_single_process(args: argparse.Namespace, jobs_dir: str) -> int:
     devices = discover_gpu_devices()
     print(f"Discovered {len(devices)} GPU device(s) for this demo: {devices}")
-    print(
-        f"Scenario: max_concurrent_episodes={args.max_concurrent_episodes}, "
-        f"num_episodes={args.num_episodes}"
-    )
+    print(f"Scenario: max_concurrent_episodes={args.max_concurrent_episodes}, num_episodes={args.num_episodes}")
     print("(Gate A active: each GPU episode reserves one physical device exclusively via GpuDeviceGate.)")
 
     gate = GpuDeviceGate(jobs_dir=jobs_dir)
@@ -159,12 +157,15 @@ async def run_single_process(args: argparse.Namespace, jobs_dir: str) -> int:
 
 
 def _worker_process(
-    worker_id: int, episodes_per_worker: int, hold_seconds: float, jobs_dir: str, repo_root: str, result_queue: multiprocessing.Queue
+    worker_id: int,
+    episodes_per_worker: int,
+    hold_seconds: float,
+    jobs_dir: str,
+    repo_root: str,
+    result_queue: multiprocessing.Queue,
 ) -> None:
     """Runs in its own OS process -- mirrors one independent AgentLoopWorker process."""
-    # Re-import inside the child: multiprocessing's "spawn" start method does not
-    # inherit the parent's already-imported modules, so this exercises a fully
-    # independent `import psrl...` in each process, same as real deployment.
+    # Import the gate in each spawned process to mirror separate worker imports.
     if repo_root not in sys.path:
         sys.path.insert(0, repo_root)
     from psrl.utils.concurrency.gpu_device_gate import GpuDeviceGate as _Gate
@@ -239,12 +240,22 @@ def run_cross_process(args: argparse.Namespace, jobs_dir: str) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--max-concurrent-episodes", type=int, default=4, help="Single-process mode only.")
-    parser.add_argument("--num-episodes", type=int, default=6, help="Total episodes (single-process) or per-worker (cross-process).")
+    parser.add_argument(
+        "--num-episodes", type=int, default=6, help="Total episodes (single-process) or per-worker (cross-process)."
+    )
     parser.add_argument("--hold-seconds", type=float, default=1.0)
     parser.add_argument("--num-gpus", type=int, default=3, help="Fake device count when no real GPU is present.")
-    parser.add_argument("--cross-process", action="store_true", help="Use real OS subprocesses instead of asyncio tasks.")
-    parser.add_argument("--num-workers", type=int, default=4, help="Cross-process mode only: number of worker processes.")
-    parser.add_argument("--jobs-dir", default="/tmp/sciaccel_gate_a_after_demo", help="SlotManager lock directory (shared across processes).")
+    parser.add_argument(
+        "--cross-process", action="store_true", help="Use real OS subprocesses instead of asyncio tasks."
+    )
+    parser.add_argument(
+        "--num-workers", type=int, default=4, help="Cross-process mode only: number of worker processes."
+    )
+    parser.add_argument(
+        "--jobs-dir",
+        default="/tmp/sciaccel_gate_a_after_demo",
+        help="SlotManager lock directory (shared across processes).",
+    )
     args = parser.parse_args()
 
     if args.num_gpus > 0:

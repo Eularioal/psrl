@@ -2,16 +2,15 @@
 
 import json
 import os
-from pathlib import Path
 import shutil
 import tempfile
+from pathlib import Path
 
 
 def snapshot(path: Path) -> dict:
     """Read filesystem identity and metadata through `stat`."""
     value = path.stat()
-    return {"device": value.st_dev, "inode": value.st_ino,
-            "links": value.st_nlink, "bytes": value.st_size}
+    return {"device": value.st_dev, "inode": value.st_ino, "links": value.st_nlink, "bytes": value.st_size}
 
 
 def run() -> dict:
@@ -41,7 +40,8 @@ def run() -> dict:
             alias.unlink()
             value = os.fstat(handle.fileno())
             result["no_names_but_open"] = {
-                "inode": value.st_ino, "links": value.st_nlink,
+                "inode": value.st_ino,
+                "links": value.st_nlink,
                 "read": handle.read().decode(),
                 "names_exist": renamed.exists() or alias.exists(),
             }

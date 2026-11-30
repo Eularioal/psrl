@@ -4,8 +4,8 @@ import argparse
 import datetime
 import json
 import os
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 
 def command(argv: list[str]) -> dict:
@@ -31,8 +31,7 @@ def task_evidence(tid: str) -> dict:
     """Inspect thread state without sending a signal."""
     task = Path("/proc") / tid
     raw = read_text(task / "stat")
-    result = {"tid": int(tid), "stat": raw, "stack": read_text(task / "stack"),
-              "wchan": read_text(task / "wchan")}
+    result = {"tid": int(tid), "stat": raw, "stack": read_text(task / "stack"), "wchan": read_text(task / "wchan")}
     if ")" in raw:
         fields = raw.rsplit(")", 1)[1].split()
         result["state"] = fields[0]
@@ -63,21 +62,40 @@ def main() -> None:
     result["pid1_name"] = read_text(Path("/proc/1/comm")).strip()
     result["disk"] = command(["df", "-h", "/var/lib/docker"])
     result["inodes"] = command(["df", "-i", "/var/lib/docker"])
-    result["docker_ping"] = command([
-        "curl", "--silent", "--show-error", "--max-time", "3", "--unix-socket",
-        "/var/run/docker.sock", "http://localhost/_ping",
-    ])
+    result["docker_ping"] = command(
+        [
+            "curl",
+            "--silent",
+            "--show-error",
+            "--max-time",
+            "3",
+            "--unix-socket",
+            "/var/run/docker.sock",
+            "http://localhost/_ping",
+        ]
+    )
     log = Path("/var/log/dockerd_r2.log")
     if log.exists():
         lines = read_text(log).splitlines()
-        terms = ("Starting up", "started new containerd process", "using prior storage driver",
-                 "Loading containers", "Processing signal", "API listen", "Daemon has completed")
+        terms = (
+            "Starting up",
+            "started new containerd process",
+            "using prior storage driver",
+            "Loading containers",
+            "Processing signal",
+            "API listen",
+            "Daemon has completed",
+        )
         result["daemon_log_events"] = [line for line in lines if any(term in line for term in terms)]
     kernel = command(["dmesg", "--ctime"])
     lines = kernel.get("stdout", "").splitlines()
-    result["kernel_log"] = {"first": lines[:1], "last": lines[-1:],
-                            "daemon_mentions": [line for line in lines if "dockerd" in line or "containerd" in line],
-                            "stderr": kernel.get("stderr", ""), "timeout": kernel.get("timeout_seconds")}
+    result["kernel_log"] = {
+        "first": lines[:1],
+        "last": lines[-1:],
+        "daemon_mentions": [line for line in lines if "dockerd" in line or "containerd" in line],
+        "stderr": kernel.get("stderr", ""),
+        "timeout": kernel.get("timeout_seconds"),
+    }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(f"Saved {len(result['threads'])} thread snapshots to {args.output}.")

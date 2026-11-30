@@ -2,7 +2,7 @@
 """
 BEFORE: reproduce the SciAccel GPU device contention bug (no Gate A).
 
-This is the "before" half of a before/after pair; the "after" half is
+This is the "before" half of a before/after pair. The "after" half is
 `gate_a_after.py` in this same directory, which imports the real fix
 (`psrl.utils.concurrency.gpu_device_gate.GpuDeviceGate`, wired into
 `../runner.py`'s `run_harbor_episode`) and shows the identical scenario with
@@ -77,7 +77,9 @@ class Interval:
     end: float = field(default=-1.0)
 
 
-async def run_episode_in_process(episode: int, device: str, hold_seconds: float, intervals: list[Interval], t0: float) -> None:
+async def run_episode_in_process(
+    episode: int, device: str, hold_seconds: float, intervals: list[Interval], t0: float
+) -> None:
     start = time.monotonic()
     print(f"  t={start - t0:6.2f}  BEGIN  episode={episode:<3} device={device}")
     interval = Interval(episode=episode, device=device, start=start)
@@ -87,7 +89,9 @@ async def run_episode_in_process(episode: int, device: str, hold_seconds: float,
     print(f"  t={interval.end - t0:6.2f}  END    episode={episode:<3} device={device}")
 
 
-async def run_episode_in_docker(episode: int, device: str, hold_seconds: float, intervals: list[Interval], t0: float) -> None:
+async def run_episode_in_docker(
+    episode: int, device: str, hold_seconds: float, intervals: list[Interval], t0: float
+) -> None:
     """Real `docker run --device <device>` holding the device for `hold_seconds`."""
     name = f"sciaccel-gate-a-before-{episode}-{uuid.uuid4().hex[:8]}"
     start = time.monotonic()
