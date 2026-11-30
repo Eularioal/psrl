@@ -324,3 +324,6 @@ python docs/env-worker-deep-dive/env-service-verification/scripts/partition_matr
 - [plot_vision_startup_audit.py](plot_vision_startup_audit.py) 从本地十步分段审计生成初始化对照图。需要 Matplotlib 和中文字体，输出位于 experiments 的 vision-startup-audit PNG／SVG。
 
 - [draw_vision_timing.py](draw_vision_timing.py)：激活项目环境后运行 `python docs/env-worker-deep-dive/env-service-verification/scripts/draw_vision_timing.py`，生成 experiments 下的 `vision-phase-timing.png` 与 SVG。复用同目录 Docker 绘图辅助函数，需 Matplotlib 和 DroidSansFallback 字体。图示为教学数字，不启动实验。
+
+- [partition_budget.py](partition_budget.py)：八卡入口使用的纯 CPU 期限校验与报告，读取冻结 agent 的静态命令期限，风险只预警，不自动改配置。
+- [draw_partition_budget.py](draw_partition_budget.py)：激活项目环境后运行 `python docs/env-worker-deep-dive/env-service-verification/scripts/draw_partition_budget.py`，生成 experiments 下的 `partition-budget-preflight.png` 与 SVG。依赖同目录绘图辅助函数、Matplotlib 和 DroidSansFallback 字体，不启动实验。

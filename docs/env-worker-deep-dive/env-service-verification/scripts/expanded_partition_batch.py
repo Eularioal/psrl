@@ -15,6 +15,7 @@ from analyze_handover_overlap import handovers
 from analyze_integrated_partition import analyze
 from capacity_validation_pipeline import save
 from episode_partition_followup import replace_once
+from partition_budget import budget_report, validate_deadlines
 from partition_followup import run_prepared, verify_release
 
 GPU_INDICES = range(8)
@@ -125,6 +126,7 @@ def set_vision_protocol(runtime, agent):
 
 def prepare(args):
     """Freeze one workload and identical implementation for the selected arms."""
+    validate_deadlines(arm_s=args.arm_timeout_s, episode_s=args.episode_timeout_s, gpu_wait_s=args.gpu_wait_timeout_s)
     import pandas as pd
 
     reference = args.reference.resolve()
@@ -135,6 +137,14 @@ def prepare(args):
     manifest = json.loads((reference / "source-manifest.json").read_text())
     if any(digest(reference / "source" / name) != expected for name, expected in manifest.items()):
         raise ValueError("The frozen reference has changed.")
+    preflight = budget_report(
+        arm_s=args.arm_timeout_s, episode_s=args.episode_timeout_s, gpu_wait_s=args.gpu_wait_timeout_s,
+        command_s=design["limits"]["command_s"],
+        agent_source=(reference / "source/integrated_partition_agent.py").read_text(),
+        groups=args.groups, steps=args.steps,
+    )
+    for warning in preflight["warnings"]:
+        print(f"Budget preflight: {warning}", flush=True)
     model_dirs = (args.model,) if args.bench_family == "vision" else (args.model, args.env_model)
     for model_dir in model_dirs:
         path = model_dir / "config.json"
@@ -142,6 +152,7 @@ def prepare(args):
             raise FileNotFoundError(path)
 
     args.output.mkdir(parents=True, exist_ok=False)
+    save(args.output / "budget-preflight.json", preflight)
     runtime = args.output / "frozen"
     shutil.copytree(reference / "source", runtime, ignore=shutil.ignore_patterns("__pycache__", "outputs"))
     runner = runtime / "integrated_partition_training.py"
@@ -316,6 +327,7 @@ def prepare(args):
         "tasks_sha256": digest(tasks),
         "arm_budget_s": args.arm_timeout_s,
         "limits": limits,
+        "budget_preflight": preflight,
     }
     save(args.output / "protocol.json", protocol)
     for name in args.arms:

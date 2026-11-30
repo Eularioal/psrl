@@ -95,3 +95,5 @@
 - [历史审阅：低负载配对与GateAB设计](11-历史审阅_低负载配对与GateAB设计.md)
 
 [视觉任务计时修复图](vision-phase-timing.png)解释准备、计算、保存的计时边界，SVG 同名保存。正文与验证边界见[工程审查](../knowledge/01-架构与执行/06-工程审查_待修复问题与优先级.md#下一轮对照前的工程优先级)，生成方法见[脚本入口](../env-service-verification/scripts/README.md)。
+
+[期限预检图](partition-budget-preflight.png)用配置上限情景区分错误拒绝与风险预警，SVG 同名保存。实现与 14 项 CPU 验证见[工程审查](../knowledge/01-架构与执行/06-工程审查_待修复问题与优先级.md#下一轮对照前的工程优先级)，图示不代表新的训练实验。
