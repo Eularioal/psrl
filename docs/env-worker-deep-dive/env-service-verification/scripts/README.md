@@ -21,11 +21,20 @@
 
 ## 文件与子目录
 
+- [guarded_partition_queue.py](guarded_partition_queue.py) 为已冻结的八卡对照提供有界空闲轮询、成功组跳过和中断留证。先准备包含节点GPU UUID、等待预算、独立Docker准备与清理命令的配置，再运行 `python guarded_partition_queue.py --config <配置JSON>`。在结果根目录创建 `STOP` 文件可请求退出。运行前确认配置中的冻结协议、完成量、模型和数据，不能用此脚本替代平台GPU配额。具体机制和本轮边界见[共同修复验证](../../experiments/13-扩展对照_八卡单批次与多负载回放.md#初始化为什么更久与怎样缩短)。
+
+- [plot_ps_host_memory.py](plot_ps_host_memory.py) 绘制当前单机PS所在位置、CPU文件缓存与权重张量、GPU显存及在线同步路径。运行`python -I docs/env-worker-deep-dive/env-service-verification/scripts/plot_ps_host_memory.py`输出`experiments/ps-host-memory.png`和SVG，不使用GPU。
+
+- [plot_startup_walkthrough.py](plot_startup_walkthrough.py) 生成五个初始化阶段、总图和修改回顾共七张PNG／SVG，以及七页`psrl-startup-visual-guide.pdf`。在仓库根目录执行`python -I docs/env-worker-deep-dive/env-service-verification/scripts/plot_startup_walkthrough.py`，不使用GPU。正文见[初始化图解](../../experiments/13-扩展对照_八卡单批次与多负载回放.md#初始化为什么更久与怎样缩短)。
+
+- [plot_startup_weight_terms.py](plot_startup_weight_terms.py) 绘制检查点、参数服务、训练与推理GPU之间的初始权重流向，解释广播完成与初始拉取的区别。执行`python -I docs/env-worker-deep-dive/env-service-verification/scripts/plot_startup_weight_terms.py`输出PNG与SVG，不使用GPU。
+
 - [audit_gpu_control_startup.py](audit_gpu_control_startup.py) 读取视觉两步的历史启动事件，保存日志证据并生成初始化分段和重叠准备图。执行`python -I docs/env-worker-deep-dive/env-service-verification/scripts/audit_gpu_control_startup.py`，已有证据可离线重绘，不启动训练。
 - [probe_gpu_control_startup.py](probe_gpu_control_startup.py) 在独立Ray中检验真实服务类句柄的导入成本与准备阶段的准入阻塞。需项目依赖、`CUDA_VISIBLE_DEVICES=""`、两颗CPU、零GPU、外层480秒时限及独立`--output`。其中权重准备使用30秒教学等待，不能当作真实PSRL提速。
 
 - [verify_container_lookup.py](verify_container_lookup.py)：在本机 Docker 创建一个无 GPU 的有界容器，验证直接 API 与 Compose ID 一致、重建与停止后的身份变化，并采集自建查询的 strace。需要项目环境、已有镜像与 strace；参数、预算和结果见[查询修复](../../knowledge/01-架构与执行/06-工程审查_待修复问题与优先级.md#容器查询修复与-trace-能回答的问题)。
 - [draw_container_lookup.py](draw_container_lookup.py)：从 `container-query-20261126/result.json` 绘制查询耗时与 trace 边界。在仓库根目录运行 `python docs/env-worker-deep-dive/env-service-verification/scripts/draw_container_lookup.py`，生成 experiments 下的 `container-lookup-trace.png` 与 SVG；需要 Matplotlib 和 DroidSansFallback 字体，不启动实验。
+- [draw_docker_mechanisms.py](draw_docker_mechanisms.py)：为[容器后端第 0 节](../../knowledge/01-架构与执行/03-容器后端_EnvWorker与Harbor统一实现.md#0-docker-基础一次会话怎样找到并使用容器)绘制 Docker 对象、查询路径、状态生命周期与普通网站及子网池耗尽的九张教学图。激活项目环境后，在仓库根目录运行 `python -I docs/env-worker-deep-dive/env-service-verification/scripts/draw_docker_mechanisms.py`，生成 experiments 下的 `docker-objects-explained`、`docker-lookup-paths-explained`、`docker-state-lifetimes-explained`、`docker-web-roles`、`docker-web-network`、`docker-build-volume`、`docker-readiness-timeline`、`docker-network-admission`、`docker-subnet-capacity` PNG与SVG。仅生成新增网络图可加`--network-failure`；依赖 Matplotlib 和 DroidSansFallback 字体，不启动容器或训练。
 
 - [plot_reservation_dependency.py](plot_reservation_dependency.py) 绘制[自适应持卡研究切口](../../milestones/05-调度研究_研究全景与证据详解.md#论文还缺什么自适应持卡的研究切口)中的固定两批教学时间线。在仓库根目录运行 `python -I docs/env-worker-deep-dive/env-service-verification/scripts/plot_reservation_dependency.py`，生成 experiments 下的 `reservation-batch-dependency.png` 与 SVG；需要 Matplotlib 和 DroidSansFallback 字体，不使用 GPU，也不把教学数字作为实测结果。
 
@@ -34,6 +43,7 @@
 - [build_env_scheduling_report.py](build_env_scheduling_report.py) 从[研究报告正文](../../experiments/12-研究报告_PSRL环境GPU调度的设计与评估.md)和现有彩图生成 A4 PDF。使用安装了 Markdown、WeasyPrint 和中文字体的文档环境，在仓库根目录运行 `python -I docs/env-worker-deep-dive/env-service-verification/scripts/build_env_scheduling_report.py`。可用 `--font` 指定中文 TrueType 字体。生成文件位于 experiments 目录。
 - 八卡对照默认每组运行三个策略各 2 个 PSRL step，长档显式传入 `--steps 10` 并采用同档预算。`--arms` 用于单组补测。每组收尾后写入 `comparison.json`，包含逐步用时、累计时间和设备策略核验。 [expanded_partition_batch.py](expanded_partition_batch.py) · [八卡两档与单组补测协议](../../experiments/13-扩展对照_八卡单批次与多负载回放.md#单批次补测与十步对照)
 - [replay_partition_batches.py](replay_partition_batches.py) 用已完成的轨迹日志回放不同卡数、推理服务时间与工具耗时。每个随机种子向三种策略提供相同的阶段耗时。在项目环境运行 `--help` 查看三个实测输入入口和 JSON 输出路径。
+- [replay_vision_traces.py](replay_vision_traces.py) 使用两组已完成的视觉轨迹做配对回放并检查容量变化。传入包含协议和结果的 `--case` 目录以及 `--output` JSON 路径。`--figure` 可同时生成 PNG 和 SVG。在仓库根目录用 `PYTHONPATH="$PWD" python docs/env-worker-deep-dive/env-service-verification/scripts/replay_vision_traces.py --help` 查看参数。[运行结果与使用范围](../../experiments/13-扩展对照_八卡单批次与多负载回放.md#真实视觉轨迹的容量回放)
 - [plot_partition_diversity.py](plot_partition_diversity.py) 从 `replay_partition_batches.py --suite diverse` 的 JSON 绘制 Episode 静态、Command 静态和动态组的耗时对照。
 - [partition_vision_worker.py](partition_vision_worker.py) 由八卡实验启动器冻结进 MLGym 场景，复用分类与图像描述任务的 CUDA 训练和独立评分。
 - [plot_expanded_partition_batch.py](plot_expanded_partition_batch.py) 审计两个实机组的完成量、持卡模式和释放状态，从实机与回放结果分别生成彩图。
@@ -308,3 +318,7 @@ python docs/env-worker-deep-dive/env-service-verification/scripts/partition_matr
 
 - [startup_partition_followup.py](startup_partition_followup.py)：接收 `--reference <已完成的 elastic 组目录> --output <新目录> --repo <仓库>`，只覆盖已审计的启动入口和启动器，保留两步工作量、command 调度、720 秒轨迹期限及数据。独立组预算 2700 秒、初始化 1200 秒、一次尝试，自动核对快照、退出和物理释放。不实现排空期间的并行准入。
 - [plot_partition_overlap.py](plot_partition_overlap.py)：生成 `partition-overlap-proposal.png/.svg`，解释模型退出时按已确认余量逐步接纳环境命令的设计提案。运行 `python -I docs/env-worker-deep-dive/env-service-verification/scripts/plot_partition_overlap.py`，只绘制教学数据，不启动 GPU 工作。
+
+- [十步完成结果图](plot_completed_long.py)：读取两场景三组原始计时，生成[初始化、训练与完整用时分解图](../../experiments/partition-long-completed.png)。
+
+- [plot_vision_startup_audit.py](plot_vision_startup_audit.py) 从本地十步分段审计生成初始化对照图。需要 Matplotlib 和中文字体，输出位于 experiments 的 vision-startup-audit PNG／SVG。

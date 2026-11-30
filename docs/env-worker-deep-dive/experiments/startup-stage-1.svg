@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="403.2pt" viewBox="0 0 576 403.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-26T15:41:05.924823</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 403.2
+L 576 403.2
+L 576 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 24.48 90.72
+L 73.44 90.72
+Q 78.48 90.72 78.48 95.76
+L 78.48 139.68
+Q 78.48 144.72 73.44 144.72
+L 24.48 144.72
+Q 19.44 144.72 19.44 139.68
+L 19.44 95.76
+Q 19.44 90.72 24.48 90.72
+z
+" clip-path="url(#pabaa93e84e)" style="fill: #d8e7f5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 92.16 90.72
+L 141.12 90.72
+Q 146.16 90.72 146.16 95.76
+L 146.16 139.68
+Q 146.16 144.72 141.12 144.72
+L 92.16 144.72
+Q 87.12 144.72 87.12 139.68
+L 87.12 95.76
+Q 87.12 90.72 92.16 90.72
+z
+" clip-path="url(#pabaa93e84e)" style="fill: #d8e7f5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 159.84 90.72
+L 208.8 90.72
+Q 213.84 90.72 213.84 95.76
+L 213.84 139.68
+Q 213.84 144.72 208.8 144.72
+L 159.84 144.72
+Q 154.8 144.72 154.8 139.68
+L 154.8 95.76
+Q 154.8 90.72 159.84 90.72
+z
+" clip-path="url(#pabaa93e84e)" style="fill: #e5def3; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 227.52 90.72
+L 276.48 90.72
+Q 281.52 90.72 281.52 95.76
+L 281.52 139.68
+Q 281.52 144.72 276.48 144.72
+L 227.52 144.72
+Q 222.48 144.72 222.48 139.68
+L 222.48 95.76
+Q 222.48 90.72 227.52 90.72
+z
+" clip-path="url(#pabaa93e84e)" style="fill: #e5def3; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 295.2 90.72
+L 344.16 90.72
+Q 349.2 90.72 349.2 95.76
+L 349.2 139.68
+Q 349.2 144.72 344.16 144.72
+L 295.2 144.72
+Q 290.16 144.72 290.16 139.68
+L 290.16 95.76
+Q 290.16 90.72 295.2 90.72
+z
+" clip-path="url(#pabaa93e84e)" style="fill: #e5def3; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 362.88 90.72
+L 411.84 90.72
+Q 416.88 90.72 416.88 95.76
+L 416.88 139.68
+Q 416.88 144.72 411.84 144.72
+L 362.88 144.72
+Q 357.84 144.72 357.84 139.68
+L 357.84 95.76
+Q 357.84 90.72 362.88 90.72
+z
+" clip-path="url(#pabaa93e84e)" style="fill: #d9ece2; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 430.56 90.72
+L 479.52 90.72
+Q 484.56 90.72 484.56 95.76
+L 484.56 139.68
+Q 484.56 144.72 479.52 144.72
+L 430.56 144.72
+Q 425.52 144.72 425.52 139.68
+L 425.52 95.76
+Q 425.52 90.72 430.56 90.72
+z
+" clip-path="url(#pabaa93e84e)" style="fill: #d9ece2; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 498.24 90.72
+L 547.2 90.72
+Q 552.24 90.72 552.24 95.76
+L 552.24 139.68
+Q 552.24 144.72 547.2 144.72
+L 498.24 144.72
+Q 493.2 144.72 493.2 139.68
+L 493.2 95.76
+Q 493.2 90.72 498.24 90.72
+z
+" clip-path="url(#pabaa93e84e)" style="fill: #d9ece2; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 23.04 162
+L 552.96 162
+Q 558 162 558 167.04
+L 558 206.64
+Q 558 211.68 552.96 211.68
+L 23.04 211.68
+Q 18 211.68 18 206.64
+L 18 167.04
+Q 18 162 23.04 162
+z
+" clip-path="url(#pabaa93e84e)" style="fill: #edf0f4; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 288 214.399951
+Q 288 225.719876 288 235.02734
+" clip-path="url(#pabaa93e84e)" style="fill: none; stroke: #657b91; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 291.2 228.62734
+L 288 235.02734
+L 284.8 228.62734
+z
+" clip-path="url(#pabaa93e84e)" style="fill: #657b91; stroke: #657b91; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 23.04 252.72
+L 252.72 252.72
+Q 257.76 252.72 257.76 257.76
+L 257.76 313.92
+Q 257.76 318.96 252.72 318.96
+L 23.04 318.96
+Q 18 318.96 18 313.92
+L 18 257.76
+Q 18 252.72 23.04 252.72
+z
+" clip-path="url(#pabaa93e84e)" style="fill: #d8e7f5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 322.56 252.72
+L 552.96 252.72
+Q 558 252.72 558 257.76
+L 558 313.92
+Q 558 318.96 552.96 318.96
+L 322.56 318.96
+Q 317.52 318.96 317.52 313.92
+L 317.52 257.76
+Q 317.52 252.72 322.56 252.72
+z
+" clip-path="url(#pabaa93e84e)" style="fill: #d8e7f5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 260.480391 284.4
+Q 287.2808 284.4 312.068749 284.4
+" clip-path="url(#pabaa93e84e)" style="fill: none; stroke: #657b91; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 305.668749 281.2
+L 312.068749 284.4
+L 305.668749 287.6
+z
+" clip-path="url(#pabaa93e84e)" style="fill: #657b91; stroke: #657b91; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 23.04 354.96
+L 552.96 354.96
+Q 558 354.96 558 360
+L 558 382.32
+Q 558 387.36 552.96 387.36
+L 23.04 387.36
+Q 18 387.36 18 382.32
+L 18 360
+Q 18 354.96 23.04 354.96
+z
+" clip-path="url(#pabaa93e84e)" style="fill: #d9ece2; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 25.2 274.32
+L 250.56 274.32
+" clip-path="url(#pabaa93e84e)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 324.72 274.32
+L 550.8 274.32
+" clip-path="url(#pabaa93e84e)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 17px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="18" y="27.920859" transform="rotate(-0 18 27.920859)">① 检查机器，再启动训练主程序</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="18" y="49.54875" transform="rotate(-0 18 49.54875)">同一场景：8张GPU，任务A还没有开始。检查通过后才往下走。</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 14px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="21.6" y="78.206875" transform="rotate(-0 21.6 78.206875)">预定资源：2张训练卡＋3张推理卡＋3张环境卡</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="48.96" y="110.005313" transform="rotate(-0 48.96 110.005313)">训练</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="48.96" y="130.598203" transform="rotate(-0 48.96 130.598203)">查占用</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="116.64" y="110.005313" transform="rotate(-0 116.64 110.005313)">训练</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="116.64" y="130.598203" transform="rotate(-0 116.64 130.598203)">查占用</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="184.32" y="110.005313" transform="rotate(-0 184.32 110.005313)">推理</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="184.32" y="130.598203" transform="rotate(-0 184.32 130.598203)">查占用</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="252" y="110.005313" transform="rotate(-0 252 110.005313)">推理</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="252" y="130.598203" transform="rotate(-0 252 130.598203)">查占用</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="319.68" y="110.005313" transform="rotate(-0 319.68 110.005313)">推理</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="319.68" y="130.598203" transform="rotate(-0 319.68 130.598203)">查占用</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="387.36" y="110.02875" transform="rotate(-0 387.36 110.02875)">环境</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="387.36" y="130.598203" transform="rotate(-0 387.36 130.598203)">查占用</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="455.04" y="110.02875" transform="rotate(-0 455.04 110.02875)">环境</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="455.04" y="130.598203" transform="rotate(-0 455.04 130.598203)">查占用</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="522.72" y="110.02875" transform="rotate(-0 522.72 110.02875)">环境</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="522.72" y="130.598203" transform="rotate(-0 522.72 130.598203)">查占用</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="28.8" y="181.623203" transform="rotate(-0 28.8 181.623203)">还要检查：Docker能响应　｜　代码和依赖路径正确　｜　配置能解析</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="28.8" y="200.74875" transform="rotate(-0 28.8 200.74875)">Docker负责运行环境工具。此时先探活，还没有执行任务A的工具。</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="288" y="218.798203" transform="rotate(-0 288 218.798203)">检查通过</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="26.64" y="268.717812" transform="rotate(-0 26.64 268.717812)">Ray：帮助多个程序协作</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="26.64" y="294.372187" transform="rotate(-0 26.64 294.372187)">准备启动进程、在进程间传消息</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="326.16" y="268.692422" transform="rotate(-0 326.16 268.692422)">训练主程序：driver</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="326.16" y="294.34875" transform="rotate(-0 326.16 294.34875)">读取配置，发起这次PSRL作业</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="287.28" y="277.478203" transform="rotate(-0 287.28 277.478203)">连接</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="28.8" y="374.292188" transform="rotate(-0 28.8 374.292188)">本段终点：训练主程序已启动。还没有完成模型准备或策略训练。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pabaa93e84e">
+   <rect x="0" y="0" width="576" height="403.2"/>
+  </clipPath>
+ </defs>
+</svg>

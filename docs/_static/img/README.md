@@ -18,6 +18,7 @@
 
 - [论文原图与调度教学图集](literature-reviews/README.md)：作者原图、中文读图正文、来源清单与教学示意
 - [全文档彩图：布局、时间线、曲线与阅读地图](document-figures/README.md)
+- [NIXL六图：权重位置、登记、完成与共卡等待](nixl/README.md)，含PNG、SVG、绘图脚本及可分享的六页PDF
 - [PSRL_arch.svg](document-figures/explained-PSRL_arch-4d2b637.svg)
 - [PSRL_character.png](PSRL_character.png)
 - [PSRL_logo.png](PSRL_logo.png)

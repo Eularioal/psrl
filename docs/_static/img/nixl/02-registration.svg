@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="417.6pt" viewBox="0 0 576 417.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-26T16:15:30.959796</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 417.6
+L 576 417.6
+L 576 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 17.28 66.24
+L 264.96 66.24
+L 264.96 164.88
+L 17.28 164.88
+z
+" clip-path="url(#p56e1e4db96)" style="fill: #e5f0fb; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 27.36 98.64
+L 138.96 98.64
+L 138.96 129.6
+L 27.36 129.6
+z
+" clip-path="url(#p56e1e4db96)" style="fill: #bed9ed; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 141.84 98.64
+L 253.44 98.64
+L 253.44 129.6
+L 141.84 129.6
+z
+" clip-path="url(#p56e1e4db96)" style="fill: #a8d9c1; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 311.04 66.24
+L 558.72 66.24
+L 558.72 164.88
+L 311.04 164.88
+z
+" clip-path="url(#p56e1e4db96)" style="fill: #efe7f7; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 321.12 98.64
+L 432.72 98.64
+L 432.72 129.6
+L 321.12 129.6
+z
+" clip-path="url(#p56e1e4db96)" style="fill: #e6e0ef; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 435.6 98.64
+L 547.2 98.64
+L 547.2 129.6
+L 435.6 129.6
+z
+" clip-path="url(#p56e1e4db96)" style="fill: #e6e0ef; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 17.28 221.04
+L 264.96 221.04
+L 264.96 268.56
+L 17.28 268.56
+z
+" clip-path="url(#p56e1e4db96)" style="fill: #fff0d9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 311.04 221.04
+L 558.72 221.04
+L 558.72 268.56
+L 311.04 268.56
+z
+" clip-path="url(#p56e1e4db96)" style="fill: #fff0d9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 268.40127 245.52
+Q 288.001093 245.52 305.364848 245.52
+" clip-path="url(#p56e1e4db96)" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #c47721; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 299.364848 242.52
+L 305.364848 245.52
+L 299.364848 248.52
+z
+" clip-path="url(#p56e1e4db96)" style="fill: #c47721; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #c47721; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 17.28 282.96
+L 558.72 282.96
+L 558.72 352.08
+L 17.28 352.08
+z
+" clip-path="url(#p56e1e4db96)" style="fill: #e0f2e9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 28.8 320.4
+L 129.6 320.4
+L 129.6 343.44
+L 28.8 343.44
+z
+" clip-path="url(#p56e1e4db96)" style="fill: #a8d9c1; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 134.476919 331.92
+Q 275.038353 331.92 412.245685 331.92
+" clip-path="url(#p56e1e4db96)" style="fill: none; stroke: #367dc0; stroke-width: 3; stroke-linecap: round"/>
+    <path d="M 406.245685 328.92
+L 412.245685 331.92
+L 406.245685 334.92
+z
+" clip-path="url(#p56e1e4db96)" style="fill: #367dc0; stroke: #367dc0; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 423.36 320.4
+L 544.32 320.4
+L 544.32 343.44
+L 423.36 343.44
+z
+" clip-path="url(#p56e1e4db96)" style="fill: #a8d9c1; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="26.690547" transform="rotate(-0 17.28 26.690547)">2  先登记内存，再搬数据：登记时没有复制权重</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="48.045" transform="rotate(-0 17.28 48.045)">教学场景：从PS的4 GB权重中，拉取第2个2 GB分片到vLLM。</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="27.36" y="86.726484" transform="rotate(-0 27.36 86.726484)">PS：已分配CPU缓冲区</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="83.16" y="118.051641" transform="rotate(-0 83.16 118.051641)">分片0 · 2 GB</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="197.64" y="118.051641" transform="rotate(-0 197.64 118.051641)">分片1 · 2 GB</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="27.36" y="153.3525" transform="rotate(-0 27.36 153.3525)">起点＋长度＋内存类型 / 设备号</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="321.12" y="86.726484" transform="rotate(-0 321.12 86.726484)">vLLM：已分配GPU缓冲区</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="376.92" y="118.094609" transform="rotate(-0 376.92 118.094609)">原有内容</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="491.4" y="118.094609" transform="rotate(-0 491.4 118.094609)">原有内容</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="321.12" y="153.3525" transform="rotate(-0 321.12 153.3525)">起点＋长度＋内存类型 / 设备号</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="187.307031" transform="rotate(-0 17.28 187.307031)">① 登记 register_memory</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="207.188437" transform="rotate(-0 17.28 207.188437)">把上述范围交给传输后端，建立访问这些字节所需的信息。</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="28.8" y="241.239375" transform="rotate(-0 28.8 241.239375)">PS的连接与已登记区域信息</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="28.8" y="259.209375" transform="rotate(-0 28.8 259.209375)">② 交换 metadata（小份元数据）</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="322.56" y="240.682734" transform="rotate(-0 322.56 240.682734)">vLLM知道去哪里、按什么范围读</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="322.56" y="259.402734" transform="rotate(-0 322.56 259.402734)">收到信息时，权重仍未搬过来</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="28.8" y="303.243359" transform="rotate(-0 28.8 303.243359)">③ 发起READ：PS起点＋2 GB，长度2 GB → 本地目标范围</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="79.2" y="335.851641" transform="rotate(-0 79.2 335.851641)">PS分片1</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="273.6" y="324.353125" transform="rotate(-0 273.6 324.353125)">此时才搬2 GB真实数据</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="483.84" y="335.851641" transform="rotate(-0 483.84 335.851641)">vLLM目标</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="377.89875" transform="rotate(-0 17.28 377.89875)">READ＝本进程拉取对方数据。WRITE＝本进程推送数据给对方。</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #526679" x="17.28" y="405.369375" transform="rotate(-0 17.28 405.369375)">登记可复用，但睡眠唤醒后实际内存可能已换过。地址相同也可能必须重新登记。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p56e1e4db96">
+   <rect x="0" y="0" width="576" height="417.6"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -170,6 +170,12 @@ VS Code 的 `${process}` 表示进程名，`${sequence}` 表示程序提供的�
 
 用户执行 `/title app-name thread-title` 后反馈侧边栏仍显示 `bash`。随后用同版 CLI、隔离存储和独立伪终端做有界验证，初始标题为 `codex`，执行 `/title app-name project-name` 后捕获到 OSC 0 标题 `codex | lw`。没有发送模型请求，测试进程及私有临时存储已清理。这证明同版 CLI 在测试路径能发送标题更新，不证明用户客户端已经收到该事件，也不能把测试中新会话的项目标题当作用户聊天标题恢复成功。
 
+#### CodeBuddy 集成终端里的 codex 标签
+
+2026-11-29 核对 CLI `0.172.0`。会话列表和状态库都能读回这条会话的保存名称，前台进程报告 `TERM_PROGRAM=codebuddy`。同版 CLI 在隔离终端中曾显示项目名 `lw`，用户看到的 `codex` 与终端采用进程名的行为一致。CodeBuddy 客户端的有效标签设置和标题事件仍需在实际窗口验证。
+
+个人配置没有显式设置 `tui.terminal_title`。本机 `codex doctor` 报告的默认项是 `activity, project-name`，同版本 TUI 源码的默认数组还包含 `thread-name`。诊断输出用于核对配置，实际标签需要看 CLI 在该窗口发出的标题以及编辑器最终选用的字段。[Codex 0.172.0 标题源码](https://github.com/openai/codex/blob/rust-v0.172.0/codex-rs/tui/src/chatwidget/status_surfaces.rs#L23)
+
 #### 怎样确认和调整
 
 在受影响的 Codex 对话输入框执行下面的命令，不是在 Bash 中执行：
@@ -180,7 +186,7 @@ VS Code 的 `${process}` 表示进程名，`${sequence}` 表示程序提供的�
 
 它要求本次会话的终端标题包含应用名与聊天名称。如果标签立即恢复，说明会话名可读，程序重新发送标题这条路径有效，问题集中在标题选择或重连恢复。如果没有变化，检查 VS Code 的用户、远程和工作区设置中，`terminal.integrated.tabs.title` 的有效值是否选择了 `${process}` 或被其他标题覆盖。
 
-希望显示程序提供的标题时，VS Code 可配置：
+在 VS Code 中，可将标签模板设为以下值。CodeBuddy 用户可先在当前 IDE 的设置中搜索同名选项，确认客户端提供该选项后再设置。
 
 ```json
 "terminal.integrated.tabs.title": "${sequence}"

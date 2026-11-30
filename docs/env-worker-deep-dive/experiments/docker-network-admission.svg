@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="403.2pt" viewBox="0 0 576 403.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T23:59:52.971661</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 403.2
+L 576 403.2
+L 576 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 23.76 64.08
+L 552.24 64.08
+Q 558 64.08 558 69.84
+L 558 113.04
+Q 558 118.8 552.24 118.8
+L 23.76 118.8
+Q 18 118.8 18 113.04
+L 18 69.84
+Q 18 64.08 23.76 64.08
+z
+" clip-path="url(#p5bbadbe448)" style="fill: #fff0df; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 147.6 120.79916
+Q 147.6 131.039303 147.6 139.378789
+" clip-path="url(#p5bbadbe448)" style="fill: none; stroke: #486981; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 150.6 133.378789
+L 147.6 139.378789
+L 144.6 133.378789
+z
+" clip-path="url(#p5bbadbe448)" style="fill: #486981; stroke: #486981; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 23.76 143.28
+L 271.44 143.28
+Q 277.2 143.28 277.2 149.04
+L 277.2 293.04
+Q 277.2 298.8 271.44 298.8
+L 23.76 298.8
+Q 18 298.8 18 293.04
+L 18 149.04
+Q 18 143.28 23.76 143.28
+z
+" clip-path="url(#p5bbadbe448)" style="fill: #f6f9fb; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 33.84 174.24
+L 261.36 174.24
+Q 267.12 174.24 267.12 180
+L 267.12 215.28
+Q 267.12 221.04 261.36 221.04
+L 33.84 221.04
+Q 28.08 221.04 28.08 215.28
+L 28.08 180
+Q 28.08 174.24 33.84 174.24
+z
+" clip-path="url(#p5bbadbe448)" style="fill: #e6f1fa; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 33.84 230.4
+L 261.36 230.4
+Q 267.12 230.4 267.12 236.16
+L 267.12 278.64
+Q 267.12 284.4 261.36 284.4
+L 33.84 284.4
+Q 28.08 284.4 28.08 278.64
+L 28.08 236.16
+Q 28.08 230.4 33.84 230.4
+z
+" clip-path="url(#p5bbadbe448)" style="fill: #e2f3e9; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 428.4 120.79916
+Q 428.4 131.039303 428.4 139.378789
+" clip-path="url(#p5bbadbe448)" style="fill: none; stroke: #486981; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 431.4 133.378789
+L 428.4 139.378789
+L 425.4 133.378789
+z
+" clip-path="url(#p5bbadbe448)" style="fill: #486981; stroke: #486981; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 304.56 143.28
+L 552.24 143.28
+Q 558 143.28 558 149.04
+L 558 293.04
+Q 558 298.8 552.24 298.8
+L 304.56 298.8
+Q 298.8 298.8 298.8 293.04
+L 298.8 149.04
+Q 298.8 143.28 304.56 143.28
+z
+" clip-path="url(#p5bbadbe448)" style="fill: #f6f9fb; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 314.64 174.24
+L 542.16 174.24
+Q 547.92 174.24 547.92 180
+L 547.92 215.28
+Q 547.92 221.04 542.16 221.04
+L 314.64 221.04
+Q 308.88 221.04 308.88 215.28
+L 308.88 180
+Q 308.88 174.24 314.64 174.24
+z
+" clip-path="url(#p5bbadbe448)" style="fill: #e6f1fa; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 314.64 230.4
+L 542.16 230.4
+Q 547.92 230.4 547.92 236.16
+L 547.92 278.64
+Q 547.92 284.4 542.16 284.4
+L 314.64 284.4
+Q 308.88 284.4 308.88 278.64
+L 308.88 236.16
+Q 308.88 230.4 314.64 230.4
+z
+" clip-path="url(#p5bbadbe448)" style="fill: #e2f3e9; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 23.76 313.2
+L 271.44 313.2
+Q 277.2 313.2 277.2 318.96
+L 277.2 375.84
+Q 277.2 381.6 271.44 381.6
+L 23.76 381.6
+Q 18 381.6 18 375.84
+L 18 318.96
+Q 18 313.2 23.76 313.2
+z
+" clip-path="url(#p5bbadbe448)" style="fill: #fde5e1; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 304.56 313.2
+L 552.24 313.2
+Q 558 313.2 558 318.96
+L 558 375.84
+Q 558 381.6 552.24 381.6
+L 304.56 381.6
+Q 298.8 381.6 298.8 375.84
+L 298.8 318.96
+Q 298.8 313.2 304.56 313.2
+z
+" clip-path="url(#p5bbadbe448)" style="fill: #edf0f3; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 17px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="17.28" y="27.476953" transform="rotate(-0 17.28 27.476953)">⑧ 显存空闲，为什么会话仍无法执行 GPU 命令？</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="17.28" y="48.539688" transform="rotate(-0 17.28 48.539688)">本次部署结构：每个会话有独立 Compose 项目与网络；下图以 A、B 为例。</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="26.64" y="84.591875" transform="rotate(-0 26.64 84.591875)">Docker 子网池：先给每个项目划出一段地址</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="26.64" y="106.341563" transform="rotate(-0 26.64 106.341563)">A 分到一个子网；B 要另一段，不能与 A 或已有路由重叠。</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="26.64" y="163.842656" transform="rotate(-0 26.64 163.842656)">会话 A：独立项目 / 子网 A</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="36.72" y="193.837812" transform="rotate(-0 36.72 193.837812)">main：运行任务的 Python 进程</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="36.72" y="212.588437" transform="rotate(-0 36.72 212.588437)">准备好容器后，才可能执行评分命令</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="36.72" y="250.962656" transform="rotate(-0 36.72 250.962656)">网络 sidecar：执行访问规则</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; fill: #193348" transform="translate(36.72 263.524219)">main 与它共享网络命名空间</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; fill: #193348" transform="translate(36.72 281.383594)">no-network 限制访问，仍需创建网络</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="307.44" y="163.842656" transform="rotate(-0 307.44 163.842656)">会话 B：独立项目 / 子网 B</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="317.52" y="193.837812" transform="rotate(-0 317.52 193.837812)">main：运行任务的 Python 进程</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="317.52" y="212.588437" transform="rotate(-0 317.52 212.588437)">准备好容器后，才可能执行评分命令</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="317.52" y="250.962656" transform="rotate(-0 317.52 250.962656)">网络 sidecar：执行访问规则</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; fill: #193348" transform="translate(317.52 263.524219)">main 与它共享网络命名空间</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; fill: #193348" transform="translate(317.52 281.383594)">no-network 限制访问，仍需创建网络</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="26.64" y="333.686484" transform="rotate(-0 26.64 333.686484)">失败发生在最上面的地址分配</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; fill: #193348" transform="translate(26.64 353.524219)">新网络建不出 → 容器未就绪</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; fill: #193348" transform="translate(26.64 371.571094)">→ 环境 GPU 命令无法开始</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="307.44" y="333.661094" transform="rotate(-0 307.44 333.661094)">GPU 是另一本资源账</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; fill: #193348" transform="translate(307.44 353.289844)">显存有余量，不会增加可分配子网</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; fill: #193348" transform="translate(307.44 371.383594)">逐命令还 GPU，也不会删除会话网络</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5bbadbe448">
+   <rect x="0" y="0" width="576" height="403.2"/>
+  </clipPath>
+ </defs>
+</svg>

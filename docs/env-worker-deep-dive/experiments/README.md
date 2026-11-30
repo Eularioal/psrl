@@ -51,6 +51,8 @@
 
 ## 功能验收与当前机制
 
+本目录还保存[Docker 基础与查询修复](../knowledge/01-架构与执行/03-容器后端_EnvWorker与Harbor统一实现.md#0-docker-基础一次会话怎样找到并使用容器)的九张教学图：`docker-objects-explained`、`docker-lookup-paths-explained`、`docker-state-lifetimes-explained`、`docker-web-roles`、`docker-web-network`、`docker-build-volume`、`docker-readiness-timeline`、`docker-network-admission`、`docker-subnet-capacity`（PNG与SVG）。它们解释机制，不是新增实验；[生成方法](../env-service-verification/scripts/README.md)与绘图脚本一起维护。
+
 | 报告 | 验收范围 |
 |---|---|
 | [GPU任务验收证据](gpu-benchmarks/01-任务验收_结果与证据导航.md) | 按问题定位固定运行；[任务路线图](../milestones/02-Science现状_任务覆盖与接入路线.md)维护当前完整数量与缺口 |
@@ -62,7 +64,7 @@
 
 ## 研究探索
 
-- [八卡单批次与多负载回放](13-扩展对照_八卡单批次与多负载回放.md)汇总八卡十步、高显存 AIME 与视觉混合的 Episode 静态、Command 静态和动态方案对照，以及单组补跑状态。正式协议采用 2 步短档和 10 步长档，并包含[初始化分段与控制连接准备](13-扩展对照_八卡单批次与多负载回放.md#初始化为什么更久与怎样缩短)。
+- [八卡单批次与多负载回放](13-扩展对照_八卡单批次与多负载回放.md)汇总八卡十步、高显存 AIME 与视觉混合的 Episode 静态、Command 静态和动态方案对照，以及单组补跑状态。正式协议采用 2 步短档和 10 步长档，并包含[七页初始化图解PDF](psrl-startup-visual-guide.pdf)及[初始化分段与控制连接准备](13-扩展对照_八卡单批次与多负载回放.md#初始化为什么更久与怎样缩短)。
 - [PSRL 环境 GPU 调度研究报告](12-研究报告_PSRL环境GPU调度的设计与评估.md)按环境池紧张时的收益、容量充足时的代价、静态配置及交接机制组织证据。四个八卡场景合并绘图，统一比较三种策略、训练与完整用时。[图 5 所在章节](12-研究报告_PSRL环境GPU调度的设计与评估.md#56-重叠交接怎样减少等待)用完成相同工作量的两组画出借卡时间线。[附录 A.1](12-研究报告_PSRL环境GPU调度的设计与评估.md#a1-首次超时与完整补跑)记录命令超时的触发位置、已写入的产物和补跑设置。
 - [未知时长下的公共准入试验](../research-proposals/07-并发准入_未知命令时长与反馈调度.md#小实验协议和结果)：六类参考任务、固定旧 runner，简单池化只改善两类返回时间，整批反而更慢。
 - [六类 GPU 任务的运行依赖复用](../research-proposals/08-运行准备_重复准备成本与GPU就绪调度.md)：三组固定旧 runner 配对全部完成，六类代表任务均获益，解释依赖已准备好的条件与首次复制成本。

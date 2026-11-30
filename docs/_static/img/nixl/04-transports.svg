@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="417.6pt" viewBox="0 0 576 417.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-26T16:15:31.311020</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 417.6
+L 576 417.6
+L 576 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 17.28 64.08
+L 558.72 64.08
+L 558.72 102.24
+L 17.28 102.24
+z
+" clip-path="url(#p26e0ca2622)" style="fill: #e5f0fb; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 288 105.679512
+Q 288 112.681679 288 117.447777
+" clip-path="url(#p26e0ca2622)" style="fill: none; stroke: #367dc0; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 291 111.447777
+L 288 117.447777
+L 285 111.447777
+z
+" clip-path="url(#p26e0ca2622)" style="fill: #367dc0; stroke: #367dc0; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 17.28 124.56
+L 558.72 124.56
+L 558.72 161.28
+L 17.28 161.28
+z
+" clip-path="url(#p26e0ca2622)" style="fill: #e0f2e9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 151.92 174.24
+L 241.92 174.24
+L 241.92 210.96
+L 151.92 210.96
+z
+" clip-path="url(#p26e0ca2622)" style="fill: #e5f0fb; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 245.362203 196.56
+Q 346.680332 196.56 445.762394 196.56
+" clip-path="url(#p26e0ca2622)" style="fill: none; stroke: #367dc0; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 439.762394 193.56
+L 445.762394 196.56
+L 439.762394 199.56
+z
+" clip-path="url(#p26e0ca2622)" style="fill: #367dc0; stroke: #367dc0; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 452.16 174.24
+L 558.72 174.24
+L 558.72 210.96
+L 452.16 210.96
+z
+" clip-path="url(#p26e0ca2622)" style="fill: #e5f0fb; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 151.92 230.4
+L 241.92 230.4
+L 241.92 267.12
+L 151.92 267.12
+z
+" clip-path="url(#p26e0ca2622)" style="fill: #efe7f7; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 245.362203 252.72
+Q 346.680332 252.72 445.762394 252.72
+" clip-path="url(#p26e0ca2622)" style="fill: none; stroke: #367dc0; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 439.762394 249.72
+L 445.762394 252.72
+L 439.762394 255.72
+z
+" clip-path="url(#p26e0ca2622)" style="fill: #367dc0; stroke: #367dc0; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 452.16 230.4
+L 558.72 230.4
+L 558.72 267.12
+L 452.16 267.12
+z
+" clip-path="url(#p26e0ca2622)" style="fill: #efe7f7; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 151.92 286.56
+L 241.92 286.56
+L 241.92 323.28
+L 151.92 323.28
+z
+" clip-path="url(#p26e0ca2622)" style="fill: #fff0d9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 245.362203 308.88
+Q 346.680332 308.88 445.762394 308.88
+" clip-path="url(#p26e0ca2622)" style="fill: none; stroke: #367dc0; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 439.762394 305.88
+L 445.762394 308.88
+L 439.762394 311.88
+z
+" clip-path="url(#p26e0ca2622)" style="fill: #367dc0; stroke: #367dc0; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 452.16 286.56
+L 558.72 286.56
+L 558.72 323.28
+L 452.16 323.28
+z
+" clip-path="url(#p26e0ca2622)" style="fill: #fff0d9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="26.790156" transform="rotate(-0 17.28 26.790156)">4  NIXL、UCX、RDMA、NVLink分别在哪一层？</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="48.045" transform="rotate(-0 17.28 48.045)">上层提出搬运请求，下层按内存位置、安装的后端、硬件与配置选择可用路径。</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="288" y="87.497266" transform="rotate(-0 288 87.497266)">应用调用NIXL：读 / 写哪些字节 → 提交任务 → 查询完成状态</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="288" y="147.02875" transform="rotate(-0 288 147.02875)">内存传输可走UCX通信库，再使用下面的实际链路</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="186.967891" transform="rotate(-0 17.28 186.967891)">同机 CPU ↔ GPU</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="197.28" y="196.214609" transform="rotate(-0 197.28 196.214609)">CPU主存</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="346.32" y="185.436094" transform="rotate(-0 346.32 185.436094)">PCIe等主机互连</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="505.44" y="196.214609" transform="rotate(-0 505.44 196.214609)">GPU显存</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="243.127891" transform="rotate(-0 17.28 243.127891)">同机 GPU ↔ GPU</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="197.28" y="252.331641" transform="rotate(-0 197.28 252.331641)">GPU A</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="346.32" y="241.596094" transform="rotate(-0 346.32 241.596094)">可用的P2P / NVLink等</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="505.44" y="252.331641" transform="rotate(-0 505.44 252.331641)">GPU B</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="299.355273" transform="rotate(-0 17.28 299.355273)">跨机器</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="197.28" y="308.534609" transform="rotate(-0 197.28 308.534609)">主存或显存</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="346.32" y="297.734609" transform="rotate(-0 346.32 297.734609)">网卡 → 网络 → 网卡</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="505.44" y="308.534609" transform="rotate(-0 505.44 308.534609)">主存或显存</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 11.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="347.415586" transform="rotate(-0 17.28 347.415586)">RDMA：网卡访问已登记内存，减少CPU参与搬运。需要相应网络与后端支持。</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="368.53875" transform="rotate(-0 17.28 368.53875)">NVLink：GPU互连。NIXL：调用接口。UCX：通信库。它们处于不同层。</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #b7484d" x="17.28" y="388.605" transform="rotate(-0 17.28 388.605)">有NIXL并不保证走RDMA或NVLink，也不保证全程没有临时复制。</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #526679" x="17.28" y="405.389883" transform="rotate(-0 17.28 405.389883)">可用路径示意，未测定本次实验的底层链路。NIXL也有存储后端，此图聚焦PSRL权重内存传输。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p26e0ca2622">
+   <rect x="0" y="0" width="576" height="417.6"/>
+  </clipPath>
+ </defs>
+</svg>

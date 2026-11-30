@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="403.2pt" viewBox="0 0 576 403.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-26T16:06:41.024064</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 403.2
+L 576 403.2
+L 576 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 142.56 100.8
+L 399.84 100.8
+Q 405.6 100.8 405.6 106.56
+L 405.6 136.8
+Q 405.6 142.56 399.84 142.56
+L 142.56 142.56
+Q 136.8 142.56 136.8 136.8
+L 136.8 106.56
+Q 136.8 100.8 142.56 100.8
+z
+" clip-path="url(#p9eebfecb0a)" style="fill: #fff0df; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 411.36 100.8
+L 534.24 100.8
+Q 540 100.8 540 106.56
+L 540 136.8
+Q 540 142.56 534.24 142.56
+L 411.36 142.56
+Q 405.6 142.56 405.6 136.8
+L 405.6 106.56
+Q 405.6 100.8 411.36 100.8
+z
+" clip-path="url(#p9eebfecb0a)" style="fill: #e2f3e9; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 142.56 252
+L 399.84 252
+Q 405.6 252 405.6 257.76
+L 405.6 288
+Q 405.6 293.76 399.84 293.76
+L 142.56 293.76
+Q 136.8 293.76 136.8 288
+L 136.8 257.76
+Q 136.8 252 142.56 252
+z
+" clip-path="url(#p9eebfecb0a)" style="fill: #edf0f3; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 411.36 252
+L 534.24 252
+Q 540 252 540 257.76
+L 540 288
+Q 540 293.76 534.24 293.76
+L 411.36 293.76
+Q 405.6 293.76 405.6 288
+L 405.6 257.76
+Q 405.6 252 411.36 252
+z
+" clip-path="url(#p9eebfecb0a)" style="fill: #e2f3e9; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 136.8 79.92
+L 136.8 294.48
+" clip-path="url(#p9eebfecb0a)" style="fill: none; stroke: #dbe3e9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 170.4 79.92
+L 170.4 294.48
+" clip-path="url(#p9eebfecb0a)" style="fill: none; stroke: #dbe3e9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 271.2 79.92
+L 271.2 294.48
+" clip-path="url(#p9eebfecb0a)" style="fill: none; stroke: #dbe3e9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 405.6 79.92
+L 405.6 294.48
+" clip-path="url(#p9eebfecb0a)" style="fill: none; stroke: #dbe3e9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 540 79.92
+L 540 294.48
+" clip-path="url(#p9eebfecb0a)" style="fill: none; stroke: #dbe3e9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <defs>
+     <path id="m5803a01b2f" d="M 0 4
+C 1.060812 4 2.078319 3.578535 2.828427 2.828427
+C 3.578535 2.078319 4 1.060812 4 0
+C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427
+C 2.078319 -3.578535 1.060812 -4 0 -4
+C -1.060812 -4 -2.078319 -3.578535 -2.828427 -2.828427
+C -3.578535 -2.078319 -4 -1.060812 -4 0
+C -4 1.060812 -3.578535 2.078319 -2.828427 2.828427
+C -2.078319 3.578535 -1.060812 4 0 4
+z
+" style="stroke: #c45148"/>
+    </defs>
+    <g clip-path="url(#p9eebfecb0a)">
+     <use xlink:href="#m5803a01b2f" x="170.4" y="196.56" style="fill: #c45148; stroke: #c45148"/>
+    </g>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 17px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="17.28" y="27.44375" transform="rotate(-0 17.28 27.44375)">⑦ 容器在运行，服务就一定准备好了吗？</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="17.28" y="49.162734" transform="rotate(-0 17.28 49.162734)">教学时间线：数据库初始化需要 8 秒，两种策略使用同一初始条件。</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="131.76" y="70.913125" transform="rotate(-0 131.76 70.913125)">0</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="165.36" y="70.891641" transform="rotate(-0 165.36 70.891641)">1</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="266.16" y="70.913125" transform="rotate(-0 266.16 70.913125)">4</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="400.56" y="70.913125" transform="rotate(-0 400.56 70.913125)">8</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="534.96" y="70.934609" transform="rotate(-0 534.96 70.934609)">12</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="72.039375" transform="rotate(-0 18 72.039375)">启动后时间 / 秒</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="122.714063" transform="rotate(-0 18 122.714063)">db（两组相同）</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="197.751563" transform="rotate(-0 18 197.751563)">只看 running</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="273.46875" transform="rotate(-0 18 273.46875)">等待 healthy</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="145.44" y="121.10875" transform="rotate(-0 145.44 121.10875)">初始化中，还不能接收查询</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="414.24" y="121.337266" transform="rotate(-0 414.24 121.337266)">可以接收查询</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="183.36" y="200.02875" transform="rotate(-0 183.36 200.02875)">第 1 秒：api 启动后连接失败</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="145.44" y="271.597812" transform="rotate(-0 145.44 271.597812)">Compose 等待数据库健康检查通过</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="414.24" y="271.572422" transform="rotate(-0 414.24 271.572422)">api 开始连接</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="327.381562" transform="rotate(-0 18 327.381562)">healthcheck：主动检查可用性，例如数据库能否接受连接。</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="350.50875" transform="rotate(-0 18 350.50875)">depends_on + service_healthy：部署时等依赖健康后再启动 api。</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="374.245313" transform="rotate(-0 18 374.245313)">运行中数据库仍可能重启，api 还需要有界重连和错误处理。</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="395.579687" transform="rotate(-0 18 395.579687)">unhealthy 本身不会让普通 Docker 重启策略自动重启容器。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9eebfecb0a">
+   <rect x="0" y="0" width="576" height="403.2"/>
+  </clipPath>
+ </defs>
+</svg>

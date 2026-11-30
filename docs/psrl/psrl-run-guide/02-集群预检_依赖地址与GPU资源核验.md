@@ -26,6 +26,7 @@
   - [16.4 Ray：隔离了临时目录，子进程仍可能加入旧集群](#164-ray隔离了临时目录子进程仍可能加入旧集群)
   - [16.5 临时路径过长，以及共享文件系统不适合放运行时 socket](#165-临时路径过长以及共享文件系统不适合放运行时-socket)
   - [16.6 Docker：socket 文件存在，不代表服务存活](#166-dockersocket-文件存在不代表服务存活)
+    - [2026-11-30 节点复检与选址](#2026-11-30节点复检与选址)
   - [16.7 GPU 身份和远程遥测：申请的卡、监控的卡、挂载的卡必须是同一张](#167-gpu-身份和远程遥测申请的卡监控的卡挂载的卡必须是同一张)
   - [16.8 清理：租约账本归零，不等于容器已经退出](#168-清理租约账本归零不等于容器已经退出)
   - [16.9 Parquet：JSON 字符串与真正的字典不是一种数据类型](#169-parquetjson-字符串与真正的字典不是一种数据类型)
@@ -172,12 +173,37 @@ Ray 的进程间通信会用 Unix socket，也就是以文件路径命名的本�
 
 最快的避坑方式是带超时运行 `docker info` 和 `/_ping`，失败即阻止在该节点启动容器实验，再选经检查正常的节点或单独处理服务。不要靠无限增加 Harbor 重试次数等它恢复，也不要未经范围确认重启共享 daemon。
 
+**默认 socket 缺失时怎样判断能否启动训练。** `docker` 是客户端，`dockerd` 是接收请求并创建容器的服务。默认情况下，两者通过 `/var/run/docker.sock` 交换请求。该路径在当前执行环境中缺失时，客户端无法使用这个入口。宿主机仍可能有自己的 Docker 服务，只是外层平台没有把 socket 提供给当前容器。可先用 `docker context ls` 确认当前入口，再用 `timeout 5 docker info` 检查服务响应。使用默认入口时，`curl --max-time 3 --unix-socket /var/run/docker.sock http://localhost/_ping` 预期返回 `OK`。参见 [Docker 服务排查](https://docs.docker.com/engine/daemon/troubleshoot/)。
+
+例如，driver 能看到 GPU，并通过 Ray 把一个 SciAccel 题目发给同机 worker。worker 必须通过 Docker 启动 Harbor 的 agent 和评分环境。若 worker 只有 Docker 客户端，创建容器的请求就会在连接阶段失败。应在实际执行节点提供平台挂载的宿主机 socket，或在允许嵌套容器的环境中运行独立 Docker 服务。如果服务监听另一个本机 Unix socket，可设置 `DOCKER_HOST=unix:///实际路径/docker.sock` 指向它。接通后先验证一个小容器，再验证任务所需的 CUDA 和挂载路径。PSRL 的 GPU 命令路径会用本机 Unix socket 查找归属于当前租约的容器，直接切换到远程 Docker context 无法完成这一步。需要远端执行时，应把 worker 部署到实际运行 Docker 的节点。参见 [本机容器 API](../../../psrl/workers/env_service/docker_api.py#L33) 与 [SciAccel 运行入口](../../../examples/sciaccel_rl/runner.py#L2)。
+
+如果训练只生成文本并在 Python 中按答案计算奖励，Docker 并非这条执行链路的依赖。此时按任务核对可分配 GPU、Ray、训练依赖、模型和数据。比较 Harbor 或 EnvRouter 调度时，仍需真实容器执行证据。
+
+**2026-11-29 本机复查。** 使用独立 Unix socket、本地短路径数据目录、VFS 存储驱动和临时网桥，Docker 26.1.3 成功拉取并运行 Alpine，独立网络的 bind mount 检查通过。Harbor 0.22.0 最小 CPU 任务完成 1 条 trial、0 个异常，验证器回传奖励 1.0。真实 LAPS CPU 任务尝试一次，90 秒总预算耗尽时，仍在 agent 镜像的 Compose 构建阶段，未取得任务评分。这次配置关闭 Docker 对转发和防火墙规则的管理，Science 冷构建所需的容器出网及 CUDA 仍需验证。实验结束后临时服务、socket、网桥和容器已清理。
+
 其他 Docker 历史问题来自 [节点准备 runbook](../../../examples/sciaccel_rl/prepare/internal/NEW_NODE_RUNBOOK.md)，本次没有重新搭建环境触发：
 
 - shell 的代理可用不代表 Docker BuildKit 构建器拿到了代理。`curl` 成功但 `apt-get update` 卡住时，要检查构建进程的网络配置。
 - 默认地址池在原配置下约能分出 31 个网络。若一个 trial 需要两个网络，约 16 个并发 trial 就可能超过容量。这是该历史配置的例子，不是 Docker 固定的并发上限。
 - 镜像构建缓存是逐节点的，共享任务目录不会共享 BuildKit 缓存。预热要覆盖实际执行节点。`docker builder prune` 会删除构建缓存，不应作为日常实验清理步骤。
 - 初次 MoE 模型启动可能长时间编译 CUDA 内核。MoE 是“混合专家”模型。先看编译进程、缓存和日志是否推进，再判断为挂死，历史约 27 分钟不能作为所有模型的固定启动时间。
+
+#### 2026-11-30：节点复检与选址
+
+节点标签对应的地址及优先顺序由本地工作区规则维护。
+
+四台远端节点通过同一套启动探针。每台只用一张卡，依次启动专用 Docker、导入镜像、创建隔离 Ray worker，再由 worker 通过 PSRL 的 Harbor 后端启动容器并执行 CUDA 内核。四台容器都只看到一张卡，内核返回 42。worker 核对了节点 IP、PSRL 与补丁 veRL 的来源以及设备 UUID 和 minor number。启动前后四台均为 8 张 H20、显存 0 MiB、无 GPU 计算进程。探针退出后核实了所属 Docker、Ray 和网桥清理。
+
+| 优先级 | 节点 | 已有依据与开跑前的检查 |
+|---|---|---|
+| 首选 | 本机首选节点、远端首选节点 | 本机已跑完视觉短档的两组。另一台已核验八张 H20 和 Ray 节点身份，默认 Docker socket 缺失，需验证专用 Docker 与任务 CUDA。两台均有其他作业占用记录，本机另有实验进程被外部终止的记录。 |
+| 备选 1 | 备用节点 A | 单卡探针通过，历史已有正式任务镜像和 CUDA 预检证据。 |
+| 备选 2 | 备用节点 B | 单卡探针全链路通过。 |
+| 备选 3 | 备用节点 C | 单卡探针通过，该节点还有共享 Ray 作业记录。 |
+| 备选 4 | 备用节点 D | 修正探针目录布局后，单卡探针通过。 |
+| 待恢复登录 | 历史私有节点、候选 E、候选 F、候选 G、候选 H | 最近核查未能登录，实际 GPU 状态待复核。 |
+
+优先按用户指定检查两台首选。若两台均满足本轮条件，先在已有完成组的节点续跑，便于保持设备和镜像条件一致。两台均不满足时，按表复检备选。换节点的结果分别记录执行节点与环境，跨节点时间单列。备选记录的单卡探针覆盖 Docker、Ray、Harbor 与 CUDA 路径，正式实验还要复查八卡实际分配和任务镜像。10:37 现场复查时，两台首选和四台备选均有 GPU 作业占用。共享 Conda 激活等待过久时，可使用已核对的环境 Python 路径，另核对 worker 的实际依赖来源。参见 [本机视觉对照与中止记录](../../env-worker-deep-dive/experiments/13-扩展对照_八卡单批次与多负载回放.md) 与 四台实机探针（本地证据 `node-readiness-20261130`）。
 
 ### 16.7 GPU 身份和远程遥测：申请的卡、监控的卡、挂载的卡必须是同一张
 
@@ -307,8 +333,16 @@ PYTHONPATH="$PSRL_PATH:$task_root/.verification-deps" python -m pytest -q \
 
 2026-10-16 的原始 LAPS 训练在开始时 GPU 空闲，随后同卡外部进程占用约 76 GiB，训练进程在首步前向阶段 OOM。四条任务已产生评分，但没有完成 optimizer step。应在调度平台获得独占 GPU 时间窗口，或让所有竞争者共享统一分配机制，再做性能对照。不能仅靠 EnvRouter 约束那些未接入其账本的外部进程，也不能把外部进程造成的 GPU 高利用率当作本方案收益。
 
+独占应覆盖整轮对照的时间窗口和选定的 GPU UUID，由平台为本作业保留设备并限制其他作业访问。作业内再由 Ray 和 EnvRouter 分配训练、推理和环境角色。申请后核对平台确认的分配是否启用共享或超卖，以及分配的设备是否与执行节点的 UUID 一致。若只能协调同一批脚本，共用按 UUID 的锁可以约束遵守锁的启动器。显存和进程监控可以发现其他占用并停止受干扰的对照。参见 [Ray 的逻辑资源](https://docs.ray.io/en/latest/ray-core/scheduling/resources.html) 与 [Kubernetes GPU 设备插件](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/)。
+
+例如，2026-11-29 的视觉对照在模型初始化时，GPU 0 新出现约 62.7 GiB 的未知归属占用，同卡另有约 17.3 GiB。终止本轮后，第一个进程仍占约 54.6 GiB。这个过程说明预检通过之后，仍需要整轮的设备分配保证。GPU 驱动的 Exclusive Process 模式只允许单个 CUDA 上下文，适用于特定单进程部署。PSRL 若允许 vLLM 和环境容器同时在一张卡上执行，直接启用该模式会改变方案的执行条件。参见 中止证据（本地证据 `vision-network-fixed-20261129/interference-stop.json`） 与 [NVIDIA Compute Mode](https://docs.nvidia.com/deploy/nvidia-smi/#compute-mode)。
+
 本次还修复了实验监控超时误杀训练、science runner 隐式清理全机无标签镜像的问题。每组开跑前再次检查 GPU，一组失败后停止配对实验。遥测缺失应记录为缺失，不应变成零利用率或触发训练退出。原始日志、显存冲突图、源码与清理边界见 [真实 LAPS 训练对照尝试](../../env-worker-deep-dive/experiments/history/04-历史对照_LAPS训练与EnvRouter开关.md)。
 
+
+**后台轮询与进程终止防护。** GPU全部瞬时空闲只说明当前没有可见占用，模型可能处于休眠，其他集群也可能随后派发任务。八卡对照的有界队列同时检查固定GPU UUID、显存、计算进程和本地驻留训推模型进程，连续两次空闲后才启动。探测超时不补零，每组执行前仍做正式预检。队列跳过已审计成功组，未完成组保留旧输出后重启，单组失败停止后续组，等待和执行分别设总预算。
+
+脱离终端并忽略SIGHUP能防断线，互斥文件只能防共同遵守协议的重复启动。收到SIGTERM可记录发送PID/UID并清理，SIGKILL没有用户态处理机会。同账号或root权限的外部进程仍可终止任务，真正隔离需要独立身份及平台分配，不能宣称nohup或轮询获得了独占。2026-11-30复核到外部脚本定向终止本批进程的明确回执，证据与恢复入口见[扩展实验报告](../../env-worker-deep-dive/experiments/13-扩展对照_八卡单批次与多负载回放.md)。
 
 ## 17. Science 训练复盘与下次执行规则
 

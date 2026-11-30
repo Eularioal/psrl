@@ -1,5 +1,7 @@
 # PSRL 文档总览
 
+后台实验的有界轮询、成功组跳过与终止留证见[集群预检指南](psrl/psrl-run-guide/02-集群预检_依赖地址与GPU资源核验.md#1616-独立-ray-不等于物理-gpu-独占)和[辅助脚本入口](env-worker-deep-dive/env-service-verification/scripts/README.md)。
+
 > **核心结论**：第一次了解项目，先读一条完整流程，再按问题进入专题。实现说明、文献调研、研究提案和实验记录各有独立目录。同一问题的机制、例子和直接相关结果集中阅读，较长时用目录定位。
 
 中文知识正文统一为“序号-主题_具体内容.md”，文件名与正文标题对应。序号是所在目录的阅读建议，按需查阅可直接跳读。系统知识集中在[系统基础](tools/系统基础/README.md)，Env机制分为[架构与执行](env-worker-deep-dive/knowledge/01-架构与执行/README.md)、[资源与调度](env-worker-deep-dive/knowledge/02-资源与调度/README.md)、[任务接入](env-worker-deep-dive/knowledge/03-任务接入/README.md)。
@@ -220,7 +222,7 @@
 - [01 · PSRL原理：AgentLoop与工具调用](psrl/01-PSRL原理_AgentLoop与工具调用.md)
 - [02 · 强化学习：PPO与GRPO及DAPO](psrl/02-强化学习_PPO与GRPO及DAPO.md)
 - [03 · 模型配置：上下文长度与生成限制](psrl/03-模型配置_上下文长度与生成限制.md)
-- [04 · 高速传输：NIXL内存搬运机制](psrl/04-高速传输_NIXL内存搬运机制.md)
+- [04 · 高速传输：NIXL内存搬运机制](psrl/04-高速传输_NIXL内存搬运机制.md)：六图解释PS位置、登记与完成、硬件链路、KV和共卡等待 · [图解PDF](_static/img/nixl/NIXL图解.pdf) · [图源与生成方法](_static/img/nixl/README.md)
 - [05 · 训练排障：DAPO退化诊断](psrl/05-训练排障_DAPO退化诊断.md)
 - [06 · 训练排障：SciAccel显存不足与修复](psrl/06-训练排障_SciAccel显存不足与修复.md)
 - [07 · 源码阅读：从Science脚本到训练流程](psrl/07-源码阅读_从Science脚本到训练流程.md)
@@ -268,7 +270,7 @@
 - [Env架构与执行：从任务申请到容器回收](env-worker-deep-dive/knowledge/01-架构与执行/README.md)（目录导航）
 - [01 · Env架构：现状与完整执行流程](env-worker-deep-dive/knowledge/01-架构与执行/01-Env架构_现状与完整执行流程.md)
 - [02 · 统一执行：EnvRouter与容器及预算策略](env-worker-deep-dive/knowledge/01-架构与执行/02-统一执行_EnvRouter与容器及预算策略.md)
-- [03 · 容器后端：EnvWorker与Harbor统一实现](env-worker-deep-dive/knowledge/01-架构与执行/03-容器后端_EnvWorker与Harbor统一实现.md)
+- [03 · 容器后端：EnvWorker与Harbor统一实现](env-worker-deep-dive/knowledge/01-架构与执行/03-容器后端_EnvWorker与Harbor统一实现.md)：第 0 节讲 Docker、Compose 与查询修复，0.7.1节解释会话子网池耗尽、GPU空闲与网络容量的区别，再用网站例子解释网络、存储和健康检查。
 - [04 · GPU作业：生命周期与任务遥测](env-worker-deep-dive/knowledge/01-架构与执行/04-GPU作业_生命周期与任务遥测.md)
 - [05 · EnvRouter：配置恢复与Worker重试](env-worker-deep-dive/knowledge/01-架构与执行/05-EnvRouter_配置恢复与Worker重试.md)
 - [06 · 工程审查：待修复问题与优先级](env-worker-deep-dive/knowledge/01-架构与执行/06-工程审查_待修复问题与优先级.md)
@@ -344,7 +346,7 @@
 - [10 · 进程归属：Procfs挂载障碍与处理](env-worker-deep-dive/experiments/10-进程归属_Procfs挂载障碍与处理.md)
 - [11 · 历史审阅：低负载配对与GateAB设计](env-worker-deep-dive/experiments/11-历史审阅_低负载配对与GateAB设计.md)
 - [12 · 研究报告：PSRL 环境 GPU 调度的设计与评估](env-worker-deep-dive/experiments/12-研究报告_PSRL环境GPU调度的设计与评估.md)
-- [13 · 扩展对照：八卡单批次与多负载回放](env-worker-deep-dive/experiments/13-扩展对照_八卡单批次与多负载回放.md)，含[初始化分解与控制连接重叠](env-worker-deep-dive/experiments/13-扩展对照_八卡单批次与多负载回放.md#初始化为什么更久与怎样缩短)
+- [13 · 扩展对照：八卡单批次与多负载回放](env-worker-deep-dive/experiments/13-扩展对照_八卡单批次与多负载回放.md)，含[七页初始化图解](env-worker-deep-dive/experiments/psrl-startup-visual-guide.pdf)与[初始化分解与控制连接重叠](env-worker-deep-dive/experiments/13-扩展对照_八卡单批次与多负载回放.md#初始化为什么更久与怎样缩短)
 
 **`env-worker-deep-dive/experiments/gpu-benchmarks`**
 

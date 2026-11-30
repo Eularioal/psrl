@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="403.2pt" viewBox="0 0 576 403.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-26T15:41:06.072881</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 403.2
+L 576 403.2
+L 576 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 174.24 67.68
+L 401.76 67.68
+Q 406.8 67.68 406.8 72.72
+L 406.8 128.88
+Q 406.8 133.92 401.76 133.92
+L 174.24 133.92
+Q 169.2 133.92 169.2 128.88
+L 169.2 72.72
+Q 169.2 67.68 174.24 67.68
+z
+" clip-path="url(#pfa5eb99d9a)" style="fill: #d8e7f5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 23.04 162
+L 272.16 162
+Q 277.2 162 277.2 167.04
+L 277.2 223.2
+Q 277.2 228.24 272.16 228.24
+L 23.04 228.24
+Q 18 228.24 18 223.2
+L 18 167.04
+Q 18 162 23.04 162
+z
+" clip-path="url(#pfa5eb99d9a)" style="fill: #d8e7f5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 303.84 162
+L 552.96 162
+Q 558 162 558 167.04
+L 558 223.2
+Q 558 228.24 552.96 228.24
+L 303.84 228.24
+Q 298.8 228.24 298.8 223.2
+L 298.8 167.04
+Q 298.8 162 303.84 162
+z
+" clip-path="url(#pfa5eb99d9a)" style="fill: #e5def3; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 23.04 256.32
+L 272.16 256.32
+Q 277.2 256.32 277.2 261.36
+L 277.2 317.52
+Q 277.2 322.56 272.16 322.56
+L 23.04 322.56
+Q 18 322.56 18 317.52
+L 18 261.36
+Q 18 256.32 23.04 256.32
+z
+" clip-path="url(#pfa5eb99d9a)" style="fill: #d8e7f5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 303.84 256.32
+L 552.96 256.32
+Q 558 256.32 558 261.36
+L 558 317.52
+Q 558 322.56 552.96 322.56
+L 303.84 322.56
+Q 298.8 322.56 298.8 317.52
+L 298.8 261.36
+Q 298.8 256.32 303.84 256.32
+z
+" clip-path="url(#pfa5eb99d9a)" style="fill: #d9ece2; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 214.133862 135.366812
+Q 181.798909 147.960425 151.339208 159.823677
+" clip-path="url(#pfa5eb99d9a)" style="fill: none; stroke: #657b91; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 158.464201 160.482817
+L 151.339208 159.823677
+L 156.141516 154.519166
+z
+" clip-path="url(#pfa5eb99d9a)" style="fill: #657b91; stroke: #657b91; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 361.866138 135.366812
+Q 394.201091 147.960425 424.660792 159.823677
+" clip-path="url(#pfa5eb99d9a)" style="fill: none; stroke: #657b91; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 419.858484 154.519166
+L 424.660792 159.823677
+L 417.535799 160.482817
+z
+" clip-path="url(#pfa5eb99d9a)" style="fill: #657b91; stroke: #657b91; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 23.04 354.96
+L 552.96 354.96
+Q 558 354.96 558 360
+L 558 382.32
+Q 558 387.36 552.96 387.36
+L 23.04 387.36
+Q 18 387.36 18 382.32
+L 18 360
+Q 18 354.96 23.04 354.96
+z
+" clip-path="url(#pfa5eb99d9a)" style="fill: #d9ece2; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 176.4 89.28
+L 399.6 89.28
+" clip-path="url(#pfa5eb99d9a)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 25.2 183.6
+L 270 183.6
+" clip-path="url(#pfa5eb99d9a)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 306 183.6
+L 550.8 183.6
+" clip-path="url(#pfa5eb99d9a)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 25.2 277.92
+L 270 277.92
+" clip-path="url(#pfa5eb99d9a)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 306 277.92
+L 550.8 277.92
+" clip-path="url(#pfa5eb99d9a)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 17px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="18" y="27.954063" transform="rotate(-0 18 27.954063)">② 建立管理服务：先把各项工作分给负责的程序</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="18" y="49.572187" transform="rotate(-0 18 49.572187)">进程＝一个正在运行的程序。下面是职责示意，不表示它们完全串行启动。</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="177.84" y="83.652422" transform="rotate(-0 177.84 83.652422)">训练主程序与总控逻辑</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="177.84" y="109.30875" transform="rotate(-0 177.84 109.30875)">读取本次分卡和任务配置</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="26.64" y="177.997812" transform="rotate(-0 26.64 177.997812)">参数服务管理</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="26.64" y="203.62875" transform="rotate(-0 26.64 203.62875)">安排权重的保管与分发</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="307.44" y="177.997812" transform="rotate(-0 307.44 177.997812)">模型请求入口：SMG网关</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="307.44" y="203.652187" transform="rotate(-0 307.44 203.652187)">以后把问题转给vLLM</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="26.64" y="272.317813" transform="rotate(-0 26.64 272.317813)">数据准备</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="26.64" y="297.94875" transform="rotate(-0 26.64 297.94875)">准备题目、分词和训练配置</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="307.44" y="272.317813" transform="rotate(-0 307.44 272.317813)">EnvRouter：环境资源管理员</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="307.44" y="297.94875" transform="rotate(-0 307.44 297.94875)">建账本：哪些卡可用、容量多少</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="21.6" y="246.10875" transform="rotate(-0 21.6 246.10875)">同一总控还准备下面两项：</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="21.6" y="341.14875" transform="rotate(-0 21.6 341.14875)">历史视觉两步：此段199.02秒含多项准备；Router自身创建仅1.64秒。</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="28.8" y="374.26875" transform="rotate(-0 28.8 374.26875)">本段终点：EnvRouter已建立。它管理环境资源，模型权重还需继续准备。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfa5eb99d9a">
+   <rect x="0" y="0" width="576" height="403.2"/>
+  </clipPath>
+ </defs>
+</svg>

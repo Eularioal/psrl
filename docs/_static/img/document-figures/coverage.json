@@ -7,11 +7,11 @@
     "baseline",
     "results"
   ],
-  "documents": 204,
-  "documents_with_explanatory_images": 204,
+  "documents": 205,
+  "documents_with_explanatory_images": 205,
   "generated_figures": 187,
   "chapter_explanations_with_question_map": 187,
-  "new_image_placements": 310,
+  "new_image_placements": 309,
   "screen_figures": 187,
   "screen_pages": 498,
   "limits": "This check validates references, coverage and generated file integrity. Meaning, color use and readability require rendered human review.",
@@ -71,6 +71,14 @@
       "figures": [
         "../document-figures/raster-vector-source-screen.png",
         "../document-figures/raster-vector-source-screen-02.png"
+      ],
+      "decorative_images": [],
+      "remote_images": []
+    },
+    {
+      "document": "docs/_static/img/nixl/README.md",
+      "figures": [
+        "01-roles.png"
       ],
       "decorative_images": [],
       "remote_images": []
@@ -576,6 +584,7 @@
         "partition-episode-baseline.png",
         "partition-overlap-proposal.png",
         "partition-evidence-overview.png",
+        "partition-long-completed.png",
         "partition-current-comparison.png",
         "handover-completed-work.png"
       ],
@@ -588,8 +597,17 @@
         "expanded-partition-live.png",
         "expanded-partition-replay.png",
         "diverse-workloads-replay.png",
+        "vision-trace-replay.png",
+        "partition-long-completed.png",
+        "startup-stage-1.png",
+        "startup-stage-2.png",
+        "startup-stage-3.png",
+        "startup-stage-4.png",
+        "startup-stage-5.png",
+        "startup-whole-map.png",
+        "startup-optimization-recall.png",
         "gpu-control-startup-stages.png",
-        "gpu-control-startup-overlap.png"
+        "vision-startup-audit.png"
       ],
       "decorative_images": [],
       "remote_images": []
@@ -991,6 +1009,15 @@
     {
       "document": "docs/env-worker-deep-dive/knowledge/01-架构与执行/03-容器后端_EnvWorker与Harbor统一实现.md",
       "figures": [
+        "../../experiments/docker-objects-explained.png",
+        "../../experiments/docker-lookup-paths-explained.png",
+        "../../experiments/docker-state-lifetimes-explained.png",
+        "../../experiments/docker-web-roles.png",
+        "../../experiments/docker-web-network.png",
+        "../../experiments/docker-network-admission.png",
+        "../../experiments/docker-subnet-capacity.png",
+        "../../experiments/docker-build-volume.png",
+        "../../experiments/docker-readiness-timeline.png",
         "../../../_static/img/document-figures/provider-execution-boundary-screen.png",
         "../../../_static/img/document-figures/provider-execution-boundary-screen-02.png"
       ],
@@ -1816,8 +1843,12 @@
     {
       "document": "docs/psrl/04-高速传输_NIXL内存搬运机制.md",
       "figures": [
-        "../_static/img/document-figures/registered-memory-transfer-screen.png",
-        "../_static/img/document-figures/registered-memory-transfer-screen-02.png"
+        "../_static/img/nixl/01-roles.png",
+        "../_static/img/nixl/02-registration.png",
+        "../_static/img/nixl/03-completion.png",
+        "../_static/img/nixl/04-transports.png",
+        "../_static/img/nixl/05-payloads.png",
+        "../_static/img/nixl/06-sharing.png"
       ],
       "decorative_images": [],
       "remote_images": []
@@ -1960,6 +1991,7 @@
       "figures": [
         "../../_static/img/document-figures/rollout-batch-training-screen.png",
         "../../_static/img/document-figures/rollout-batch-training-screen-02.png",
+        "../../env-worker-deep-dive/experiments/ps-host-memory.png",
         "../../_static/img/document-figures/chapter-pipeline-overlap-screen.png"
       ],
       "decorative_images": [],

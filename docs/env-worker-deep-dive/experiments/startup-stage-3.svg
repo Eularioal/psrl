@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="403.2pt" viewBox="0 0 576 403.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-26T15:41:06.210896</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 403.2
+L 576 403.2
+L 576 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 23.04 77.76
+L 149.76 77.76
+Q 154.8 77.76 154.8 82.8
+L 154.8 184.32
+Q 154.8 189.36 149.76 189.36
+L 23.04 189.36
+Q 18 189.36 18 184.32
+L 18 82.8
+Q 18 77.76 23.04 77.76
+z
+" clip-path="url(#p34ce85efff)" style="fill: #edf0f4; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 30.96 115.2
+L 43.92 115.2
+L 43.92 131.76
+L 30.96 131.76
+z
+" clip-path="url(#p34ce85efff)" style="fill: #648eb9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 47.52 115.2
+L 60.48 115.2
+L 60.48 131.76
+L 47.52 131.76
+z
+" clip-path="url(#p34ce85efff)" style="fill: #648eb9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 64.08 115.2
+L 77.04 115.2
+L 77.04 131.76
+L 64.08 131.76
+z
+" clip-path="url(#p34ce85efff)" style="fill: #648eb9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 80.64 115.2
+L 93.6 115.2
+L 93.6 131.76
+L 80.64 131.76
+z
+" clip-path="url(#p34ce85efff)" style="fill: #648eb9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 97.2 115.2
+L 110.16 115.2
+L 110.16 131.76
+L 97.2 131.76
+z
+" clip-path="url(#p34ce85efff)" style="fill: #648eb9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 157.523159 133.2
+Q 183.961779 133.2 208.387937 133.2
+" clip-path="url(#p34ce85efff)" style="fill: none; stroke: #657b91; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 201.987937 130
+L 208.387937 133.2
+L 201.987937 136.4
+z
+" clip-path="url(#p34ce85efff)" style="fill: #657b91; stroke: #657b91; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 217.44 77.76
+L 552.96 77.76
+Q 558 77.76 558 82.8
+L 558 184.32
+Q 558 189.36 552.96 189.36
+L 217.44 189.36
+Q 212.4 189.36 212.4 184.32
+L 212.4 82.8
+Q 212.4 77.76 217.44 77.76
+z
+" clip-path="url(#p34ce85efff)" style="fill: #d8e7f5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 228.24 108.72
+L 368.64 108.72
+Q 373.68 108.72 373.68 113.76
+L 373.68 171.36
+Q 373.68 176.4 368.64 176.4
+L 228.24 176.4
+Q 223.2 176.4 223.2 171.36
+L 223.2 113.76
+Q 223.2 108.72 228.24 108.72
+z
+" clip-path="url(#p34ce85efff)" style="fill: #f7fafd; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 392.4 108.72
+L 540 108.72
+Q 545.04 108.72 545.04 113.76
+L 545.04 171.36
+Q 545.04 176.4 540 176.4
+L 392.4 176.4
+Q 387.36 176.4 387.36 171.36
+L 387.36 113.76
+Q 387.36 108.72 392.4 108.72
+z
+" clip-path="url(#p34ce85efff)" style="fill: #f7fafd; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 232.56 138.24
+L 245.52 138.24
+L 245.52 154.8
+L 232.56 154.8
+z
+" clip-path="url(#p34ce85efff)" style="fill: #648eb9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 249.12 138.24
+L 262.08 138.24
+L 262.08 154.8
+L 249.12 154.8
+z
+" clip-path="url(#p34ce85efff)" style="fill: #648eb9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 265.68 138.24
+L 278.64 138.24
+L 278.64 154.8
+L 265.68 154.8
+z
+" clip-path="url(#p34ce85efff)" style="fill: #648eb9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 282.24 138.24
+L 295.2 138.24
+L 295.2 154.8
+L 282.24 154.8
+z
+" clip-path="url(#p34ce85efff)" style="fill: #648eb9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 298.8 138.24
+L 311.76 138.24
+L 311.76 154.8
+L 298.8 154.8
+z
+" clip-path="url(#p34ce85efff)" style="fill: #648eb9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 396.72 138.24
+L 409.68 138.24
+L 409.68 154.8
+L 396.72 154.8
+z
+" clip-path="url(#p34ce85efff)" style="fill: #648eb9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 413.28 138.24
+L 426.24 138.24
+L 426.24 154.8
+L 413.28 154.8
+z
+" clip-path="url(#p34ce85efff)" style="fill: #648eb9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 429.84 138.24
+L 442.8 138.24
+L 442.8 154.8
+L 429.84 154.8
+z
+" clip-path="url(#p34ce85efff)" style="fill: #648eb9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 446.4 138.24
+L 459.36 138.24
+L 459.36 154.8
+L 446.4 154.8
+z
+" clip-path="url(#p34ce85efff)" style="fill: #648eb9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 462.96 138.24
+L 475.92 138.24
+L 475.92 154.8
+L 462.96 154.8
+z
+" clip-path="url(#p34ce85efff)" style="fill: #648eb9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 23.04 239.76
+L 552.96 239.76
+Q 558 239.76 558 244.8
+L 558 317.52
+Q 558 322.56 552.96 322.56
+L 23.04 322.56
+Q 18 322.56 18 317.52
+L 18 244.8
+Q 18 239.76 23.04 239.76
+z
+" clip-path="url(#p34ce85efff)" style="fill: #edf0f4; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 23.04 354.96
+L 552.96 354.96
+Q 558 354.96 558 360
+L 558 382.32
+Q 558 387.36 552.96 387.36
+L 23.04 387.36
+Q 18 387.36 18 382.32
+L 18 360
+Q 18 354.96 23.04 354.96
+z
+" clip-path="url(#p34ce85efff)" style="fill: #d9ece2; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 17px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="18" y="27.954063" transform="rotate(-0 18 27.954063)">③ 从模型文件读出参数，先在参数服务中备好</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="18" y="49.54875" transform="rotate(-0 18 49.54875)">参数服务简称PS：运行中保管和分发策略权重。这里还没有训练更新。</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 14px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="28.8" y="101.219531" transform="rotate(-0 28.8 101.219531)">磁盘检查点文件</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="28.8" y="160.42875" transform="rotate(-0 28.8 160.42875)">保存初始策略权重</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243b53" x="183.96" y="126.256719" transform="rotate(-0 183.96 126.256719)">读入</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 14px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="225.36" y="101.246875" transform="rotate(-0 225.36 101.246875)">参数服务的内存：存放初始权重</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="232.56" y="128.02875" transform="rotate(-0 232.56 128.02875)">供训练取用的布局</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="396.72" y="128.02875" transform="rotate(-0 396.72 128.02875)">供推理取用的布局</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="21.6" y="220.477812" transform="rotate(-0 21.6 220.477812)">“广播”：按需要分发给其他PS工作进程，并准备不同布局。</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="28.8" y="261.543203" transform="rotate(-0 28.8 261.543203)">同期还在准备模型进程、内存空间和权重传输通道。</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="28.8" y="284.26875" transform="rotate(-0 28.8 284.26875)">训练／推理进程已经创建，也不等于已经拿到本次初始策略权重。</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="28.8" y="307.30875" transform="rotate(-0 28.8 307.30875)">历史视觉两步：此段245.97秒，不能全部算成广播或读磁盘。</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243b53" x="28.8" y="374.292188" transform="rotate(-0 28.8 374.292188)">本段终点：参数服务报告初始广播完成。实际模型进程随后还要取走权重。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p34ce85efff">
+   <rect x="0" y="0" width="576" height="403.2"/>
+  </clipPath>
+ </defs>
+</svg>

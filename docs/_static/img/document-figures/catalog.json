@@ -4472,9 +4472,7 @@
       "title": "大块内存传输：先登记缓冲区，再确认搬运完成",
       "caption": "一个训练缓冲区向生成侧缓冲区传输参数。传输可以异步发起。 控制通知与数据完成是两个时刻。异步返回节省等待，但需要显式维护缓冲区生命周期。 生命周期教学。NIXL 采用的 RDMA、IPC 或其他后端由配置决定，不视为固定路径。",
       "status": "teaching",
-      "documents": [
-        "docs/psrl/04-高速传输_NIXL内存搬运机制.md"
-      ],
+      "documents": [],
       "reading_question": "发送函数返回后，为什么接收端还不能立刻使用新数据？",
       "explanation_review": {
         "target_questions": [
@@ -14753,12 +14751,6 @@
       "figure": "context-window-growth",
       "section": null,
       "actual_section": "用一个多轮任务理解三个长度"
-    },
-    {
-      "document": "docs/psrl/04-高速传输_NIXL内存搬运机制.md",
-      "figure": "registered-memory-transfer",
-      "section": null,
-      "actual_section": "为什么需要专门的数据通道"
     },
     {
       "document": "docs/psrl/05-训练排障_DAPO退化诊断.md",

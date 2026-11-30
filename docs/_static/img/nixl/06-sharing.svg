@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="417.6pt" viewBox="0 0 576 417.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-26T16:15:31.634280</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 417.6
+L 576 417.6
+L 576 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 17.28 65.52
+L 558.72 65.52
+L 558.72 164.16
+L 17.28 164.16
+z
+" clip-path="url(#p6174d6bf04)" style="fill: #edf1f5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 28.8 97.92
+L 235.44 97.92
+L 235.44 148.32
+L 28.8 148.32
+z
+" clip-path="url(#p6174d6bf04)" style="fill: #efe7f7; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 242.64 97.92
+L 394.56 97.92
+L 394.56 148.32
+L 242.64 148.32
+z
+" clip-path="url(#p6174d6bf04)" style="fill: #e5f0fb; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 401.76 97.92
+L 547.2 97.92
+L 547.2 148.32
+L 401.76 148.32
+z
+" clip-path="url(#p6174d6bf04)" style="fill: #e0f2e9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 133.2 256.32
+L 464.4 256.32
+L 464.4 282.24
+L 133.2 282.24
+z
+" clip-path="url(#p6174d6bf04)" style="fill: #fff0d9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 464.4 256.32
+L 497.52 256.32
+L 497.52 282.24
+L 464.4 282.24
+z
+" clip-path="url(#p6174d6bf04)" style="fill: #367dc0; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 133.2 303.84
+L 464.4 303.84
+L 464.4 329.76
+L 133.2 329.76
+z
+" clip-path="url(#p6174d6bf04)" style="fill: #fff0d9; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 464.4 303.84
+L 480.96 303.84
+L 480.96 329.76
+L 464.4 329.76
+z
+" clip-path="url(#p6174d6bf04)" style="fill: #367dc0; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="26.72375" transform="rotate(-0 17.28 26.72375)">6  与Env共卡：能否重叠由调度决定，NIXL负责搬</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="48.068438" transform="rotate(-0 17.28 48.068438)">同卡示意：vLLM更新自己的权重，环境进程使用另一份模型或张量。</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="28.8" y="86.006484" transform="rotate(-0 28.8 86.006484)">同一张GPU的显存</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="131.76" y="117.661094" transform="rotate(-0 131.76 117.661094)">vLLM权重：V0 → V1</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="131.76" y="139.313125" transform="rotate(-0 131.76 139.313125)">写入时暂停读取这份权重</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="318.96" y="117.375938" transform="rotate(-0 318.96 117.375938)">KV / 工作区 / 余量</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="318.96" y="139.334609" transform="rotate(-0 318.96 139.334609)">要预留峰值需求</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="474.48" y="117.375938" transform="rotate(-0 474.48 117.375938)">环境的独立张量</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="474.48" y="139.313125" transform="rotate(-0 474.48 139.313125)">不被此次权重覆盖</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="186.113125" transform="rotate(-0 17.28 186.113125)">内存独立提供重叠的可能，但仍需准入、更新保护，并承担带宽和计算竞争。</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="213.98875" transform="rotate(-0 17.28 213.98875)">如果调度仍要求先等环境结束，单纯提高传输速度能省多少？</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="233.46125" transform="rotate(-0 17.28 233.46125)">教学假设：从同步请求发出计时，只看PS→vLLM这跳，4 GB，先等2秒。</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="273.5925" transform="rotate(-0 17.28 273.5925)">20 GB/s</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="298.8" y="273.615937" transform="rotate(-0 298.8 273.615937)">等环境：2秒</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="504" y="273.233125" transform="rotate(-0 504 273.233125)">2.2秒</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="133.2" y="295.531641" transform="rotate(-0 133.2 295.531641)">搬运：4 GB ÷ 20 GB/s = 0.2秒</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="321.1125" transform="rotate(-0 17.28 321.1125)">40 GB/s</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #20364d" x="298.8" y="321.135938" transform="rotate(-0 298.8 321.135938)">等环境：2秒</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="487.44" y="320.753125" transform="rotate(-0 487.44 320.753125)">2.1秒</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="133.2" y="343.051641" transform="rotate(-0 133.2 343.051641)">搬运：4 GB ÷ 40 GB/s = 0.1秒</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="371.325" transform="rotate(-0 17.28 371.325)">带宽翻倍只省0.1秒。消除那2秒等待，需要另做安全重叠或调度优化。</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 11.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #20364d" x="17.28" y="389.175586" transform="rotate(-0 17.28 389.175586)">即使允许重叠，实际搬运也可能因竞争变慢，必须测总完成时间。</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #526679" x="17.28" y="405.389883" transform="rotate(-0 17.28 405.389883)">教学算例，省略固定开销与布局转换。资源图不按比例，不表示当前所有实验开启并行更新。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6174d6bf04">
+   <rect x="0" y="0" width="576" height="417.6"/>
+  </clipPath>
+ </defs>
+</svg>
