@@ -87,6 +87,7 @@ def freeze_data(args, target):
 def set_vision_protocol(runtime, agent):
     """Reuse the CUDA MLGym vision task with the policy-selected learning rate."""
     vision = runtime / "examples/mlgym_bench/vision.py"
+    shutil.copy2(Path(__file__).resolve().parents[4] / "examples/mlgym_bench/vision.py", vision)
     replace_once(vision, "*, epochs=2, training_hook=None", "*, epochs=2, training_hook=None, learning_rate=3e-3")
     replace_once(vision, "lr=3e-3)", "lr=learning_rate)")
     worker = runtime / "partition_worker.py"

@@ -11,7 +11,12 @@ def tokens(text):
     return re.findall(r"[a-z0-9]+|[^\w\s]", text.lower())
 
 
-def evaluate(mode, data, checkpoint, private, *, epochs=2, training_hook=None):
+def evaluate(mode, data, checkpoint, private, *, epochs=2, training_hook=None, phase_hook=None):
+    def phase(name):
+        if phase_hook is not None:
+            phase_hook(name)
+
+    phase("dependency_import")
     import numpy as np
     import torch
     from torch import nn
@@ -20,6 +25,7 @@ def evaluate(mode, data, checkpoint, private, *, epochs=2, training_hook=None):
         raise RuntimeError("Vision tasks require CUDA.")
     torch.manual_seed(42)
     torch.set_num_threads(2)
+    phase("data_read")
     config = json.loads((data / "config.json").read_text())
     captions = config["caption"]
     labels = json.loads((data / "train_labels.json").read_text())
@@ -65,9 +71,11 @@ def evaluate(mode, data, checkpoint, private, *, epochs=2, training_hook=None):
             return torch.stack(generated, 1).cpu().tolist()
 
     images = np.load(data / "images.npz", allow_pickle=False)
+    phase("model_setup")
     model = ImageModel().cuda()
     updates = 0
     if mode == "train":
+        phase("train_prepare")
         x = torch.tensor(images["train_x"], device="cuda", dtype=torch.float32).permute(0, 3, 1, 2) / 255
         if captions:
             encoded = []
@@ -80,6 +88,7 @@ def evaluate(mode, data, checkpoint, private, *, epochs=2, training_hook=None):
         optimizer = torch.optim.Adam(model.parameters(), lr=3e-3)
         if training_hook is not None:
             training_hook("prepared", updates)
+        phase("train_compute")
         for _ in range(epochs):
             for start in range(0, len(x), 16):
                 bx, by = x[start : start + 16], y[start : start + 16]
@@ -96,18 +105,23 @@ def evaluate(mode, data, checkpoint, private, *, epochs=2, training_hook=None):
                 updates += 1
                 if training_hook is not None:
                     training_hook("updated", updates)
+        phase("checkpoint_save")
         checkpoint.parent.mkdir(parents=True, exist_ok=True)
         torch.save(model.state_dict(), checkpoint)
+        phase("complete")
         return {"cuda": 1, "optimizer_updates": updates, "checkpoint_bytes": checkpoint.stat().st_size}
 
+    phase("checkpoint_load")
     if not checkpoint.is_file() or checkpoint.stat().st_size > 16 * 1024**2:
         raise ValueError("Missing or oversized model checkpoint.")
     model.load_state_dict(torch.load(checkpoint, map_location="cuda", weights_only=True), strict=True)
     model.eval()
+    phase("verify_prepare")
     x = torch.tensor(images["test_x"], device="cuda", dtype=torch.float32).permute(0, 3, 1, 2) / 255
     truth = json.loads((private / "test_labels.json").read_text())
     if len(truth) != len(x):
         raise ValueError("Private labels do not match the evaluation images.")
+    phase("verify_compute")
     with torch.no_grad():
         if captions:
             from nltk.translate.bleu_score import SmoothingFunction, corpus_bleu
@@ -126,6 +140,7 @@ def evaluate(mode, data, checkpoint, private, *, epochs=2, training_hook=None):
     if not math.isfinite(score):
         raise ValueError("Vision evaluation score must be finite.")
     torch.cuda.synchronize()
+    phase("complete")
     return {
         "reward": score,
         "bleu4" if captions else "accuracy": score,

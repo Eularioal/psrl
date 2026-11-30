@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="403.2pt" viewBox="0 0 576 403.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T15:06:45.544518</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 403.2
+L 576 403.2
+L 576 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 23.76 95.04
+L 87.84 95.04
+Q 93.6 95.04 93.6 100.8
+L 93.6 150.48
+Q 93.6 156.24 87.84 156.24
+L 23.76 156.24
+Q 18 156.24 18 150.48
+L 18 100.8
+Q 18 95.04 23.76 95.04
+z
+" clip-path="url(#pb1f776c9a7)" style="fill: #edf0f3; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 100.8 95.04
+L 550.08 95.04
+Q 555.84 95.04 555.84 100.8
+L 555.84 150.48
+Q 555.84 156.24 550.08 156.24
+L 100.8 156.24
+Q 95.04 156.24 95.04 150.48
+L 95.04 100.8
+Q 95.04 95.04 100.8 95.04
+z
+" clip-path="url(#pb1f776c9a7)" style="fill: #fff0df; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 23.76 203.76
+L 87.84 203.76
+Q 93.6 203.76 93.6 209.52
+L 93.6 259.2
+Q 93.6 264.96 87.84 264.96
+L 23.76 264.96
+Q 18 264.96 18 259.2
+L 18 209.52
+Q 18 203.76 23.76 203.76
+z
+" clip-path="url(#pb1f776c9a7)" style="fill: #e6f1fa; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 100.8 203.76
+L 242.64 203.76
+Q 248.4 203.76 248.4 209.52
+L 248.4 259.2
+Q 248.4 264.96 242.64 264.96
+L 100.8 264.96
+Q 95.04 264.96 95.04 259.2
+L 95.04 209.52
+Q 95.04 203.76 100.8 203.76
+z
+" clip-path="url(#pb1f776c9a7)" style="fill: #e6f1fa; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 255.6 203.76
+L 282.24 203.76
+Q 288 203.76 288 209.52
+L 288 259.2
+Q 288 264.96 282.24 264.96
+L 255.6 264.96
+Q 249.84 264.96 249.84 259.2
+L 249.84 209.52
+Q 249.84 203.76 255.6 203.76
+z
+" clip-path="url(#pb1f776c9a7)" style="fill: #e6f1fa; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 295.2 203.76
+L 511.92 203.76
+Q 517.68 203.76 517.68 209.52
+L 517.68 259.2
+Q 517.68 264.96 511.92 264.96
+L 295.2 264.96
+Q 289.44 264.96 289.44 259.2
+L 289.44 209.52
+Q 289.44 203.76 295.2 203.76
+z
+" clip-path="url(#pb1f776c9a7)" style="fill: #e2f3e9; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 524.88 203.76
+L 551.52 203.76
+Q 557.28 203.76 557.28 209.52
+L 557.28 259.2
+Q 557.28 264.96 551.52 264.96
+L 524.88 264.96
+Q 519.12 264.96 519.12 259.2
+L 519.12 209.52
+Q 519.12 203.76 524.88 203.76
+z
+" clip-path="url(#pb1f776c9a7)" style="fill: #fff0df; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 17px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="17.28" y="27.44375" transform="rotate(-0 17.28 27.44375)">视觉任务计时修复：工作没变，耗时归属更准确</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="50.971875" transform="rotate(-0 18 50.971875)">教学假设：总工作 70 秒，忽略模块加载与 CUDA 探活等小项。</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="81.492422" transform="rotate(-0 18 81.492422)">旧口径：torch 导入漏计，evaluate 整段都叫 compute</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="26.64" y="115.551875" transform="rotate(-0 26.64 115.551875)">导入 10s</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="26.64" y="140.705625" transform="rotate(-0 26.64 140.705625)">未计入</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="103.68" y="115.551875" transform="rotate(-0 103.68 115.551875)">所谓计算 60s</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="103.68" y="140.7525" transform="rotate(-0 103.68 140.7525)">读数据 20＋建模 5＋迭代 30＋保存 5</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="190.974141" transform="rotate(-0 18 190.974141)">新口径：阶段分别记录，计算区间只覆盖迭代工作</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="26.64" y="224.271875" transform="rotate(-0 26.64 224.271875)">导入</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="26.64" y="249.4725" transform="rotate(-0 26.64 249.4725)">10s</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="103.68" y="224.246484" transform="rotate(-0 103.68 224.246484)">数据读取</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="103.68" y="249.4725" transform="rotate(-0 103.68 249.4725)">20s</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="258.48" y="224.271875" transform="rotate(-0 258.48 224.271875)">建模</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="258.48" y="249.402187" transform="rotate(-0 258.48 249.402187)">5s</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="298.08" y="224.271875" transform="rotate(-0 298.08 224.271875)">迭代计算</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="298.08" y="249.4725" transform="rotate(-0 298.08 249.4725)">30s</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="527.76" y="224.297266" transform="rotate(-0 527.76 224.297266)">保存</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="527.76" y="249.402187" transform="rotate(-0 527.76 249.402187)">5s</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="296.445" transform="rotate(-0 18 296.445)">60 → 30 秒是口径纠正，任务总用时仍为 70 秒，不是提速。</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="325.988437" transform="rotate(-0 18 325.988437)">阶段切换先等 CUDA 完成，把异步工作算回提交它的阶段。</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="352.605" transform="rotate(-0 18 352.605)">阶段开始立即写日志，普通异常记录失败阶段并继续抛出。</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="383.588437" transform="rotate(-0 18 383.588437)">计算仍包含 CPU 发起工作与同步等待，不等于纯 GPU 内核时间。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb1f776c9a7">
+   <rect x="0" y="0" width="576" height="403.2"/>
+  </clipPath>
+ </defs>
+</svg>

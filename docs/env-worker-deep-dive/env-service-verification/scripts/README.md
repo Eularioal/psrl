@@ -322,3 +322,5 @@ python docs/env-worker-deep-dive/env-service-verification/scripts/partition_matr
 - [十步完成结果图](plot_completed_long.py)：读取两场景三组原始计时，生成[初始化、训练与完整用时分解图](../../experiments/partition-long-completed.png)。
 
 - [plot_vision_startup_audit.py](plot_vision_startup_audit.py) 从本地十步分段审计生成初始化对照图。需要 Matplotlib 和中文字体，输出位于 experiments 的 vision-startup-audit PNG／SVG。
+
+- [draw_vision_timing.py](draw_vision_timing.py)：激活项目环境后运行 `python docs/env-worker-deep-dive/env-service-verification/scripts/draw_vision_timing.py`，生成 experiments 下的 `vision-phase-timing.png` 与 SVG。复用同目录 Docker 绘图辅助函数，需 Matplotlib 和 DroidSansFallback 字体。图示为教学数字，不启动实验。
