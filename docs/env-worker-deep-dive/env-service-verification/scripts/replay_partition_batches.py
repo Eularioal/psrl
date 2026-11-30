@@ -1,15 +1,20 @@
 """Compare Episode holding, static commands, and dynamic borrowing on matched traces."""
 
 import argparse
+import heapq
 import json
 import math
 import random
+import runpy
 import statistics
 from collections import deque
 from dataclasses import asdict, dataclass
+from importlib.util import find_spec
 from pathlib import Path
 
-from psrl.workers.gen.rollout_coordination.env_partition import PartitionPolicy
+# Load the policy without importing the Ray rollout coordinator.
+_policy_file = Path(find_spec("psrl.workers.gen").origin).parent / "rollout_coordination" / "env_partition.py"
+PartitionPolicy = runpy.run_path(str(_policy_file))["PartitionPolicy"]
 
 TICK_S = 1
 REQUEST_CAP = 16
@@ -56,6 +61,8 @@ class Trajectory:
     queued_at: int = 0
     remaining: float = 0
     lease: int = -1
+    setup_s: float = 0
+    cleanup_s: float = 0
 
 
 def trace_profiles(directory, dedicated_units=None):
@@ -95,11 +102,17 @@ def cifar_profiles(evidence):
 class Replay:
     """Replay a single batch with ordered requests and physical GPU roles."""
 
-    def __init__(self, scenario, durations, policy):
+    def __init__(self, scenario, durations, policy, *, session_times=None):
         self.scenario = scenario
         self.command_mode = policy != "episode_static"
         self.dynamic = policy == "command_elastic"
         self.jobs = [Trajectory(row) for row in durations]
+        if session_times is not None:
+            for job, (setup, cleanup) in zip(self.jobs, session_times, strict=True):
+                job.setup_s = setup
+                job.cleanup_s = cleanup
+        self.setting_up = []
+        self.cleaning_up = []
         self.pending_model = deque(range(len(self.jobs)))
         self.pending_env = deque()
         self.model_gpus = list(range(scenario.replicas))
@@ -125,6 +138,13 @@ class Replay:
         running[gpu].add(job)
 
     def dispatch(self, now):
+        while self.setting_up and self.setting_up[0][0] <= now:
+            ready, job, gpu = heapq.heappop(self.setting_up)
+            if gpu < 0:
+                self.jobs[job].queued_at = ready
+                self.pending_env.append(job)
+            else:
+                self.start(job, gpu, self.env_running)
         resident = [gpu for gpu in self.model_gpus if self.role[gpu] == "resident"]
         while self.pending_model:
             gpu = min(resident, key=lambda i: (len(self.model_running[i]), i))
@@ -162,7 +182,17 @@ class Replay:
                 self.env_reservations[gpu] += 1
             self.env_wait.append(now - record.queued_at)
             self.placements[kind] += 1
-            self.start(job, gpu, self.env_running)
+            if not self.command_mode and record.setup_s:
+                heapq.heappush(self.setting_up, (now + math.ceil(record.setup_s), job, gpu))
+            else:
+                self.start(job, gpu, self.env_running)
+
+    def finish(self, job):
+        """Release the episode reservation when session cleanup completes."""
+        lease = self.jobs[job].lease
+        if lease >= 0:
+            self.env_reservations[lease] -= 1
+        self.finished += 1
 
     def change_roles(self, now):
         if not self.dynamic:
@@ -199,6 +229,9 @@ class Replay:
             self.transition = (action, gpu, None)
 
     def progress(self, now):
+        while self.cleaning_up and self.cleaning_up[0][0] <= now:
+            _, job = heapq.heappop(self.cleaning_up)
+            self.finish(job)
         finished = []
         contention = {gpu for gpu, model in self.model_running.items() if model and self.env_running[gpu]}
         for running in (self.model_running, self.env_running):
@@ -216,14 +249,17 @@ class Replay:
             record.stage += 1
             record.queued_at = now
             if record.stage == 5:
-                if record.lease >= 0:
-                    self.env_reservations[record.lease] -= 1
-                self.finished += 1
+                if record.cleanup_s:
+                    heapq.heappush(self.cleaning_up, (now + math.ceil(record.cleanup_s), job))
+                else:
+                    self.finish(job)
             elif record.stage % 2 == 0:
                 self.pending_model.append(job)
             elif record.lease >= 0:
                 self.placements["dedicated"] += 1
                 self.start(job, record.lease, self.env_running)
+            elif self.command_mode and record.stage == 1 and record.setup_s:
+                heapq.heappush(self.setting_up, (now + math.ceil(record.setup_s), job, -1))
             else:
                 self.pending_env.append(job)
 
