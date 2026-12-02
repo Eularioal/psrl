@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="403.2pt" viewBox="0 0 576 403.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-03T01:02:50.239399</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 403.2
+L 576 403.2
+L 576 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 23.76 90.72
+L 167.04 90.72
+Q 172.8 90.72 172.8 96.48
+L 172.8 162
+Q 172.8 167.76 167.04 167.76
+L 23.76 167.76
+Q 18 167.76 18 162
+L 18 96.48
+Q 18 90.72 23.76 90.72
+z
+" clip-path="url(#ped97d161e8)" style="fill: #fff0df; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 214.56 90.72
+L 372.24 90.72
+Q 378 90.72 378 96.48
+L 378 162
+Q 378 167.76 372.24 167.76
+L 214.56 167.76
+Q 208.8 167.76 208.8 162
+L 208.8 96.48
+Q 208.8 90.72 214.56 90.72
+z
+" clip-path="url(#ped97d161e8)" style="fill: #e6f1fa; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 220.32 152.64
+L 245.52 152.64
+L 245.52 159.84
+L 220.32 159.84
+z
+" clip-path="url(#ped97d161e8)" style="fill: #648db0; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 254.16 152.64
+L 279.36 152.64
+L 279.36 159.84
+L 254.16 159.84
+z
+" clip-path="url(#ped97d161e8)" style="fill: #648db0; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 288 152.64
+L 313.2 152.64
+L 313.2 159.84
+L 288 159.84
+z
+" clip-path="url(#ped97d161e8)" style="fill: #648db0; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 321.84 152.64
+L 347.04 152.64
+L 347.04 159.84
+L 321.84 159.84
+z
+" clip-path="url(#ped97d161e8)" style="fill: #648db0; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 410.4 90.72
+L 552.24 90.72
+Q 558 90.72 558 96.48
+L 558 162
+Q 558 167.76 552.24 167.76
+L 410.4 167.76
+Q 404.64 167.76 404.64 162
+L 404.64 96.48
+Q 404.64 90.72 410.4 90.72
+z
+" clip-path="url(#ped97d161e8)" style="fill: #fff0df; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 23.76 233.28
+L 167.04 233.28
+Q 172.8 233.28 172.8 239.04
+L 172.8 304.56
+Q 172.8 310.32 167.04 310.32
+L 23.76 310.32
+Q 18 310.32 18 304.56
+L 18 239.04
+Q 18 233.28 23.76 233.28
+z
+" clip-path="url(#ped97d161e8)" style="fill: #fff0df; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 214.56 233.28
+L 372.24 233.28
+Q 378 233.28 378 239.04
+L 378 304.56
+Q 378 310.32 372.24 310.32
+L 214.56 310.32
+Q 208.8 310.32 208.8 304.56
+L 208.8 239.04
+Q 208.8 233.28 214.56 233.28
+z
+" clip-path="url(#ped97d161e8)" style="fill: #e2f3e9; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 220.32 295.2
+L 245.52 295.2
+L 245.52 302.4
+L 220.32 302.4
+z
+" clip-path="url(#ped97d161e8)" style="fill: #edf0f3; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 254.16 295.2
+L 279.36 295.2
+L 279.36 302.4
+L 254.16 302.4
+z
+" clip-path="url(#ped97d161e8)" style="fill: #edf0f3; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 288 295.2
+L 313.2 295.2
+L 313.2 302.4
+L 288 302.4
+z
+" clip-path="url(#ped97d161e8)" style="fill: #edf0f3; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 321.84 295.2
+L 347.04 295.2
+L 347.04 302.4
+L 321.84 302.4
+z
+" clip-path="url(#ped97d161e8)" style="fill: #edf0f3; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 174.799512 272.16
+Q 190.801573 272.16 204.902976 272.16
+" clip-path="url(#ped97d161e8)" style="fill: none; stroke: #486981; stroke-width: 1.7; stroke-linecap: round"/>
+    <path d="M 198.902976 269.16
+L 204.902976 272.16
+L 198.902976 275.16
+z
+" clip-path="url(#ped97d161e8)" style="fill: #486981; stroke: #486981; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 410.4 233.28
+L 552.24 233.28
+Q 558 233.28 558 239.04
+L 558 304.56
+Q 558 310.32 552.24 310.32
+L 410.4 310.32
+Q 404.64 310.32 404.64 304.56
+L 404.64 239.04
+Q 404.64 233.28 410.4 233.28
+z
+" clip-path="url(#ped97d161e8)" style="fill: #fff0df; stroke: #8097a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 185.04 122.4
+L 199.44 136.8
+" clip-path="url(#ped97d161e8)" style="fill: none; stroke: #c26332; stroke-width: 3; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 185.04 136.8
+L 199.44 122.4
+" clip-path="url(#ped97d161e8)" style="fill: none; stroke: #c26332; stroke-width: 3; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 17px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="17.28" y="27.709375" transform="rotate(-0 17.28 27.709375)">归还确认报错：仍须尝试删除自己创建的容器</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="50.948438" transform="rotate(-0 18 50.948438)">同一故障：会话 A 停止时，MPS 归还确认报错。以下是控制流示意。</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 14px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="77.058594" transform="rotate(-0 18 77.058594)">修复前：异常阻断删除</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="26.64" y="111.231875" transform="rotate(-0 26.64 111.231875)">Router 控制通道</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="26.64" y="144.329063" transform="rotate(-0 26.64 144.329063)">归还确认抛出错误 E</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="217.44" y="111.282656" transform="rotate(-0 217.44 111.282656)">会话 A 的容器</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="217.44" y="144.3525" transform="rotate(-0 217.44 144.3525)">删除未被调用</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="413.28" y="111.181094" transform="rotate(-0 413.28 111.181094)">账本与上层结果</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="413.28" y="144.188438" transform="rotate(-0 413.28 144.188438)">仍报 E，不提前放行</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="189.885" transform="rotate(-0 18 189.885)">容器可能残留。控制通道失败，不应成为跳过物理删除的理由。</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 14px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="219.3725" transform="rotate(-0 18 219.3725)">修复后：记录原错，继续删除</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="26.64" y="253.791875" transform="rotate(-0 26.64 253.791875)">Router 控制通道</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="26.64" y="286.889062" transform="rotate(-0 26.64 286.889062)">归还确认抛出错误 E</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="217.44" y="253.842656" transform="rotate(-0 217.44 253.842656)">会话 A 的容器</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="217.44" y="286.9125" transform="rotate(-0 217.44 286.9125)">删除已尝试</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="413.28" y="253.741094" transform="rotate(-0 413.28 253.741094)">账本与上层结果</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="413.28" y="286.748437" transform="rotate(-0 413.28 286.748437)">仍报 E，不提前放行</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="332.421562" transform="rotate(-0 18 332.421562)">删除也失败：保留 E，另记删除错误，物理清理继续待确认。</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="364.125" transform="rotate(-0 18 364.125)">蓝色小块表示容器内资源；灰色表示删除已尝试，不证明资源已消失。</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #193348" x="18" y="386.928672" transform="rotate(-0 18 386.928672)">复用设备前仍需检查真实进程和容器。持续卡住与重复取消不在本次保证内。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="ped97d161e8">
+   <rect x="0" y="0" width="576" height="403.2"/>
+  </clipPath>
+ </defs>
+</svg>

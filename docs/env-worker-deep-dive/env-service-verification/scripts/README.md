@@ -329,3 +329,5 @@ python docs/env-worker-deep-dive/env-service-verification/scripts/partition_matr
 - [draw_partition_budget.py](draw_partition_budget.py)：激活项目环境后运行 `python docs/env-worker-deep-dive/env-service-verification/scripts/draw_partition_budget.py`，生成 experiments 下的 `partition-budget-preflight.png` 与 SVG。依赖同目录绘图辅助函数、Matplotlib 和 DroidSansFallback 字体，不启动实验。
 
 - [draw_failure_cleanup.py](draw_failure_cleanup.py)：在已具备 Matplotlib 与 DroidSansFallback 字体的项目环境中直接运行，生成 experiments 下的 `failure-cleanup-order.png` 与 SVG。图示对比同一训练异常下的关闭调用顺序，不启动训练。原理与验证边界见[训练异常收尾](../../knowledge/01-架构与执行/06-工程审查_待修复问题与优先级.md#训练异常收尾保留首因并尝试全部清理)。
+
+- [draw_provider_cleanup.py](draw_provider_cleanup.py)：在已具备 Matplotlib 与 DroidSansFallback 字体的项目环境运行，生成 experiments 下的 `provider-stop-failure.png` 与 SVG。图示说明 GPU 归还确认报错后的容器删除路径，不启动实验。见[容器停止修复](../../knowledge/01-架构与执行/06-工程审查_待修复问题与优先级.md#容器停止归还确认失败也要尝试删除)。

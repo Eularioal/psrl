@@ -185,13 +185,7 @@ class EnvWorkerEnvironment(ManagedGpuExecution, BaseEnvironment):
             raise ValueError("EnvWorker Harbor adapter requires delete=True for confirmed cleanup.")
         async with self._lifecycle_lock:
             self._invalidate()
-            try:
-                await self._close_gpu_execution()
-            finally:
-                if getattr(self, "_mps", None):
-                    await self._confirm_mps_return()
-                self._invalidate()
-                await self._cleanup()
+            await self._stop_gpu_execution(self._cleanup)
 
     async def _exec_unreserved(self, command, **kwargs):
         return await self._execute_command(command, **kwargs)

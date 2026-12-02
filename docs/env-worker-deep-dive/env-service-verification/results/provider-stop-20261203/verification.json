@@ -1,0 +1,20 @@
+{
+  "base_commit": "cfd18d8db9c23ff346a0830890b40700f44cd4dc",
+  "scope": "CPU fault injection into actual lifecycle providers. No live Docker, MPS or GPU experiment.",
+  "before": {
+    "cases": 14,
+    "failed": 6,
+    "passed": 8
+  },
+  "after": {
+    "targeted_cases": 16,
+    "related_cases": 39,
+    "passed": 55
+  },
+  "sha256": {
+    "psrl/workers/env_service/managed_execution.py": "bae15b1b1b1872cef0bd52addda8922ffd8f14cf1d64b2ecca16a0dc6c3e36b6",
+    "psrl/workers/env_service/docker.py": "c1278f311a0f4c5bc8d63b95e1dc201b4cfe57dee410d28d062aaaef3a8f4d48",
+    "psrl/workers/env_worker/harbor.py": "fac996d0fe89a53663b3ff7790c119044cdbd8aa347bc9115ff77669801b76fe",
+    "tests/env_service/test_provider_stop_failure.py": "27ac1ff786ea8a6b3f2d587e9ebdc792c18ad6352748997241f959fe6791d819"
+  }
+}

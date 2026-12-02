@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import logging
 import shlex
 import uuid
 from pathlib import Path
@@ -9,6 +10,8 @@ from pathlib import Path
 from psrl.workers.env_service import gpu_job_process
 from psrl.workers.env_service.gpu_execution import GpuExecutionBackend, reservation_policy
 from psrl.workers.env_service.gpu_jobs import GpuJob, GpuJobManager
+
+logger = logging.getLogger(__name__)
 
 
 class ManagedGpuExecution:
@@ -260,6 +263,19 @@ class ManagedGpuExecution:
                     execution.cancel()
                 await asyncio.gather(execution, return_exceptions=True)
             raise
+
+    async def _stop_gpu_execution(self, remove_containers):
+        """Attempt owned container removal even when GPU return confirmation fails."""
+        try:
+            await self._close_gpu_execution()
+        except BaseException:
+            try:
+                await remove_containers()
+            except BaseException:
+                logger.exception("Container removal also failed during GPU shutdown.")
+            raise
+        else:
+            await remove_containers()
 
     async def _close_gpu_execution(self):
         """Drain owned jobs before either lifecycle provider removes its containers."""

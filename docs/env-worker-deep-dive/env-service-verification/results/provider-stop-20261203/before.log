@@ -1,0 +1,58 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /apdcephfs_zwfy10_303541817/share_303541817/lw/psrl
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.14.2, hydra-core-1.3.4
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 14 items
+
+tests/env_service/test_provider_stop_failure.py FF......FFFF..           [100%]
+
+=================================== FAILURES ===================================
+_ test_stop_attempts_deletion_and_preserves_primary_error[mps-ManagedDockerEnvironment] _
+tests/env_service/test_provider_stop_failure.py:40: in test_stop_attempts_deletion_and_preserves_primary_error
+    delete.assert_awaited_once()
+/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/unittest/mock.py:2334: in assert_awaited_once
+    raise AssertionError(msg)
+E   AssertionError: Expected mock to have been awaited once. Awaited 0 times.
+_ test_stop_attempts_deletion_and_preserves_primary_error[mps-EnvWorkerEnvironment] _
+tests/env_service/test_provider_stop_failure.py:40: in test_stop_attempts_deletion_and_preserves_primary_error
+    delete.assert_awaited_once()
+/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/unittest/mock.py:2334: in assert_awaited_once
+    raise AssertionError(msg)
+E   AssertionError: Expected mock to have been awaited once. Awaited 0 times.
+_ test_stop_attempts_deletion_and_preserves_primary_error[both-ManagedDockerEnvironment] _
+tests/env_service/test_provider_stop_failure.py:40: in test_stop_attempts_deletion_and_preserves_primary_error
+    delete.assert_awaited_once()
+/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/unittest/mock.py:2334: in assert_awaited_once
+    raise AssertionError(msg)
+E   AssertionError: Expected mock to have been awaited once. Awaited 0 times.
+_ test_stop_attempts_deletion_and_preserves_primary_error[both-EnvWorkerEnvironment] _
+tests/env_service/test_provider_stop_failure.py:40: in test_stop_attempts_deletion_and_preserves_primary_error
+    delete.assert_awaited_once()
+/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/unittest/mock.py:2334: in assert_awaited_once
+    raise AssertionError(msg)
+E   AssertionError: Expected mock to have been awaited once. Awaited 0 times.
+_ test_stop_attempts_deletion_and_preserves_primary_error[cancel-ManagedDockerEnvironment] _
+tests/env_service/test_provider_stop_failure.py:40: in test_stop_attempts_deletion_and_preserves_primary_error
+    delete.assert_awaited_once()
+/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/unittest/mock.py:2334: in assert_awaited_once
+    raise AssertionError(msg)
+E   AssertionError: Expected mock to have been awaited once. Awaited 0 times.
+_ test_stop_attempts_deletion_and_preserves_primary_error[cancel-EnvWorkerEnvironment] _
+tests/env_service/test_provider_stop_failure.py:40: in test_stop_attempts_deletion_and_preserves_primary_error
+    delete.assert_awaited_once()
+/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/unittest/mock.py:2334: in assert_awaited_once
+    raise AssertionError(msg)
+E   AssertionError: Expected mock to have been awaited once. Awaited 0 times.
+============================== slowest durations ===============================
+
+(42 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+FAILED tests/env_service/test_provider_stop_failure.py::test_stop_attempts_deletion_and_preserves_primary_error[mps-ManagedDockerEnvironment]
+FAILED tests/env_service/test_provider_stop_failure.py::test_stop_attempts_deletion_and_preserves_primary_error[mps-EnvWorkerEnvironment]
+FAILED tests/env_service/test_provider_stop_failure.py::test_stop_attempts_deletion_and_preserves_primary_error[both-ManagedDockerEnvironment]
+FAILED tests/env_service/test_provider_stop_failure.py::test_stop_attempts_deletion_and_preserves_primary_error[both-EnvWorkerEnvironment]
+FAILED tests/env_service/test_provider_stop_failure.py::test_stop_attempts_deletion_and_preserves_primary_error[cancel-ManagedDockerEnvironment]
+FAILED tests/env_service/test_provider_stop_failure.py::test_stop_attempts_deletion_and_preserves_primary_error[cancel-EnvWorkerEnvironment]
+========================= 6 failed, 8 passed in 2.44s ==========================

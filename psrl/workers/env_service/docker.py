@@ -4,6 +4,7 @@ import asyncio
 import tempfile
 import threading
 import uuid
+from functools import partial
 from pathlib import Path
 
 import yaml
@@ -81,12 +82,7 @@ class ManagedDockerEnvironment(ManagedGpuExecution, DockerEnvironment):
         )
 
     async def stop(self, delete: bool):
-        try:
-            await self._close_gpu_execution()
-        finally:
-            if getattr(self, "_mps", None):
-                await self._confirm_mps_return()
-            await super().stop(delete=delete)
+        await self._stop_gpu_execution(partial(super().stop, delete=delete))
 
     async def start(self, force_build: bool):
         """Keep GPU ownership until every asynchronous container start is acknowledged."""
