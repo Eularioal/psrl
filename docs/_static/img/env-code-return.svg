@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="325.44pt" viewBox="0 0 576 325.44" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 325.44
+L 576 325.44
+L 576 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 24.48 66.24
+L 105.12 66.24
+Q 111.6 66.24 111.6 72.72
+L 111.6 105.84
+Q 111.6 112.32 105.12 112.32
+L 24.48 112.32
+Q 18 112.32 18 105.84
+L 18 72.72
+Q 18 66.24 24.48 66.24
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #e9eef2"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 136.08 66.24
+L 216.72 66.24
+Q 223.2 66.24 223.2 72.72
+L 223.2 105.84
+Q 223.2 112.32 216.72 112.32
+L 136.08 112.32
+Q 129.6 112.32 129.6 105.84
+L 129.6 72.72
+Q 129.6 66.24 136.08 66.24
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #f5e3b7"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 247.68 66.24
+L 328.32 66.24
+Q 334.8 66.24 334.8 72.72
+L 334.8 105.84
+Q 334.8 112.32 328.32 112.32
+L 247.68 112.32
+Q 241.2 112.32 241.2 105.84
+L 241.2 72.72
+Q 241.2 66.24 247.68 66.24
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #d3ecdf"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 359.28 66.24
+L 439.92 66.24
+Q 446.4 66.24 446.4 72.72
+L 446.4 105.84
+Q 446.4 112.32 439.92 112.32
+L 359.28 112.32
+Q 352.8 112.32 352.8 105.84
+L 352.8 72.72
+Q 352.8 66.24 359.28 66.24
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #d5e7fa"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 470.88 66.24
+L 551.52 66.24
+Q 558 66.24 558 72.72
+L 558 105.84
+Q 558 112.32 551.52 112.32
+L 470.88 112.32
+Q 464.4 112.32 464.4 105.84
+L 464.4 72.72
+Q 464.4 66.24 470.88 66.24
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #d3ecdf"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 113.599512 88.56
+Q 120.601679 88.56 126.262205 88.56
+" clip-path="url(#p6ce177f5ab)" style="fill: none; stroke: #668198; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 121.062205 85.96
+L 126.262205 88.56
+L 121.062205 91.16
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #668198; stroke: #668198; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 225.199512 88.56
+Q 232.201679 88.56 237.862205 88.56
+" clip-path="url(#p6ce177f5ab)" style="fill: none; stroke: #668198; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 232.662205 85.96
+L 237.862205 88.56
+L 232.662205 91.16
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #668198; stroke: #668198; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 336.799512 88.56
+Q 343.801679 88.56 349.462205 88.56
+" clip-path="url(#p6ce177f5ab)" style="fill: none; stroke: #668198; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 344.262205 85.96
+L 349.462205 88.56
+L 344.262205 91.16
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #668198; stroke: #668198; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 448.399512 88.56
+Q 455.401679 88.56 461.062205 88.56
+" clip-path="url(#p6ce177f5ab)" style="fill: none; stroke: #668198; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 455.862205 85.96
+L 461.062205 88.56
+L 455.862205 91.16
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #668198; stroke: #668198; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 78.48 122.4
+L 236.88 122.4
+L 236.88 146.88
+L 78.48 146.88
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #e9eef2; stroke: #ffffff; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 241.2 122.4
+L 345.6 122.4
+L 345.6 146.88
+L 241.2 146.88
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #d3ecdf; stroke: #ffffff; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 352.8 122.4
+L 558 122.4
+L 558 146.88
+L 352.8 146.88
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #d5e7fa; stroke: #ffffff; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 129.6 159.12
+L 237.6 159.12
+L 237.6 183.6
+L 129.6 183.6
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #f5e3b7; stroke: #ffffff; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 241.2 159.12
+L 345.6 159.12
+L 345.6 183.6
+L 241.2 183.6
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #d3ecdf; stroke: #ffffff; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 352.8 159.12
+L 464.4 159.12
+L 464.4 183.6
+L 352.8 183.6
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #d5e7fa; stroke: #ffffff; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 464.4 159.12
+L 558 159.12
+L 558 183.6
+L 464.4 183.6
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #d3ecdf; stroke: #ffffff; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 129.6 199.44
+L 464.4 199.44
+L 464.4 223.92
+L 129.6 223.92
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #f5e3b7; stroke: #ffffff; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 464.4 199.44
+L 558 199.44
+L 558 223.92
+L 464.4 223.92
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #d3ecdf; stroke: #ffffff; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 24.48 262.8
+L 551.52 262.8
+Q 558 262.8 558 269.28
+L 558 300.24
+Q 558 306.72 551.52 306.72
+L 24.48 306.72
+Q 18 306.72 18 300.24
+L 18 269.28
+Q 18 262.8 24.48 262.8
+z
+" clip-path="url(#p6ce177f5ab)" style="fill: #f8dfd9"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 17px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #20384e" x="18" y="27.970664" transform="rotate(-0 18 27.970664)">一条命令返回后，GPU 什么时候能给下一条？</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #425b70" x="18" y="47.11043" transform="rotate(-0 18 47.11043)">教学示意。Router 的命令状态、容器输出和节点确认沿同一方向向右。</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #20384e" x="27.36" y="83.757656" transform="rotate(-0 27.36 83.757656)">waiting</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #20384e" x="27.36" y="101.067461" transform="rotate(-0 27.36 101.067461)">排队</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #20384e" x="138.96" y="83.757656" transform="rotate(-0 138.96 83.757656)">enabling</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #20384e" x="138.96" y="101.088945" transform="rotate(-0 138.96 101.088945)">发设备授权</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #20384e" x="250.56" y="83.757656" transform="rotate(-0 250.56 83.757656)">active</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #20384e" x="250.56" y="101.11043" transform="rotate(-0 250.56 101.11043)">容器命令运行</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #20384e" x="362.16" y="83.757656" transform="rotate(-0 362.16 83.757656)">returning</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #20384e" x="362.16" y="101.067461" transform="rotate(-0 362.16 101.067461)">节点物理归还</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #20384e" x="473.76" y="83.757656" transform="rotate(-0 473.76 83.757656)">completed</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #20384e" x="473.76" y="101.088945" transform="rotate(-0 473.76 101.088945)">释放 GPU 预算</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #20384e" x="18" y="137.330156" transform="rotate(-0 18 137.330156)">执行侧</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #20384e" x="157.68" y="137.952988" transform="rotate(-0 157.68 137.952988)">等准入与设备许可</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #20384e" x="293.4" y="137.908066" transform="rotate(-0 293.4 137.908066)">A 运行适配</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #20384e" x="455.4" y="137.930527" transform="rotate(-0 455.4 137.930527)">输出到手，A 可以处理结果</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #20384e" x="18" y="174.793594" transform="rotate(-0 18 174.793594)">节点侧</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #20384e" x="183.6" y="174.672988" transform="rotate(-0 183.6 174.672988)">核验容器和 epoch</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #20384e" x="293.4" y="174.672988" transform="rotate(-0 293.4 174.672988)">设备已开放</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #20384e" x="408.6" y="174.695449" transform="rotate(-0 408.6 174.695449)">关闭新设备访问</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #20384e" x="511.2" y="174.628066" transform="rotate(-0 511.2 174.628066)">已确认归还</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #20384e" x="18" y="215.137031" transform="rotate(-0 18 215.137031)">GPU 预算</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #20384e" x="297" y="214.992988" transform="rotate(-0 297 214.992988)">保留本请求的预算</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: middle; fill: #20384e" x="511.2" y="214.970527" transform="rotate(-0 511.2 214.970527)">可准入 B</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #20384e" x="18" y="250.128945" transform="rotate(-0 18 250.128945)">节点核对设备句柄与 CUDA 进程。异步作业可分别等待输出和物理归还。</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #20384e" x="27.36" y="280.633594" transform="rotate(-0 27.36 280.633594)">撤销或确认出现异常</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Droid Sans Fallback'; text-anchor: start; fill: #20384e" x="27.36" y="297.67043" transform="rotate(-0 27.36 297.67043)">调度器隔离相关资源，保留预算直至完成相应清理。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6ce177f5ab">
+   <rect x="0" y="0" width="576" height="325.44"/>
+  </clipPath>
+ </defs>
+</svg>

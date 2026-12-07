@@ -21,6 +21,7 @@ sd_hide_title: true
 | 想了解什么 | 直接阅读 |
 |---|---|
 | 当前结构与能力边界 | [Env架构现状](env-worker-deep-dive/knowledge/01-架构与执行/01-Env架构_现状与完整执行流程.md) |
+| 跟一条轨迹读实现和代码风格 | [Env 源码导读](env-worker-deep-dive/knowledge/01-架构与执行/07-源码导读_从会话到GPU归还.md) |
 | 相比基线的优势与限制 | [实验结论总览](env-worker-deep-dive/experiments/01-实验总览_调度收益与证据范围.md) |
 | 已做实验、条件和原始证据 | [九轮资源分区实验](env-worker-deep-dive/experiments/09-资源分区_静态卡池与推理余量共享.md) |
 | 用于研究交流的设计与实验 | [PSRL 环境 GPU 调度研究报告](env-worker-deep-dive/experiments/12-研究报告_PSRL环境GPU调度的设计与评估.md) |

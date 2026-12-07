@@ -16,6 +16,8 @@
 
 ## 文件与子目录
 
+- `env-code-*.png/.svg` 配合 [Env 源码导读](../../env-worker-deep-dive/knowledge/01-架构与执行/07-源码导读_从会话到GPU归还.md)，画出调用关系、两种资源寿命、显存准入、物理归还和推理卡角色转换。在有 Matplotlib 与中文字体的项目环境中，从仓库根目录运行 `python -I docs/env-worker-deep-dive/env-service-verification/scripts/plot_env_code_guide.py` 生成。 [绘图源码](../../env-worker-deep-dive/env-service-verification/scripts/plot_env_code_guide.py)
+
 - [论文原图与调度教学图集](literature-reviews/README.md)：作者原图、中文读图正文、来源清单与教学示意
 - [全文档彩图：布局、时间线、曲线与阅读地图](document-figures/README.md)
 - [NIXL六图：权重位置、登记、完成与共卡等待](nixl/README.md)，含PNG、SVG、绘图脚本及可分享的六页PDF

@@ -307,6 +307,7 @@ python docs/env-worker-deep-dive/env-service-verification/scripts/partition_matr
 - [plot_live_partition_results.py](plot_live_partition_results.py) 读取两步训练记录，生成当前五组对照、Episode 补测，以及实验八的历史启动和训练分段图。PNG 与 SVG 输出到 experiments 目录。生成历史启动分段图前先运行只读启动审计。
 - [plot_partition_baseline.py](plot_partition_baseline.py)：解释统一 episode 静态池的设备角色，以及同一 A、B 任务在 episode 与 command 下的预约时间线。激活项目环境后，在仓库根目录运行 `python -I docs/env-worker-deep-dive/env-service-verification/scripts/plot_partition_baseline.py`，生成 experiments 中的 `partition-episode-baseline.png` 和 SVG。图中时间是教学假设，不读取 GPU 或启动训练。
 - [plot_env_reading_guide.py](plot_env_reading_guide.py)：生成 `env-reading-guide` 阅读导航和 `env-current-layout` 当前执行布局，PNG 与 SVG 保存在 experiments。激活项目环境后，在仓库根目录运行 `python -I docs/env-worker-deep-dive/env-service-verification/scripts/plot_env_reading_guide.py`。图解释文档职责和已配置路径，不报告现场利用率，不启动 GPU 服务或训练。
+- [plot_env_code_guide.py](plot_env_code_guide.py) 用 Matplotlib 生成 Env 源码导读的五张教学图，PNG 与 SVG 输出到 `docs/_static/img/`。 [生成方法](../../../_static/img/README.md#文件与子目录)
 
 维护中的 `integrated_partition_training.py` 将预检、Ray 初始化、导入预检、配置预检和 driver 启动时间点写入 `status.json` 的 `startup_events`，供后续冻结实验区分启动等待。已完成及正在运行的历史快照保留原状。
 

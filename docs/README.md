@@ -274,6 +274,7 @@
 - [04 · GPU作业：生命周期与任务遥测](env-worker-deep-dive/knowledge/01-架构与执行/04-GPU作业_生命周期与任务遥测.md)
 - [05 · EnvRouter：配置恢复与Worker重试](env-worker-deep-dive/knowledge/01-架构与执行/05-EnvRouter_配置恢复与Worker重试.md)
 - [06 · 工程审查：待修复问题与优先级](env-worker-deep-dive/knowledge/01-架构与执行/06-工程审查_待修复问题与优先级.md)
+- [07 · Env 源码导读：从会话到 GPU 归还](env-worker-deep-dive/knowledge/01-架构与执行/07-源码导读_从会话到GPU归还.md)
 
 **`env-worker-deep-dive/knowledge/02-资源与调度`**
 
