@@ -31,6 +31,7 @@ CONFIG = dict(
     transition_timeout_s=2,
     sleep_memory_mb=1024,
     stats_max_age_s=10,
+    independent_idle_history=True,
 )
 
 
@@ -52,6 +53,144 @@ def test_gaps_reset_low_load_evidence_and_never_borrow_last_replica():
     assert policy.observe(10, 2, 0, 0, 0, True) is None
     assert policy.observe(12, 1, 1, 0, 0, True) is None
     assert policy.low_since is None
+
+
+def test_idle_history_is_ready_when_environment_demand_arrives():
+    policy = module.PartitionPolicy(dict(CONFIG, shrink_window_s=30))
+    for t in range(0, 60, 2):
+        assert policy.observe(t, 3, 0, 0, 0, False) is None
+    assert policy.observe(60, 3, 0, 0, 0, True) == "borrow"
+
+
+@pytest.mark.parametrize("configured", [False, None])
+def test_default_history_requires_environment_demand(configured):
+    config = dict(CONFIG, shrink_window_s=30)
+    if configured is None:
+        config.pop("independent_idle_history")
+    else:
+        config["independent_idle_history"] = configured
+    policy = module.PartitionPolicy(config)
+    for t in range(0, 90, 2):
+        assert policy.observe(t, 3, 0, 0, 0, t >= 60) is None
+    assert policy.observe(90, 3, 0, 0, 0, True) == "borrow"
+
+
+def test_transient_environment_demand_does_not_reset_inference_history():
+    policy = module.PartitionPolicy(CONFIG)
+    assert policy.observe(0, 3, 0, 0, 0, True) is None
+    assert policy.observe(2, 3, 0, 0, 0, False) is None
+    assert policy.observe(4, 3, 0, 0, 0, False) is None
+    assert policy.observe(6, 3, 0, 0, 0, True) == "borrow"
+
+
+@pytest.mark.parametrize("load,backlog", [(32, 0), (0, 1)])
+def test_inference_pressure_invalidates_history_before_environment_arrival(load, backlog):
+    policy = module.PartitionPolicy(CONFIG)
+    for t in (0, 2, 4, 6):
+        assert policy.observe(t, 3, 0, 0, 0, False) is None
+    assert policy.observe(8, 3, 0, load, backlog, False) is None
+    assert policy.low_since is None
+    for t in (10, 12, 14):
+        assert policy.observe(t, 3, 0, 0, 0, True) is None
+    assert policy.observe(16, 3, 0, 0, 0, True) == "borrow"
+
+
+def test_history_before_environment_arrival_still_requires_fresh_samples():
+    policy = module.PartitionPolicy(CONFIG)
+    for t in (0, 2, 4, 6):
+        assert policy.observe(t, 3, 0, 0, 0, False) is None
+    assert policy.observe(20, 3, 0, 0, 0, True) is None
+    assert policy.low_since == 20
+
+
+def test_role_change_resets_history_and_cooldown_still_blocks_borrowing(monkeypatch):
+    policy = module.PartitionPolicy(CONFIG)
+    for t in (0, 2, 4, 6):
+        assert policy.observe(t, 3, 0, 0, 0, False) is None
+    monkeypatch.setattr(module, "time", SimpleNamespace(monotonic=lambda: 6))
+    policy.changed()
+    assert policy.low_since is None
+    for t in range(8, 66, 2):
+        assert policy.observe(t, 2, 1, 0, 0, True) is None
+    assert policy.observe(66, 2, 1, 0, 0, True) == "borrow"
+
+
+def test_rlinf_request_count_donates_only_spare_replicas_under_environment_pressure():
+    policy = module.make_partition_policy(dict(CONFIG, decision_policy="rlinf_request_count"))
+    assert policy.observe(0, 3, 0, 32, 0, False) is None
+    assert policy.observe(2, 3, 0, 32, 0, True) == "borrow"
+    assert policy.observe(4, 2, 1, 32, 0, True) is None
+    assert policy.observe(6, 2, 1, 32, 1, True) == "restore"
+    assert policy.observe(8, 1, 2, 0, 0, True) is None
+
+
+def peak_policy():
+    return module.make_partition_policy(dict(
+        CONFIG, decision_policy="history_peak", peak_history_s=30, peak_warmup_s=6,
+        peak_cooldown_s=6, peak_capacity_fraction=0.8,
+    ))
+
+
+def test_peak_history_borrows_on_demand_without_restarting_observation():
+    policy = peak_policy()
+    for t in (0, 2, 4, 6):
+        assert policy.observe(t, 3, 0, 20, 0, False) is None
+    assert policy.observe(8, 3, 0, 10, 0, True) == "borrow"
+    assert policy.estimate["required_replicas"] == 2
+    assert policy.observe(10, 2, 1, 10, 0, True) is None
+    assert policy.estimate["spare_request_capacity"] == pytest.approx(5.6)
+
+
+def test_peak_keeps_recent_burst_and_recalls_during_cooldown():
+    policy = peak_policy()
+    assert policy.observe(0, 3, 0, 32, 0, True) is None
+    for t in range(2, 32, 2):
+        assert policy.observe(t, 3, 0, 8, 0, True) is None
+    assert policy.observe(32, 3, 0, 8, 0, True) == "borrow"
+    policy.last_change = 32
+    assert policy.observe(34, 2, 1, 20, 1, True) is None
+    assert policy.observe(36, 2, 1, 20, 10, True) == "restore"
+
+
+@pytest.mark.parametrize("boundary", ["gap", "invalidate", "changed"])
+def test_peak_requires_fresh_history_after_gaps_and_role_changes(boundary, monkeypatch):
+    policy = peak_policy()
+    for t in (0, 2, 4, 6):
+        policy.observe(t, 3, 0, 8, 0, False)
+    now = 8
+    if boundary == "gap":
+        now = 20
+    elif boundary == "changed":
+        monkeypatch.setattr(module, "time", SimpleNamespace(monotonic=lambda: 6))
+        policy.changed()
+    else:
+        policy.invalidate()
+    assert policy.observe(now, 2, 1, 8, 0, True) is None
+    assert policy.estimate["history_ready"] is False
+    for t in (now + 2, now + 4):
+        assert policy.observe(t, 2, 1, 8, 0, True) is None
+    assert policy.observe(now + 6, 2, 1, 8, 0, True) == "borrow"
+    assert policy.observe(now + 8, 1, 2, 8, 0, True) is None
+
+
+def test_peak_invalid_counts_discard_history():
+    policy = peak_policy()
+    policy.observe(0, 3, 0, 0, 0, False)
+    with pytest.raises(ValueError, match="integer counts"):
+        policy.observe(2, 3, 0, 0, -1, True)
+    assert not policy.history
+
+
+def test_firepool_publishes_idle_quota_then_recalls_one_gpu_on_its_sweep():
+    policy = module.make_partition_policy(dict(CONFIG, decision_policy="firepool_quota"))
+    assert policy.observe(0, 3, 0, 3, 0, True, replica_loads=(1, 1, 1)) is None
+    for t in (2, 4, 6, 8):
+        assert policy.observe(t, 3, 0, 2, 0, True, replica_loads=(1, 1, 0)) is None
+    assert policy.observe(10, 3, 0, 2, 0, True, replica_loads=(1, 1, 0)) == "borrow"
+    for t in (12, 14, 16, 18, 20, 22, 24, 26, 28):
+        assert policy.observe(t, 2, 1, 32, 1, True, replica_loads=(16, 16)) is None
+    assert policy.observe(30, 2, 1, 32, 1, True, replica_loads=(16, 16)) == "restore"
+    assert policy.observe(32, 3, 0, 3, 0, True, replica_loads=(1, 1, 1)) is None
 
 
 class PartitionModel(Model):
@@ -195,6 +334,25 @@ async def test_router_closes_commands_during_transition_and_preserves_host_unit(
     assert grant["status"] == "granted"
     assert lease.unit_id == "u"
     await scheduler.release(lease.lease_id, "r", grant["epoch"])
+
+
+@pytest.mark.asyncio
+async def test_lending_only_waits_for_borrowed_state_and_closes_on_restore():
+    _, scheduler, node, (lease, _, _), model = shared_setup()
+    scheduler.resident_enabled = False
+    scheduler.borrowed_command_cap = 4
+    for state in ("resident", "draining_shared"):
+        await scheduler.set_partition_state("u", state)
+        assert (await scheduler.acquire(lease.lease_id, "c", "r"))["status"] == "wait"
+        assert not node.active and not model._gpu_control.shared_commands
+    model.sleeping = True
+    await scheduler.set_partition_state("u", "borrowed")
+    grant = await scheduler.acquire(lease.lease_id, "c", "r")
+    assert grant["status"] == "granted"
+    await scheduler.set_partition_state("u", "restoring")
+    await scheduler.release(lease.lease_id, "r", grant["epoch"])
+    assert (await scheduler.acquire(lease.lease_id, "c", "next"))["status"] == "wait"
+    assert not node.active and not model._gpu_control.shared_commands
 
 
 @pytest.mark.asyncio
@@ -344,12 +502,16 @@ async def test_live_idle_load_can_accumulate_without_iteration_statistics():
     c.instance_to_model_version = {("a", 0): 4, ("b", 0): 4}
     c.replica_sync_tasks = {}
     c._gateway_get_json = AsyncMock(return_value={"pending_request_num": 0})
-    c.router.partition_snapshot = AsyncMock(return_value={"u": {"waiting": 1, "shared_active": 0}})
+    c.router.partition_snapshot = AsyncMock(return_value={"u": {"waiting": 0, "shared_active": 0}})
     loads = SimpleNamespace(env_partition_load=AsyncMock(return_value=0))
     c.server_handles = {"a": Remote(loads), "b": Remote(loads)}
     c._partition_transition = AsyncMock()
     await c._env_partition_tick()
+    c._partition_transition.assert_not_awaited()
     await asyncio.sleep(0.002)
+    await c._env_partition_tick()
+    c._partition_transition.assert_not_awaited()
+    c.router.partition_snapshot.return_value = {"u": {"waiting": 1, "shared_active": 0}}
     await c._env_partition_tick()
     c._partition_transition.assert_awaited_once_with("a", "borrow")
     loads.env_partition_load.side_effect = TimeoutError("unavailable")

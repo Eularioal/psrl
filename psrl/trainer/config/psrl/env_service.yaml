@@ -107,6 +107,8 @@ gpu_lending:
 
 # Shared commands retain profiled inference headroom and never initiate model sleep.
 gpu_sharing:
+  # Disabling resident admission preserves dedicated and fully borrowed GPU capacity.
+  resident_enabled: true
   safety_margin_mb: 1024
   max_command_s: 30
   reuse_sleeping: true
@@ -117,6 +119,12 @@ gpu_sharing:
 # Request capacity must be calibrated for the deployed model and input lengths.
 # Borrowed cards keep their original host leases and rejoin inference only after a version refresh.
 elastic_partition:
+  # Select history_peak to evaluate recent demand with a shorter observation.
+  decision_policy: full
+  peak_history_s: 30
+  peak_warmup_s: 6
+  peak_cooldown_s: 6
+  peak_capacity_fraction: 0.80
   # Allow resident commands through request draining and own-model sleep.
   handover_overlap: false
   enable: false
@@ -125,6 +133,8 @@ elastic_partition:
   shrink_fraction: 0.65
   restore_fraction: 0.90
   interval_s: 2
+  # Opt in to accumulating inference history before environment demand arrives.
+  independent_idle_history: false
   shrink_window_s: 30
   restore_window_s: 6
   cooldown_s: 60

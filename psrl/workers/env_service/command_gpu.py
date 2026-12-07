@@ -41,6 +41,7 @@ class GpuCommandScheduler:
         self.shared_deadlines = {}
         self.shared_max_command_s = 30.0
         self.reuse_sleeping = True
+        self.resident_enabled = True
         self.shared_margin_mb = 1024
         self.placement_policy = "least_pressure"
         self.partition_states = {}
@@ -158,6 +159,8 @@ class GpuCommandScheduler:
                     continue
                 role = self.partition_states.get(unit.unit_id, "resident")
                 if role not in ("resident", "draining_shared", "borrowed"):
+                    continue
+                if unit.shared_rollout_replica_rank is not None and not self.resident_enabled and role != "borrowed":
                     continue
                 active = sum(
                     r.unit_id == unit.unit_id and r.state in ("active", "returning", "quarantined")

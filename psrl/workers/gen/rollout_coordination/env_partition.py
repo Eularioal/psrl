@@ -9,7 +9,7 @@ from psrl.workers.gen.smg_adapter import build_pause_resume_payload, build_weigh
 
 
 class PartitionPolicy:
-    """Require sustained pressure and spare request capacity before changing roles."""
+    """Observe spare inference capacity and borrow only for current environment demand."""
 
     def __init__(self, config):
         self.config = config
@@ -18,13 +18,13 @@ class PartitionPolicy:
         self.last_change = -math.inf
         self.last_sample = None
 
-    def observe(self, now, active, borrowed, load, backlog, pressure):
+    def observe(self, now, active, borrowed, load, backlog, pressure, *, replica_loads=()):
         """Choose one transition using request counts from the same observation."""
         c = self.config
         if self.last_sample is not None and now - self.last_sample > 3 * c["interval_s"]:
             self.low_since = self.high_since = None
         self.last_sample = now
-        low = pressure and not backlog and active > c["min_replicas"]
+        low = (pressure or c.get("independent_idle_history", False)) and not backlog and active > c["min_replicas"]
         low = low and load <= (active - 1) * c["request_capacity"] * c["shrink_fraction"]
         high = borrowed and (backlog > 0 or load > active * c["request_capacity"] * c["restore_fraction"])
         self.low_since = (self.low_since if self.low_since is not None else now) if low else None
@@ -33,7 +33,7 @@ class PartitionPolicy:
             return "restore"
         if now - self.last_change < c["cooldown_s"]:
             return None
-        if self.low_since is not None and now - self.low_since >= c["shrink_window_s"]:
+        if pressure and self.low_since is not None and now - self.low_since >= c["shrink_window_s"]:
             return "borrow"
         return None
 
@@ -41,6 +41,122 @@ class PartitionPolicy:
         """Discard observations gathered under the previous allocation."""
         self.last_change = time.monotonic()
         self.low_since = self.high_since = None
+
+    def invalidate(self):
+        """Discard observations across a failed probe or synchronization boundary."""
+        self.low_since = self.high_since = self.last_sample = None
+
+
+class PeakRequestPolicy(PartitionPolicy):
+    """Reserve inference capacity using recent demand and an explicit safety margin."""
+
+    def __init__(self, config):
+        super().__init__(config)
+        self.history = deque()
+        self.estimate = {}
+        for key in ("peak_history_s", "peak_warmup_s", "peak_cooldown_s"):
+            if not math.isfinite(config[key]) or config[key] <= 0:
+                raise ValueError("Peak policy durations must be finite and positive.")
+        if config["peak_warmup_s"] > config["peak_history_s"]:
+            raise ValueError("Peak warmup must fit inside the history window.")
+        if not 0 < config["peak_capacity_fraction"] < config["restore_fraction"] <= 1:
+            raise ValueError("Peak capacity must leave margin below the restore threshold.")
+
+    def invalidate(self):
+        super().invalidate()
+        self.history.clear()
+        self.estimate = {}
+
+    def changed(self):
+        super().changed()
+        self.invalidate()
+
+    def observe(self, now, active, borrowed, load, backlog, pressure, *, replica_loads=()):
+        c = self.config
+        if any(type(value) is not int or value < 0 for value in (load, backlog, active, borrowed)):
+            self.invalidate()
+            raise ValueError("Peak policy requires nonnegative integer counts.")
+        if self.last_sample is not None and (now <= self.last_sample or now - self.last_sample > 3 * c["interval_s"]):
+            self.invalidate()
+        self.last_sample = now
+        self.history.append((now, load + backlog))
+        while self.history[0][0] < now - c["peak_history_s"]:
+            self.history.popleft()
+        peak = max(value for _, value in self.history)
+        capacity = c["request_capacity"] * c["peak_capacity_fraction"]
+        required = max(c["min_replicas"], math.ceil(peak / capacity))
+        ready = now - self.history[0][0] >= c["peak_warmup_s"]
+        self.estimate = {
+            "peak_requests": peak,
+            "required_replicas": required,
+            "safe_request_capacity_per_replica": capacity,
+            "spare_request_capacity": max(0, active * capacity - peak),
+            "history_ready": ready,
+        }
+        # Recall takes precedence over borrowing cooldown and incomplete history.
+        if borrowed and load + backlog > active * c["request_capacity"] * c["restore_fraction"]:
+            return "restore"
+        if ready and pressure and not backlog and active > required and now - self.last_change >= c["peak_cooldown_s"]:
+            return "borrow"
+        return None
+
+
+class RlinfRequestCountPolicy(PartitionPolicy):
+    """Adapt RLinf's release bound to the PSRL environment pool."""
+
+    def observe(self, now, active, borrowed, load, backlog, pressure, *, replica_loads=()):
+        self.last_sample = now
+        c = self.config
+        required = max(c["min_replicas"], math.ceil((load + backlog) / c["request_capacity"]))
+        if borrowed and required > active:
+            return "restore"
+        if pressure and active > required:
+            return "borrow"
+        return None
+
+
+class FirepoolQuotaPolicy(PartitionPolicy):
+    """Adapt Firepool Appendix A.7 to idle rollout replicas and draining recall."""
+
+    def __init__(self, config):
+        super().__init__(config)
+        self.clock_origin = None
+        self.quota_tick = self.recall_tick = -1
+        self.lending_ceiling = 0
+
+    def observe(self, now, active, borrowed, load, backlog, pressure, *, replica_loads=()):
+        c = self.config
+        if self.clock_origin is None:
+            self.clock_origin = now
+        self.last_sample = now
+        elapsed = now - self.clock_origin
+        quota_tick, recall_tick = int(elapsed // 10), int(elapsed // 15)
+        idle = replica_loads.count(0)
+        required = max(c["min_replicas"], math.ceil((load + backlog) / c["request_capacity"]))
+        if quota_tick != self.quota_tick:
+            self.quota_tick = quota_tick
+            self.lending_ceiling = max(0, min(active + borrowed - required, borrowed + idle))
+        if recall_tick != self.recall_tick:
+            self.recall_tick = recall_tick
+            if borrowed > self.lending_ceiling:
+                return "restore"
+        if pressure and idle and active > required and borrowed < self.lending_ceiling:
+            return "borrow"
+        return None
+
+
+def make_partition_policy(config):
+    """Select the batch decision rule before configuring physical handoff."""
+    name = config.get("decision_policy", "full")
+    policies = {
+        "full": PartitionPolicy,
+        "history_peak": PeakRequestPolicy,
+        "rlinf_request_count": RlinfRequestCountPolicy,
+        "firepool_quota": FirepoolQuotaPolicy,
+    }
+    if name not in policies:
+        raise ValueError(f"Unknown environment partition decision policy {name!r}.")
+    return policies[name](config)
 
 
 class EnvPartitionMixin:
@@ -51,6 +167,7 @@ class EnvPartitionMixin:
         c = dict(self.config.psrl.env_service.elastic_partition)
         if not c["enable"]:
             return
+        policy = make_partition_policy(c)
         if hasattr(self, "_env_partition_units"):
             raise ValueError("Environment partition controller is already configured.")
         if self.config.psrl.ps_mode != "nixl_cpu" or self.config.psrl.profile.fix_weight:
@@ -92,7 +209,7 @@ class EnvPartitionMixin:
         self._env_partition_config = c
         self._env_partition_units = mapped
         self._env_partition_states = dict.fromkeys(mapped, "resident")
-        self._env_partition_policy = PartitionPolicy(c)
+        self._env_partition_policy = policy
         self._env_partition_events = deque(maxlen=1024)
         await router.configure_partition_commands.remote(c["borrowed_max_gpu_commands"])
         self._env_partition_task = asyncio.create_task(self._env_partition_loop())
@@ -100,6 +217,7 @@ class EnvPartitionMixin:
     def env_partition_status(self):
         """Expose decisions and acknowledged roles for experiment audits."""
         return {
+            "decision_policy": getattr(self, "_env_partition_config", {}).get("decision_policy", "full"),
             "states": dict(getattr(self, "_env_partition_states", {})),
             "events": list(getattr(self, "_env_partition_events", ())),
         }
@@ -211,7 +329,7 @@ class EnvPartitionMixin:
         elif any(self.instance_to_model_version[(r, 0)] != self.ps_model_version for r in active):
             reason = "weight_version_mismatch"
         if reason:
-            self._env_partition_policy.low_since = self._env_partition_policy.high_since = None
+            self._env_partition_policy.invalidate()
             self._env_partition_events.append({"at": time.time(), "skipped": reason})
             return
         # Query the live frontend even when idle: iteration logs are not heartbeats.
@@ -222,7 +340,7 @@ class EnvPartitionMixin:
             if any(type(n) is not int or n < 0 for n in loads):
                 raise ValueError("Invalid live request count.")
         except (TimeoutError, RuntimeError, ValueError) as exc:
-            self._env_partition_policy.low_since = self._env_partition_policy.high_since = None
+            self._env_partition_policy.invalidate()
             self._env_partition_events.append(
                 {"at": time.time(), "skipped": "live_load_unavailable", "error": repr(exc)}
             )
@@ -236,7 +354,10 @@ class EnvPartitionMixin:
         now = time.monotonic()
         policy = self._env_partition_policy
         previous = policy.last_sample
-        action = policy.observe(now, len(active), len(borrowed), sum(counts.values()), backlog, need_env)
+        action = policy.observe(
+            now, len(active), len(borrowed), sum(counts.values()), backlog, need_env,
+            replica_loads=tuple(counts.values()),
+        )
         self._env_partition_events.append(
             {
                 "at": time.time(),
@@ -250,6 +371,7 @@ class EnvPartitionMixin:
                 "borrowed": len(borrowed),
                 "env_pressure": need_env,
                 "action": action,
+                "capacity_estimate": getattr(policy, "estimate", {}),
             }
         )
         if action:
