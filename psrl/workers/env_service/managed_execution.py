@@ -175,6 +175,15 @@ class ManagedGpuExecution:
             if job.error:
                 raise RuntimeError(job.error)
 
+    def reset_gpu_observations(self):
+        """Retire completed task observations after the pool confirms resource return."""
+        if self._prepared_commands or any(
+            not job.task.done() or job.state != "completed" for job in self._gpu_jobs.jobs.values()
+        ):
+            raise RuntimeError("Task GPU observations still include unsettled work.")
+        self._gpu_jobs.jobs.clear()
+        self.last_gpu_command = None
+
     async def _execute_gpu_job(self, job):
         if getattr(self, "_mps", None):
             return await self._execute_mps_job(job)
