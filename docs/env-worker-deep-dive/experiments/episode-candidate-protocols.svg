@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="396pt" viewBox="0 0 576 396" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T11:09:44.427635</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 396 
+L 576 396 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 97.2 113.04 
+L 226.8 113.04 
+L 226.8 88.56 
+L 97.2 88.56 
+z
+" clip-path="url(#p3aa34e4967)" style="fill: #88bade; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 226.8 113.04 
+L 342 113.04 
+L 342 88.56 
+L 226.8 88.56 
+z
+" clip-path="url(#p3aa34e4967)" style="fill: #aad7e8; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 342 113.04 
+L 540 113.04 
+L 540 88.56 
+L 342 88.56 
+z
+" clip-path="url(#p3aa34e4967)" style="fill: #efbe7b; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 97.2 148.32 
+L 226.8 148.32 
+L 226.8 123.84 
+L 97.2 123.84 
+z
+" clip-path="url(#p3aa34e4967)" style="fill: #88bade; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 226.8 148.32 
+L 324 148.32 
+L 324 123.84 
+L 226.8 123.84 
+z
+" clip-path="url(#p3aa34e4967)" style="fill: #c6b1df; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 324 148.32 
+L 540 148.32 
+L 540 123.84 
+L 324 123.84 
+z
+" clip-path="url(#p3aa34e4967)" style="fill: #efbe7b; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 97.2 264.24 
+L 234 264.24 
+L 234 239.76 
+L 97.2 239.76 
+z
+" clip-path="url(#p3aa34e4967)" style="fill: #91b9de; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 234 264.24 
+L 360 264.24 
+L 360 239.76 
+L 234 239.76 
+z
+" clip-path="url(#p3aa34e4967)" style="fill: #94cdb7; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 360 264.24 
+L 486 264.24 
+L 486 239.76 
+L 360 239.76 
+z
+" clip-path="url(#p3aa34e4967)" style="fill: #94cdb7; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 486 264.24 
+L 540 264.24 
+L 540 239.76 
+L 486 239.76 
+z
+" clip-path="url(#p3aa34e4967)" style="fill: #efbe7b; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 97.2 274.32 
+L 540 274.32 
+" clip-path="url(#p3aa34e4967)" style="fill: none; stroke: #655394; stroke-width: 4; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 16px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #203d50" x="18" y="25.53625" transform="rotate(-0 18 25.53625)">补测问题：哪些任务值得整段持卡？</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #203d50" x="18" y="46.401172" transform="rotate(-0 18 46.401172)">实验设计示意，无性能结果；条宽不表示秒数。单卡、同版本、同工作量。</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 14px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #203d50" x="18" y="77.486875" transform="rotate(-0 18 77.486875)">① PostTrain：A训练后立刻评分，B此时提交会话</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #203d50" x="18" y="103.964063" transform="rotate(-0 18 103.964063)">Episode</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203d50" x="162" y="103.958203" transform="rotate(-0 162 103.958203)">A 训练</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203d50" x="284.4" y="103.936719" transform="rotate(-0 284.4 103.936719)">A 评分</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203d50" x="441" y="103.958203" transform="rotate(-0 441 103.958203)">B 训练 → 评分</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #203d50" x="18" y="139.244062" transform="rotate(-0 18 139.244062)">Command</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203d50" x="162" y="139.238203" transform="rotate(-0 162 139.238203)">A 训练</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203d50" x="275.4" y="139.238203" transform="rotate(-0 275.4 139.238203)">归还／重准入</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203d50" x="432" y="139.259687" transform="rotate(-0 432 139.259687)">A 或 B 获准，记录实际顺序</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #203d50" x="18" y="168.081172" transform="rotate(-0 18 168.081172)">Auto：独立命令声明 → Command；先检验当前选择是否值得。</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #203d50" x="18" y="189.681172" transform="rotate(-0 18 189.681172)">检查：整批完成时间、A再次等待、共同加载成本、权重与评分一致。</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 14px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #203d50" x="18" y="225.086875" transform="rotate(-0 18 225.086875)">② 常驻推理：模型只加载一次，两次请求复用同一进程</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203d50" x="165.6" y="255.179688" transform="rotate(-0 165.6 255.179688)">加载服务</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203d50" x="297" y="255.179688" transform="rotate(-0 297 255.179688)">请求 1</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203d50" x="423" y="255.179688" transform="rotate(-0 423 255.179688)">请求 2</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203d50" x="513" y="255.179688" transform="rotate(-0 513 255.179688)">停止</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203d50" x="318.24" y="296.241172" transform="rotate(-0 318.24 296.241172)">三组都覆盖完整服务寿命，绝不在两次请求间重新加载</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #203d50" x="18" y="324.321172" transform="rotate(-0 18 324.321172)">Episode／Auto → Episode：保留会话预约；Command：整段作为一条命令。</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #203d50" x="18" y="347.361172" transform="rotate(-0 18 347.361172)">检查：同一服务 PID、相同响应、准备与请求用时、结束后物理释放。</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #203d50" x="18" y="374.699687" transform="rotate(-0 18 374.699687)">每种协议按正反顺序各测一轮；共 12 个策略组。没有 PSRL 策略训练 step。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p3aa34e4967">
+   <rect x="0" y="0" width="576" height="396"/>
+  </clipPath>
+ </defs>
+</svg>

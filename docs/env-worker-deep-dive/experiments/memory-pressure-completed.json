@@ -1,0 +1,377 @@
+{
+  "g20-2": {
+    "status": "complete",
+    "arms": {
+      "episode_static": {
+        "status": "complete",
+        "work": {
+          "steps": 2,
+          "trajectories": 80,
+          "commands": 160,
+          "requests": 240,
+          "environment_updates": 10240
+        },
+        "complete_workload": true,
+        "initialization_s": 525.5426576137543,
+        "training_s": 644.0570331774652,
+        "first_step_s": 523.74449121207,
+        "remaining_steps_median_s": 120.31254196539521,
+        "wait_for_gen_s": 554.30645468086,
+        "training_step_s": [
+          [
+            1,
+            523.74449121207
+          ],
+          [
+            2,
+            120.31254196539521
+          ]
+        ],
+        "launch_to_cleanup_s": 1190.5123682022095,
+        "query_p95_s": 14.310103178024292,
+        "generated_tokens": 92126,
+        "command_placements": {
+          "gpu-7": 54,
+          "gpu-5": 54,
+          "gpu-6": 52
+        }
+      },
+      "command_static": {
+        "status": "complete",
+        "work": {
+          "steps": 2,
+          "trajectories": 80,
+          "commands": 160,
+          "requests": 240,
+          "environment_updates": 10240
+        },
+        "complete_workload": true,
+        "initialization_s": 458.80116057395935,
+        "training_s": 574.8474715538323,
+        "first_step_s": 416.16206547245383,
+        "remaining_steps_median_s": 158.68540608137846,
+        "wait_for_gen_s": 471.79487343877554,
+        "training_step_s": [
+          [
+            1,
+            416.16206547245383
+          ],
+          [
+            2,
+            158.68540608137846
+          ]
+        ],
+        "launch_to_cleanup_s": 1055.9403545856476,
+        "query_p95_s": 14.21320104598999,
+        "generated_tokens": 92160,
+        "command_placements": {
+          "gpu-6": 55,
+          "gpu-7": 51,
+          "gpu-5": 54
+        }
+      },
+      "command_elastic": {
+        "status": "complete",
+        "work": {
+          "steps": 2,
+          "trajectories": 80,
+          "commands": 160,
+          "requests": 240,
+          "environment_updates": 10240
+        },
+        "complete_workload": true,
+        "initialization_s": 640.334698677063,
+        "training_s": 626.2822225615382,
+        "first_step_s": 536.8467142470181,
+        "remaining_steps_median_s": 89.43550831452012,
+        "wait_for_gen_s": 521.5333164520562,
+        "training_step_s": [
+          [
+            1,
+            536.8467142470181
+          ],
+          [
+            2,
+            89.43550831452012
+          ]
+        ],
+        "launch_to_cleanup_s": 1302.9593772888184,
+        "query_p95_s": 14.029972791671753,
+        "generated_tokens": 92160,
+        "command_placements": {
+          "gpu-3": 26,
+          "gpu-5": 41,
+          "gpu-2": 29,
+          "gpu-4": 10,
+          "gpu-7": 34,
+          "gpu-6": 20
+        },
+        "borrow_count": 2
+      }
+    },
+    "dynamic_savings_pct": {
+      "episode_static": {
+        "training_s": 2.7598193483323485,
+        "launch_to_cleanup_s": -9.445261728478705,
+        "wait_for_gen_s": 5.912458343584126,
+        "query_p95_s": 1.9575706958055328
+      },
+      "command_static": {
+        "training_s": -8.947547576172866,
+        "launch_to_cleanup_s": -23.393274215767732,
+        "wait_for_gen_s": -10.542387341081438,
+        "query_p95_s": 1.2891413674186558
+      }
+    }
+  },
+  "p80-2": {
+    "status": "complete",
+    "arms": {
+      "episode_static": {
+        "status": "complete",
+        "work": {
+          "steps": 2,
+          "trajectories": 80,
+          "commands": 160,
+          "requests": 240,
+          "environment_updates": 10240
+        },
+        "complete_workload": true,
+        "initialization_s": 549.6479909420013,
+        "training_s": 1001.4051022902131,
+        "first_step_s": 759.6071751490235,
+        "remaining_steps_median_s": 241.79792714118958,
+        "wait_for_gen_s": 907.7192948460579,
+        "training_step_s": [
+          [
+            1,
+            759.6071751490235
+          ],
+          [
+            2,
+            241.79792714118958
+          ]
+        ],
+        "launch_to_cleanup_s": 1571.5157375335693,
+        "query_p95_s": 14.057737588882446,
+        "generated_tokens": 92160,
+        "command_placements": {
+          "gpu-7": 52,
+          "gpu-6": 54,
+          "gpu-5": 54
+        }
+      },
+      "command_static": {
+        "status": "complete",
+        "work": {
+          "steps": 2,
+          "trajectories": 80,
+          "commands": 160,
+          "requests": 240,
+          "environment_updates": 10240
+        },
+        "complete_workload": true,
+        "initialization_s": 493.90228962898254,
+        "training_s": 542.6563296020031,
+        "first_step_s": 370.3029204159975,
+        "remaining_steps_median_s": 172.3534091860056,
+        "wait_for_gen_s": 462.1847142018378,
+        "training_step_s": [
+          [
+            1,
+            370.3029204159975
+          ],
+          [
+            2,
+            172.3534091860056
+          ]
+        ],
+        "launch_to_cleanup_s": 1048.6276051998138,
+        "query_p95_s": 14.653856992721558,
+        "generated_tokens": 92155,
+        "command_placements": {
+          "gpu-6": 52,
+          "gpu-7": 53,
+          "gpu-5": 55
+        }
+      },
+      "command_elastic": {
+        "status": "complete",
+        "work": {
+          "steps": 2,
+          "trajectories": 80,
+          "commands": 160,
+          "requests": 240,
+          "environment_updates": 10240
+        },
+        "complete_workload": true,
+        "initialization_s": 503.07298254966736,
+        "training_s": 416.7387589290738,
+        "first_step_s": 342.6545948460698,
+        "remaining_steps_median_s": 74.084164083004,
+        "wait_for_gen_s": 318.2405475266278,
+        "training_step_s": [
+          [
+            1,
+            342.6545948460698
+          ],
+          [
+            2,
+            74.084164083004
+          ]
+        ],
+        "launch_to_cleanup_s": 951.453449010849,
+        "query_p95_s": 16.670432090759277,
+        "generated_tokens": 92160,
+        "command_placements": {
+          "gpu-6": 23,
+          "gpu-3": 32,
+          "gpu-2": 39,
+          "gpu-5": 24,
+          "gpu-4": 20,
+          "gpu-7": 22
+        },
+        "borrow_count": 2
+      }
+    },
+    "dynamic_savings_pct": {
+      "episode_static": {
+        "training_s": 58.384598003745694,
+        "launch_to_cleanup_s": 39.45632065358017,
+        "wait_for_gen_s": 64.94064306734838,
+        "query_p95_s": -18.58545505887861
+      },
+      "command_static": {
+        "training_s": 23.203925542576865,
+        "launch_to_cleanup_s": 9.26679363647388,
+        "wait_for_gen_s": 31.144294099771773,
+        "query_p95_s": -13.761394689734828
+      }
+    }
+  },
+  "p84-2": {
+    "status": "complete",
+    "arms": {
+      "episode_static": {
+        "status": "complete",
+        "work": {
+          "steps": 2,
+          "trajectories": 80,
+          "commands": 160,
+          "requests": 240,
+          "environment_updates": 10240
+        },
+        "complete_workload": true,
+        "initialization_s": 422.13712310791016,
+        "training_s": 1547.935931313783,
+        "first_step_s": 1225.8549359366298,
+        "remaining_steps_median_s": 322.08099537715316,
+        "wait_for_gen_s": 1466.4291633814573,
+        "training_step_s": [
+          [
+            1,
+            1225.8549359366298
+          ],
+          [
+            2,
+            322.08099537715316
+          ]
+        ],
+        "launch_to_cleanup_s": 1984.7592096328735,
+        "query_p95_s": 13.289577960968018,
+        "generated_tokens": 92160,
+        "command_placements": {
+          "gpu-6": 54,
+          "gpu-5": 52,
+          "gpu-7": 54
+        }
+      },
+      "command_static": {
+        "status": "complete",
+        "work": {
+          "steps": 2,
+          "trajectories": 80,
+          "commands": 160,
+          "requests": 240,
+          "environment_updates": 10240
+        },
+        "complete_workload": true,
+        "initialization_s": 439.7297320365906,
+        "training_s": 704.3643187917769,
+        "first_step_s": 490.00501745194197,
+        "remaining_steps_median_s": 214.35930133983493,
+        "wait_for_gen_s": 624.8896138891578,
+        "training_step_s": [
+          [
+            1,
+            490.00501745194197
+          ],
+          [
+            2,
+            214.35930133983493
+          ]
+        ],
+        "launch_to_cleanup_s": 1160.2092998027802,
+        "query_p95_s": 13.232367992401123,
+        "generated_tokens": 92160,
+        "command_placements": {
+          "gpu-7": 53,
+          "gpu-6": 53,
+          "gpu-5": 54
+        }
+      },
+      "command_elastic": {
+        "status": "complete",
+        "work": {
+          "steps": 2,
+          "trajectories": 80,
+          "commands": 160,
+          "requests": 240,
+          "environment_updates": 10240
+        },
+        "complete_workload": true,
+        "initialization_s": 458.60014486312866,
+        "training_s": 442.86169695854187,
+        "first_step_s": 369.9396754987538,
+        "remaining_steps_median_s": 72.92202145978808,
+        "wait_for_gen_s": 346.0893127694726,
+        "training_step_s": [
+          [
+            1,
+            369.9396754987538
+          ],
+          [
+            2,
+            72.92202145978808
+          ]
+        ],
+        "launch_to_cleanup_s": 926.6602990627289,
+        "query_p95_s": 13.272493124008179,
+        "generated_tokens": 92160,
+        "command_placements": {
+          "gpu-6": 14,
+          "gpu-2": 48,
+          "gpu-3": 43,
+          "gpu-5": 14,
+          "gpu-4": 26,
+          "gpu-7": 15
+        },
+        "borrow_count": 2
+      }
+    },
+    "dynamic_savings_pct": {
+      "episode_static": {
+        "training_s": 71.39017914115664,
+        "launch_to_cleanup_s": 53.31119792440031,
+        "wait_for_gen_s": 76.39917962546374,
+        "query_p95_s": 0.12855816046241086
+      },
+      "command_static": {
+        "training_s": 37.12604611798061,
+        "launch_to_cleanup_s": 20.129902490848107,
+        "wait_for_gen_s": 44.61592814521293,
+        "query_p95_s": -0.3032347016807435
+      }
+    }
+  }
+}

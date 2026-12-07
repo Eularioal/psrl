@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="388.8pt" viewBox="0 0 576 388.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-01T01:12:57.052512</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 388.8 
+L 576 388.8 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 144 318.816 
+L 535.68 318.816 
+L 535.68 93.312 
+L 144 93.312 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 144 103.562182 
+L 371.961905 103.562182 
+L 371.961905 125.526857 
+L 144 125.526857 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #328568"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 371.961905 103.562182 
+L 371.961905 103.562182 
+L 371.961905 125.526857 
+L 371.961905 125.526857 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #d5a03c"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 371.961905 103.562182 
+L 392.685714 103.562182 
+L 392.685714 125.526857 
+L 371.961905 125.526857 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #c95351"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 392.685714 103.562182 
+L 392.685714 103.562182 
+L 392.685714 125.526857 
+L 392.685714 125.526857 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #ccd6df"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 144 140.169974 
+L 392.685714 140.169974 
+L 392.685714 162.134649 
+L 144 162.134649 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #328568"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 392.685714 140.169974 
+L 413.409524 140.169974 
+L 413.409524 162.134649 
+L 392.685714 162.134649 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #d5a03c"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 413.409524 140.169974 
+L 413.409524 140.169974 
+L 413.409524 162.134649 
+L 413.409524 162.134649 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #c95351"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 413.409524 140.169974 
+L 517.028571 140.169974 
+L 517.028571 162.134649 
+L 413.409524 162.134649 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #ccd6df"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 144 176.777766 
+L 309.790476 176.777766 
+L 309.790476 198.742442 
+L 144 198.742442 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #328568"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 309.790476 176.777766 
+L 330.514286 176.777766 
+L 330.514286 198.742442 
+L 309.790476 198.742442 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #d5a03c"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 330.514286 176.777766 
+L 330.514286 176.777766 
+L 330.514286 198.742442 
+L 330.514286 198.742442 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #c95351"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 330.514286 176.777766 
+L 351.238095 176.777766 
+L 351.238095 198.742442 
+L 330.514286 198.742442 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #ccd6df"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 144 213.385558 
+L 309.790476 213.385558 
+L 309.790476 235.350234 
+L 144 235.350234 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #328568"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 309.790476 213.385558 
+L 330.514286 213.385558 
+L 330.514286 235.350234 
+L 309.790476 235.350234 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #d5a03c"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 330.514286 213.385558 
+L 330.514286 213.385558 
+L 330.514286 235.350234 
+L 330.514286 235.350234 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #c95351"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 330.514286 213.385558 
+L 392.685714 213.385558 
+L 392.685714 235.350234 
+L 330.514286 235.350234 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #ccd6df"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 144 249.993351 
+L 206.171429 249.993351 
+L 206.171429 271.958026 
+L 144 271.958026 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #328568"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 206.171429 249.993351 
+L 247.619048 249.993351 
+L 247.619048 271.958026 
+L 206.171429 271.958026 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #d5a03c"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 247.619048 249.993351 
+L 247.619048 249.993351 
+L 247.619048 271.958026 
+L 247.619048 271.958026 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #c95351"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 247.619048 249.993351 
+L 392.685714 249.993351 
+L 392.685714 271.958026 
+L 247.619048 271.958026 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #ccd6df"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 144 286.601143 
+L 144 286.601143 
+L 144 308.565818 
+L 144 308.565818 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #328568"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 144 286.601143 
+L 144 286.601143 
+L 144 308.565818 
+L 144 308.565818 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #d5a03c"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 144 286.601143 
+L 144 286.601143 
+L 144 308.565818 
+L 144 308.565818 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #c95351"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 144 286.601143 
+L 268.342857 286.601143 
+L 268.342857 308.565818 
+L 144 308.565818 
+z
+" clip-path="url(#pb8ae231c66)" style="fill: #ccd6df"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m55dd20af7a" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m55dd20af7a" x="144" y="318.816" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="144" y="335.0035" transform="rotate(-0 144 335.0035)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m55dd20af7a" x="206.171429" y="318.816" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="206.171429" y="335.0035" transform="rotate(-0 206.171429 335.0035)">3</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m55dd20af7a" x="268.342857" y="318.816" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="268.342857" y="335.0035" transform="rotate(-0 268.342857 335.0035)">6</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m55dd20af7a" x="330.514286" y="318.816" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="330.514286" y="335.0035" transform="rotate(-0 330.514286 335.0035)">9</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m55dd20af7a" x="392.685714" y="318.816" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="392.685714" y="335.0035" transform="rotate(-0 392.685714 335.0035)">12</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m55dd20af7a" x="454.857143" y="318.816" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="454.857143" y="335.0035" transform="rotate(-0 454.857143 335.0035)">15</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m55dd20af7a" x="517.028571" y="318.816" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="517.028571" y="335.0035" transform="rotate(-0 517.028571 335.0035)">18</text>
+     </g>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="339.84" y="351.706625" transform="rotate(-0 339.84 351.706625)">一次运行 = 一种策略完成一个 2 步或 10 步档位</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_8">
+      <defs>
+       <path id="m7f2ac8373a" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7f2ac8373a" x="144" y="114.544519" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: end" x="137" y="119.419519" transform="rotate(-0 137 119.419519)">分卡扩展</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m7f2ac8373a" x="144" y="151.152312" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: end" x="137" y="156.027312" transform="rotate(-0 137 156.027312)">同机分卡校准</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m7f2ac8373a" x="144" y="187.760104" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: end" x="137" y="192.635104" transform="rotate(-0 137 192.635104)">机制消融</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m7f2ac8373a" x="144" y="224.367896" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: end" x="137" y="229.266334" transform="rotate(-0 137 229.266334)">启动服务优化</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m7f2ac8373a" x="144" y="260.975688" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: end" x="137" y="265.874126" transform="rotate(-0 137 265.874126)">增加题目组压力</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m7f2ac8373a" x="144" y="297.583481" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: end" x="137" y="302.458481" transform="rotate(-0 137 302.458481)">压力顺序复测</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_27">
+    <path d="M 144 318.816 
+L 535.68 318.816 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="257.980952" y="117.708582" transform="rotate(-0 257.980952 117.708582)">11</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="382.32381" y="117.708582" transform="rotate(-0 382.32381 117.708582)">1</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="268.342857" y="154.316374" transform="rotate(-0 268.342857 154.316374)">12</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="403.047619" y="154.316374" transform="rotate(-0 403.047619 154.316374)">1</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="465.219048" y="154.316374" transform="rotate(-0 465.219048 154.316374)">5</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="226.895238" y="190.924166" transform="rotate(-0 226.895238 190.924166)">8</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="320.152381" y="190.924166" transform="rotate(-0 320.152381 190.924166)">1</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="340.87619" y="190.924166" transform="rotate(-0 340.87619 190.924166)">1</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="226.895238" y="227.531959" transform="rotate(-0 226.895238 227.531959)">8</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="320.152381" y="227.531959" transform="rotate(-0 320.152381 227.531959)">1</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="361.6" y="227.531959" transform="rotate(-0 361.6 227.531959)">3</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="175.085714" y="264.139751" transform="rotate(-0 175.085714 264.139751)">3</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="226.895238" y="264.139751" transform="rotate(-0 226.895238 264.139751)">2</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="320.152381" y="264.139751" transform="rotate(-0 320.152381 264.139751)">7</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="206.171429" y="300.747543" transform="rotate(-0 206.171429 300.747543)">6</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_28">
+     <path d="M 28.5624 71.770746 
+L 50.5624 71.770746 
+L 50.5624 64.070746 
+L 28.5624 64.070746 
+z
+" style="fill: #328568"/>
+    </g>
+    <g id="text_30">
+     <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="59.3624" y="71.770746" transform="rotate(-0 59.3624 71.770746)">完成</text>
+    </g>
+    <g id="patch_29">
+     <path d="M 103.3624 71.770746 
+L 125.3624 71.770746 
+L 125.3624 64.070746 
+L 103.3624 64.070746 
+z
+" style="fill: #d5a03c"/>
+    </g>
+    <g id="text_31">
+     <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="134.1624" y="71.770746" transform="rotate(-0 134.1624 71.770746)">人工中止</text>
+    </g>
+    <g id="patch_30">
+     <path d="M 200.1624 71.770746 
+L 222.1624 71.770746 
+L 222.1624 64.070746 
+L 200.1624 64.070746 
+z
+" style="fill: #c95351"/>
+    </g>
+    <g id="text_32">
+     <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="230.9624" y="71.770746" transform="rotate(-0 230.9624 71.770746)">代码异常</text>
+    </g>
+    <g id="patch_31">
+     <path d="M 296.9624 71.770746 
+L 318.9624 71.770746 
+L 318.9624 64.070746 
+L 296.9624 64.070746 
+z
+" style="fill: #ccd6df"/>
+    </g>
+    <g id="text_33">
+     <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="327.7624" y="71.770746" transform="rotate(-0 327.7624 71.770746)">未启动</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_34">
+   <text style="font-size: 17px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="288" y="25.609312" transform="rotate(-0 288 25.609312)">最近扩展批：42 完成 / 70 计划，全部已停止</text>
+  </g>
+  <g id="text_35">
+   <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="20.16" y="373.248" transform="rotate(-0 20.16 373.248)">截至 2026-11-30 停止时。历史已完成实验另列，不在这 70 次的分母中。</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb8ae231c66">
+   <rect x="144" y="93.312" width="391.68" height="225.504"/>
+  </clipPath>
+ </defs>
+</svg>

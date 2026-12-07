@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="280.8pt" viewBox="0 0 576 280.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-03T23:28:22.812263</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 280.8 
+L 576 280.8 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 79.2 97.92 
+L 180 97.92 
+L 180 51.12 
+L 79.2 51.12 
+z
+" clip-path="url(#p5df5993614)" style="fill: #bfd5e9; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 187.2 97.92 
+L 276.48 97.92 
+L 276.48 51.12 
+L 187.2 51.12 
+z
+" clip-path="url(#p5df5993614)" style="fill: #a6d1bc; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 283.68 97.92 
+L 385.2 97.92 
+L 385.2 51.12 
+L 283.68 51.12 
+z
+" clip-path="url(#p5df5993614)" style="fill: #b3d4eb; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 182.719687 75.6 
+Q 183.599175 75.6 182.913414 75.6 
+" clip-path="url(#p5df5993614)" style="fill: none; stroke: #233446; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 177.713414 73 
+L 182.913414 75.6 
+L 177.713414 78.2 
+z
+" clip-path="url(#p5df5993614)" style="fill: #233446; stroke: #233446; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 279.199687 75.6 
+Q 280.079175 75.6 279.393414 75.6 
+" clip-path="url(#p5df5993614)" style="fill: none; stroke: #233446; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 274.193414 73 
+L 279.393414 75.6 
+L 274.193414 78.2 
+z
+" clip-path="url(#p5df5993614)" style="fill: #233446; stroke: #233446; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 79.2 156.24 
+L 385.2 156.24 
+L 385.2 116.64 
+L 79.2 116.64 
+z
+" clip-path="url(#p5df5993614)" style="fill: #d8cbea; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 388.567002 76.476357 
+Q 398.519131 89.638851 407.527246 101.55281 
+" clip-path="url(#p5df5993614)" style="fill: none; stroke: #233446; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 406.464998 95.8369 
+L 407.527246 101.55281 
+L 402.317169 98.973063 
+z
+" clip-path="url(#p5df5993614)" style="fill: #233446; stroke: #233446; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 388.626943 135.246973 
+Q 398.522548 123.116876 407.428718 112.199636 
+" clip-path="url(#p5df5993614)" style="fill: none; stroke: #233446; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 402.12701 114.585404 
+L 407.428718 112.199636 
+L 406.156308 117.872463 
+z
+" clip-path="url(#p5df5993614)" style="fill: #233446; stroke: #233446; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 411.84 134.64 
+L 557.28 134.64 
+L 557.28 89.28 
+L 411.84 89.28 
+z
+" clip-path="url(#p5df5993614)" style="fill: #c1dbd2; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 485.28 138.799248 
+Q 485.28 152.280916 485.28 164.197337 
+" clip-path="url(#p5df5993614)" style="fill: none; stroke: #233446; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 487.88 158.997337 
+L 485.28 164.197337 
+L 482.68 158.997337 
+z
+" clip-path="url(#p5df5993614)" style="fill: #233446; stroke: #233446; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 411.84 213.12 
+L 557.28 213.12 
+L 557.28 169.2 
+L 411.84 169.2 
+z
+" clip-path="url(#p5df5993614)" style="fill: #f2d1a7; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 14px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #233446" x="18" y="22.046875" transform="rotate(-0 18 22.046875)">把三段放回 PSRL：训练与推理并行准备，权重到位再采样</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #233446" x="18" y="42.655664" transform="rotate(-0 18 42.655664)">依赖示意，不按耗时比例。完整方案的控制校验位于后半段。</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #233446" x="19.44" y="75.158203" transform="rotate(-0 19.44 75.158203)">推理侧</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; fill: #233446" transform="translate(107.6 71.576641)">①新进程</text>
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; fill: #233446" transform="translate(102.1 83.822734)">依赖与握手</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; fill: #233446" transform="translate(203.072422 71.533672)">②GPU 模型</text>
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; fill: #233446" transform="translate(209.84 83.779766)">占位参数</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; fill: #233446" transform="translate(310.205625 71.555156)">③KV 缓存</text>
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; fill: #233446" transform="translate(306.94 83.80125)">试跑与预热</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #233446" x="19.44" y="139.238203" transform="rotate(-0 19.44 139.238203)">训练侧</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #233446" x="232.2" y="139.619688" transform="rotate(-0 232.2 139.619688)">训练模型准备（与推理启动重叠）</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; fill: #233446" transform="translate(446.06 108.995156)">补齐通信等准备</text>
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; fill: #233446" transform="translate(422.792422 121.284219)">真实权重同步到推理 GPU</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; fill: #233446" transform="translate(451.56 188.173672)">共享余量校验</text>
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; fill: #233446" transform="translate(429.56 200.462734)">管理器就绪后允许派发</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #233446" x="21.6" y="192.395156" transform="rotate(-0 21.6 192.395156)">例：训练侧用 90 秒、推理侧用 80 秒，需等 90 秒。</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #233446" x="21.6" y="213.275156" transform="rotate(-0 21.6 213.275156)">若推理侧变为 110 秒，准备阶段就延长 20 秒。</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #233446" x="21.6" y="236.335664" transform="rotate(-0 21.6 236.335664)">这是并行任务的较晚完成者决定结果，不能相加成 200 秒。</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #233446" x="21.6" y="262.955156" transform="rotate(-0 21.6 262.955156)">例中秒数为教学假设。实际路径保留模型版本、显存和资源归属检查。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5df5993614">
+   <rect x="0" y="0" width="576" height="280.8"/>
+  </clipPath>
+ </defs>
+</svg>

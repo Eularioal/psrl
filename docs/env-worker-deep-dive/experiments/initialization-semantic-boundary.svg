@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="424.8pt" viewBox="0 0 576 424.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-03T12:29:27.509214</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 424.8 
+L 576 424.8 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 19.872 151.2288 
+L 178.56 151.2288 
+Q 180.7488 151.2288 180.7488 149.742 
+L 180.7488 79.119 
+Q 180.7488 77.6322 178.56 77.6322 
+L 19.872 77.6322 
+Q 17.6832 77.6322 17.6832 79.119 
+L 17.6832 149.742 
+Q 17.6832 151.2288 19.872 151.2288 
+z
+" clip-path="url(#p99765a20ca)" style="fill: #dbe9f5; stroke: #52687a; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 249.696 151.2288 
+L 386.496 151.2288 
+Q 388.6848 151.2288 388.6848 149.742 
+L 388.6848 79.119 
+Q 388.6848 77.6322 386.496 77.6322 
+L 249.696 77.6322 
+Q 247.5072 77.6322 247.5072 79.119 
+L 247.5072 149.742 
+Q 247.5072 151.2288 249.696 151.2288 
+z
+" clip-path="url(#p99765a20ca)" style="fill: #d6eee5; stroke: #52687a; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 452.16 151.2288 
+L 556.128 151.2288 
+Q 558.3168 151.2288 558.3168 149.742 
+L 558.3168 79.119 
+Q 558.3168 77.6322 556.128 77.6322 
+L 452.16 77.6322 
+Q 449.9712 77.6322 449.9712 79.119 
+L 449.9712 149.742 
+Q 449.9712 151.2288 452.16 151.2288 
+z
+" clip-path="url(#p99765a20ca)" style="fill: #e6e0f2; stroke: #52687a; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 19.872 329.6448 
+L 178.56 329.6448 
+Q 180.7488 329.6448 180.7488 328.158 
+L 180.7488 257.535 
+Q 180.7488 256.0482 178.56 256.0482 
+L 19.872 256.0482 
+Q 17.6832 256.0482 17.6832 257.535 
+L 17.6832 328.158 
+Q 17.6832 329.6448 19.872 329.6448 
+z
+" clip-path="url(#p99765a20ca)" style="fill: #d6eee5; stroke: #52687a; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 277.056 329.6448 
+L 556.128 329.6448 
+Q 558.3168 329.6448 558.3168 328.158 
+L 558.3168 257.535 
+Q 558.3168 256.0482 556.128 256.0482 
+L 277.056 256.0482 
+Q 274.8672 256.0482 274.8672 257.535 
+L 274.8672 328.158 
+Q 274.8672 329.6448 277.056 329.6448 
+z
+" clip-path="url(#p99765a20ca)" style="fill: #dbe9f5; stroke: #52687a; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="19.872" y="56.279281" transform="rotate(-0 19.872 56.279281)">① 负载采样仍走原路径；请求数变化来自活跃引擎</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(49.200375 104.493)">vLLM真实请求集合</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(51.216 117.946125)">已接收、尚未完成</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(53.466 131.352375)">示例：3条 → 7条</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(300.096 104.422687)">协调器</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(282.096 117.828937)">每轮重新查询</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(275.603813 131.282062)">结合SMG排队量</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(480.144 104.469562)">借还决策</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(486.144 117.922687)">原阈值</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(474.144 131.328937)">原观察窗口</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 180.561568 116.289 
+Q 214.130841 116.289 245.687653 116.289 
+" style="fill: none; stroke: #426d88; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 240.887653 113.889 
+L 245.687653 116.289 
+L 240.887653 118.689 
+" style="fill: none; stroke: #426d88; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="214.128" y="71.104719" transform="rotate(-0 214.128 71.104719)">原Ray调用</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 388.495898 116.289 
+Q 419.327369 116.289 448.146378 116.289 
+" style="fill: none; stroke: #426d88; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 443.346378 113.889 
+L 448.146378 116.289 
+L 443.346378 118.689 
+" style="fill: none; stroke: #426d88; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="419.328" y="71.126203" transform="rotate(-0 419.328 71.126203)">本轮观测</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(19.872 182.215875)">取不到状态：跳过决策、重置低负载窗口；不补成0。</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(19.872 195.622125)">请求数是真实统计，但不是SM利用率或显存占用率。</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="19.872" y="242.180062" transform="rotate(-0 19.872 242.180062)">② 修改的是控制消息与类型依赖，原有检查和评分继续执行</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(51.0285 282.909)">Router轻量客户端</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(57.216 296.31525)">发送申请与归还</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(57.216 309.7215)">不导入推理实现</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(342.576375 282.932437)">已有vLLM进程中的原控制锁</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(332.592 296.291812)">权重就绪＋同步状态＋显存余量</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(338.592 309.651187)">通过才准入；归还确认后释放</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 180.558896 294.705 
+Q 227.807669 294.705 273.04398 294.705 
+" style="fill: none; stroke: #426d88; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 268.24398 292.305 
+L 273.04398 294.705 
+L 268.24398 297.105 
+" style="fill: none; stroke: #426d88; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="227.808" y="253.302172" transform="rotate(-0 227.808 253.302172)">新gRPC消息</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'" transform="translate(19.872 359.784219)">评分侧：类型标注不再加载模型部署代码；评分函数与奖励张量不变。</text>
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'" transform="translate(19.872 372.030312)">CPU回归验证状态变化与评分；异步顺序可变，不承诺最终参数逐位一致。</text>
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'" transform="translate(19.872 384.319375)">3→7是CPU状态测试的算例；真实GPU与训练验证另见对应实验记录。</text>
+   </g>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 16px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="288" y="21.5585" transform="rotate(-0 288 21.5585)">减少准备工作，怎样保留真实负载和训练规则？</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p99765a20ca">
+   <rect x="14.4" y="38.232" width="547.2" height="371.7"/>
+  </clipPath>
+ </defs>
+</svg>

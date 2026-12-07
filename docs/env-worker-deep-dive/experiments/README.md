@@ -4,12 +4,17 @@
 
 ## 当前统一基线与完整训练
 
-当前主基线采用静态环境池、Episode 持卡、满池排队。已完成的两步对照中，Command 静态的完整作业用时少 14.77%，重叠交接补跑少 38.39%。各组启动与时限设置见[结论总览](01-实验总览_调度收益与证据范围.md#统一主基线与当前结论)。
+新增可选历史峰值借卡策略的CPU回放见[数据](history-peak-policy-replay.json)和[规则及证据范围](../milestones/05-调度研究_研究全景与证据详解.md#外部baseline怎样做才算公平)。独立RLinf工具路径的容器准备与请求到达对齐已修改，GPU验证待完成。
+
+当前主基线为 Episode 静态池，固定加入 Command 静态消融，完整方案为 Command 借还＋推理余量共享＋整卡借用。实验按五个模块阅读：[跨任务、分卡、消融、初始化与压力](12-研究报告_PSRL环境GPU调度的设计与评估.md#5-实验结果按目的与批次组织)。每个模块说明目的、批次、完成状态及相对两个静态池的总时间收益。当前进度见[实时状态与协议](13-扩展对照_八卡单批次与多负载回放.md#十二月补测最新代码与十分钟观察)，论文待补证据与外部基线见[研究报告第六、七节](12-研究报告_PSRL环境GPU调度的设计与评估.md#64-论文证据是否充分)。
 
 | 查什么 | 阅读入口 |
 |---|---|
+| 对外分享系统设计、优化后主结果与提速案例 | [论文式 PDF](psrl-env-gpu-scheduling-paper.pdf) · [论文源稿](14-论文稿_面向GPU工具的智能体强化学习调度.md) · [论文训练对照表](14-论文稿_面向GPU工具的智能体强化学习调度.md#附录-b-完整训练对照表) |
+| 核对优化前数据、消融和失败记录 | [历史证据 PDF](psrl-env-gpu-scheduling-report.pdf) · [历史源稿](12-研究报告_PSRL环境GPU调度的设计与评估.md) |
 | 当前设计为什么提供这些动作 | [架构能力对照](../knowledge/01-架构与执行/01-Env架构_现状与完整执行流程.md#先看结论现有能力与主基线) |
 | 共享、静态并发和整卡借用的效果 | [当前训练结果表](01-实验总览_调度收益与证据范围.md#当前训练实验有哪些结果) |
+| 历史慢启动是否已追平 | [六配置18组完成表：五组接近，普通AIME仍多45秒](13-扩展对照_八卡单批次与多负载回放.md#按历史慢例逐配置回放与下一步精简范围) |
 | 每轮做了什么，条件和失败是什么 | [九轮实验总览](09-资源分区_静态卡池与推理余量共享.md#实验总览每一轮验证了什么) |
 | Episode完整补测及旧超时尝试 | [后排等待与轨迹超时](09-资源分区_静态卡池与推理余量共享.md#实验九补测统一的episode静态基线) |
 | 借卡决策遗漏与模型退场重叠 | [导入预检排障与配对](09-资源分区_静态卡池与推理余量共享.md#交接重叠配对验证) |
@@ -64,8 +69,17 @@
 
 ## 研究探索
 
+- [自然协议持卡补测](08-模式选择_Command与Episode及等待预测.md#自然协议补测怎样安排)：PostTrain紧接训练评分、InferenceBench完整服务寿命，Episode／Command／Auto正反序各一轮。按用户要求暂停，等待两组baseline对比结束，尚无新GPU结果。解释图`episode-candidate-protocols.png`／SVG由[绘图源](../env-service-verification/results/episode-candidates-20261204/draw-protocol.py)生成。
+- [Auto实际接线与bench改进](08-模式选择_Command与Episode及等待预测.md#完整方案能否自动识别episode任务)：11项CPU回归和当前决策函数核验。教学图`reservation-cost-boundary.png`／SVG由[绘图脚本](../env-service-verification/results/reservation-boundary-audit-20261204/draw.py)生成，使用报告Python环境，不启动训练。
+
+- [12月4日最新完整回放](13-扩展对照_八卡单批次与多负载回放.md#最新工程版本的完整训练回放启动优化能否转化为总时间收益)：18组完成，新增`current-training-replays-20261204.png`／SVG与JSON由[绘图和核验脚本](../env-service-verification/results/morning-replay-status-20261204/report-current-replays.py)生成。使用报告Python环境执行，只读取原结果。
+
+- [12月4日新增队列](13-扩展对照_八卡单批次与多负载回放.md#十二月四日追加高压力与八份预约回放)：高压力六组已完成，八份预约因训练侧CUDA异常待补。上午准备八份预约一次补测和高显存AIME，启动前观察一小时。
+- [已接入bench的持卡边界](08-模式选择_Command与Episode及等待预测.md#已接入任务里哪些更适合episode)：区分长命令、独立命令、跨命令常驻服务及计时评分限制。解释图`benchmark-gpu-lifetime-boundaries.png`／SVG由[留档脚本](../env-service-verification/results/additional-studies-20261204/draw-benchmark-lifetime.py)生成，使用报告Python环境执行，不启动训练。
+- [外部baseline源码核验与优先级](../milestones/05-调度研究_研究全景与证据详解.md#外部baseline怎样做才算公平)：RLinf固定作者版本的7项CPU策略案例及适配边界。当前是共同Env上的规则替换，尚无完整原系统GPU比较；新增30／20／10／6秒的16组CPU敏感性检查，10秒未缩短这两批收齐时间。随后完成独立计时真实先导：CIFAR两步完整用时多2.65%，COCO两组休眠失败；默认不开启独立计时，38项CPU回归通过。
+
 - [八卡单批次与多负载回放](13-扩展对照_八卡单批次与多负载回放.md)汇总八卡十步、高显存 AIME 与视觉混合的 Episode 静态、Command 静态和动态方案对照，以及单组补跑状态。正式协议采用 2 步短档和 10 步长档，并包含[七页初始化图解PDF](psrl-startup-visual-guide.pdf)及[初始化分段与控制连接准备](13-扩展对照_八卡单批次与多负载回放.md#初始化为什么更久与怎样缩短)。
-- [PSRL 环境 GPU 调度研究报告](12-研究报告_PSRL环境GPU调度的设计与评估.md)按环境池紧张时的收益、容量充足时的代价、静态配置及交接机制组织证据。四个八卡场景合并绘图，统一比较三种策略、训练与完整用时。[图 5 所在章节](12-研究报告_PSRL环境GPU调度的设计与评估.md#56-重叠交接怎样减少等待)用完成相同工作量的两组画出借卡时间线。[附录 A.1](12-研究报告_PSRL环境GPU调度的设计与评估.md#a1-首次超时与完整补跑)记录命令超时的触发位置、已写入的产物和补跑设置。
+- [PSRL 环境 GPU 调度研究报告](12-研究报告_PSRL环境GPU调度的设计与评估.md)按五个实验模块组织证据，分别列出完整方案相对两个静态池的收益、退化及未完成清单。[图 5 所在章节](12-研究报告_PSRL环境GPU调度的设计与评估.md#58-历史模块重叠交接怎样减少等待)用完成相同工作量的两组画出借卡时间线。[附录 A.1](12-研究报告_PSRL环境GPU调度的设计与评估.md#a1-首次超时与完整补跑)记录命令超时的触发位置、已写入的产物和补跑设置。
 - [未知时长下的公共准入试验](../research-proposals/07-并发准入_未知命令时长与反馈调度.md#小实验协议和结果)：六类参考任务、固定旧 runner，简单池化只改善两类返回时间，整批反而更慢。
 - [六类 GPU 任务的运行依赖复用](../research-proposals/08-运行准备_重复准备成本与GPU就绪调度.md)：三组固定旧 runner 配对全部完成，六类代表任务均获益，解释依赖已准备好的条件与首次复制成本。
 
@@ -97,3 +111,9 @@
 [视觉任务计时修复图](vision-phase-timing.png)解释准备、计算、保存的计时边界，SVG 同名保存。正文与验证边界见[工程审查](../knowledge/01-架构与执行/06-工程审查_待修复问题与优先级.md#下一轮对照前的工程优先级)，生成方法见[脚本入口](../env-service-verification/scripts/README.md)。
 
 [期限预检图](partition-budget-preflight.png)用配置上限情景区分错误拒绝与风险预警，SVG 同名保存。实现与 14 项 CPU 验证见[工程审查](../knowledge/01-架构与执行/06-工程审查_待修复问题与优先级.md#下一轮对照前的工程优先级)，图示不代表新的训练实验。
+
+12 月 2 日压力六项完整配对图见[图与可编辑源](december-pressure-completed.png)，数据见[证据索引](december-pressure-completed.json)，通过 `../env-service-verification/scripts/report_december_pressure.py` 生成。完整解释维护在研究报告模块 E。
+
+RLinf 四组十步对照的[轨迹计时数据](rlinf-vision-first-command-evidence.json)和[首条 GPU 命令等待图](../../_static/img/rlinf-vision-first-command.png)记录本地工具接入的耗时差异。 [工作量与分析](../milestones/05-调度研究_研究全景与证据详解.md#把-rlinf-工具后端加入-science-训练) · [复算入口](../env-service-verification/scripts/README.md#rlinf-作为第四组的-science-训练对照)
+
+[vLLM子进程三段启动](13-扩展对照_八卡单批次与多负载回放.md#子进程的三段启动为什么进程已经存在却还不能推理)解释进程准备、GPU模型、KV缓存与真实权重到位的区别。`initialization-engine-three-stages`、`initialization-engine-in-pipeline`、`initialization-engine-generality`三图保存PNG及SVG，生成源与原始18组复核数据在[既有启动证据目录](../env-service-verification/results/initialization-replay-v3-summary-20261203/draw-engine-explanation.py)，使用报告Python运行该脚本即可重建。

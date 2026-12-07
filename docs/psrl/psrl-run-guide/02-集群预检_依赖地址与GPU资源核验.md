@@ -13,16 +13,16 @@
 ## 目录
 
 - [开跑前先完成这五项](#开跑前先完成这五项)
-- [共享 conda env 里 `pip install -e` 是全局的：为什么日志/checkpoint 会悄悄跑到别人的目录下](#共享-conda-env-里-pip-install--e-是全局的为什么日志checkpoint-会悄悄跑到别人的目录下)
+- [共享 conda env 里 `pip install -e` 是全局的：为什么日志/checkpoint 会悄悄跑到别人的目录下](#共享-conda-env-里-pip-install-e-是全局的为什么日志checkpoint-会悄悄跑到别人的目录下)
   - [一句话结论](#一句话结论)
-  - [背景：`pip install -e` 为什么是"全局单一状态"](#背景pip-install--e-为什么是全局单一状态)
+  - [背景：`pip install -e` 为什么是"全局单一状态"](#背景pip-install-e-为什么是全局单一状态)
   - [排查过程](#排查过程)
   - [解决方案：临时 vs. 根治](#解决方案临时-vs-根治)
   - [记忆点](#记忆点)
 - [集群踩坑总表与最小复现（2026-10-13）](#集群踩坑总表与最小复现2026-10-13)
   - [16.1 本次真正检查了什么](#161-本次真正检查了什么)
   - [16.2 环境激活与源码来源：命令没错，跑的却是另一份代码](#162-环境激活与源码来源命令没错跑的却是另一份代码)
-  - [16.3 多网卡 IP：`hostname -I` 第一个地址不等于 Ray 节点地址](#163-多网卡-iphostname--i-第一个地址不等于-ray-节点地址)
+  - [16.3 多网卡 IP：`hostname -I` 第一个地址不等于 Ray 节点地址](#163-多网卡-iphostname-i-第一个地址不等于-ray-节点地址)
   - [16.4 Ray：隔离了临时目录，子进程仍可能加入旧集群](#164-ray隔离了临时目录子进程仍可能加入旧集群)
   - [16.5 临时路径过长，以及共享文件系统不适合放运行时 socket](#165-临时路径过长以及共享文件系统不适合放运行时-socket)
   - [16.6 Docker：socket 文件存在，不代表服务存活](#166-dockersocket-文件存在不代表服务存活)
@@ -53,6 +53,8 @@
 | 5 | 怎样结束并证明释放 | 本次进程、容器与租约归属，清理后物理核验 |
 
 默认优先节点为 `28.49.55.40`，每次仍按上表现场检查。需要真实训练时才加载模型和执行更新；容器、调度或配置问题使用能回答问题的最小验证。
+
+新轮实验默认使用 `psrl/` 当前最新工作树，记录 HEAD、未提交改动、运行源码哈希及依赖来源。同轮三组再共同冻结。参考实验目录可提供任务协议和隔离依赖，应用源码须更新到当前实现。重试或续跑比较文件增删改，说明变化对启动、调度和训练结果的影响。运行中的组使用已冻结内容，随后新轮采用最新代码。[八卡入口的版本审计](../../env-worker-deep-dive/env-service-verification/scripts/README.md#新实验的源码来源)
 
 ## 共享 conda env 里 `pip install -e` 是全局的：为什么日志/checkpoint 会悄悄跑到别人的目录下
 
@@ -173,6 +175,8 @@ Ray 的进程间通信会用 Unix socket，也就是以文件路径命名的本�
 
 最快的避坑方式是带超时运行 `docker info` 和 `/_ping`，失败即阻止在该节点启动容器实验，再选经检查正常的节点或单独处理服务。不要靠无限增加 Harbor 重试次数等它恢复，也不要未经范围确认重启共享 daemon。
 
+**自己刚启动的专用服务，要区分一次探活超时与总启动超时。** 12月3日本机初始化专项的专用Docker约10秒才就绪，第一次5秒探活却把异常直接抛出，跳过原来的等待循环，模型尚未开始加载。准备器现给新建服务60秒总预算，单次探活超时后继续检查，服务进程退出或总预算到期仍立即停止。另在子进程命令行稳定后才保存PID、创建时刻与命令，避免刚执行时读到空命令行，使归属清理误判。修复仅作用于本轮创建的专用服务，不重启共享Docker。四项CPU故障回归通过，本机专用服务再次冷启动也通过，随后才进入GPU初始化对照。[失败及修复证据](../../env-worker-deep-dive/env-service-verification/results/vision-init-managers-early-20261203/runtime-preflight-repair.json) · [准备器](../../env-worker-deep-dive/env-service-verification/scripts/prepare_vision_fleet.py)。
+
 **默认 socket 缺失时怎样判断能否启动训练。** `docker` 是客户端，`dockerd` 是接收请求并创建容器的服务。默认情况下，两者通过 `/var/run/docker.sock` 交换请求。该路径在当前执行环境中缺失时，客户端无法使用这个入口。宿主机仍可能有自己的 Docker 服务，只是外层平台没有把 socket 提供给当前容器。可先用 `docker context ls` 确认当前入口，再用 `timeout 5 docker info` 检查服务响应。使用默认入口时，`curl --max-time 3 --unix-socket /var/run/docker.sock http://localhost/_ping` 预期返回 `OK`。参见 [Docker 服务排查](https://docs.docker.com/engine/daemon/troubleshoot/)。
 
 例如，driver 能看到 GPU，并通过 Ray 把一个 SciAccel 题目发给同机 worker。worker 必须通过 Docker 启动 Harbor 的 agent 和评分环境。若 worker 只有 Docker 客户端，创建容器的请求就会在连接阶段失败。应在实际执行节点提供平台挂载的宿主机 socket，或在允许嵌套容器的环境中运行独立 Docker 服务。如果服务监听另一个本机 Unix socket，可设置 `DOCKER_HOST=unix:///实际路径/docker.sock` 指向它。接通后先验证一个小容器，再验证任务所需的 CUDA 和挂载路径。PSRL 的 GPU 命令路径会用本机 Unix socket 查找归属于当前租约的容器，直接切换到远程 Docker context 无法完成这一步。需要远端执行时，应把 worker 部署到实际运行 Docker 的节点。参见 [本机容器 API](../../../psrl/workers/env_service/docker_api.py#L33) 与 [SciAccel 运行入口](../../../examples/sciaccel_rl/runner.py#L2)。
@@ -189,6 +193,8 @@ Ray 的进程间通信会用 Unix socket，也就是以文件路径命名的本�
 - 初次 MoE 模型启动可能长时间编译 CUDA 内核。MoE 是“混合专家”模型。先看编译进程、缓存和日志是否推进，再判断为挂死，历史约 27 分钟不能作为所有模型的固定启动时间。
 
 #### 2026-11-30：节点复检与选址
+
+**当前使用策略（12 月 6 日用户更新）。** 优先使用两个首选节点，尊重已经持有的实验启动锁。现场确认没有其他 GPU 任务并通过预检后即可开跑，白天和夜间均适用，无需连续一小时空闲观察。启动前检查 GPU 进程、显存、利用率和遥测可用性，发现占用或遥测缺失时等待或选择其他节点。首选节点不可用时，按预检结果选择备选节点。现有队列分别配置等待和全程预算，组间核验物理资源释放，后续新 STOP 优先。
 
 节点标签对应的地址及优先顺序由本地工作区规则维护。
 
@@ -345,6 +351,8 @@ PYTHONPATH="$PSRL_PATH:$task_root/.verification-deps" python -m pytest -q \
 脱离终端并忽略SIGHUP能防断线，互斥文件只能防共同遵守协议的重复启动。收到SIGTERM可记录发送PID/UID并清理，SIGKILL没有用户态处理机会。同账号或root权限的外部进程仍可终止任务，真正隔离需要独立身份及平台分配，不能宣称nohup或轮询获得了独占。2026-11-30复核到外部脚本定向终止本批进程的明确回执，证据与恢复入口见[扩展实验报告](../../env-worker-deep-dive/experiments/13-扩展对照_八卡单批次与多负载回放.md)。
 
 ## 17. Science 训练复盘与下次执行规则
+
+**RLinf 多轮接入的启动前检查。** 2026-12-07 的三次失败分别来自 Ray 客户端重复初始化、任务函数漏带学习率参数补丁、奖励列表进入要求张量的 Megatron 接口。启动前明确集群拥有者与客户端的初始化路径，在冻结源码上检查任务函数签名，并用作者真实批次转换验证奖励张量与工具反馈 mask。验收同时核对轨迹完成量、优化器成功更新和物理释放。原始故障、图解、数值缩放算例和复用经验见[Science 接入故障复盘](../../env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#science-接入故障复盘接口进程归属与训练数值)。
 
 2026-10-18 晚间实际 GPU 压力实验的新约束见 [第 18 节](#18-跨任务池压力实验与事件循环归属)，尤其是不能跨事件循环复用 HTTP 连接池。
 

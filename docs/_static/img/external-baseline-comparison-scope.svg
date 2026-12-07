@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="396pt" viewBox="0 0 576 396" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T11:37:48.571208</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 396 
+L 576 396 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 18 95.04 
+L 183.6 95.04 
+L 183.6 44.64 
+L 18 44.64 
+z
+" clip-path="url(#p4eef84f9a5)" style="fill: #b6d6ef; stroke: #c5d2da; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 100.8 98.47916 
+Q 100.8 108.719303 100.8 117.841413 
+" clip-path="url(#p4eef84f9a5)" style="fill: none; stroke: #5e7689; stroke-linecap: round"/>
+    <path d="M 104 111.441413 
+L 100.8 117.841413 
+L 97.6 111.441413 
+z
+" clip-path="url(#p4eef84f9a5)" style="fill: #5e7689; stroke: #5e7689; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 205.2 95.04 
+L 370.8 95.04 
+L 370.8 44.64 
+L 205.2 44.64 
+z
+" clip-path="url(#p4eef84f9a5)" style="fill: #edc79a; stroke: #c5d2da; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 288 98.47916 
+Q 288 108.719303 288 117.841413 
+" clip-path="url(#p4eef84f9a5)" style="fill: none; stroke: #5e7689; stroke-linecap: round"/>
+    <path d="M 291.2 111.441413 
+L 288 117.841413 
+L 284.8 111.441413 
+z
+" clip-path="url(#p4eef84f9a5)" style="fill: #5e7689; stroke: #5e7689; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 392.4 95.04 
+L 558 95.04 
+L 558 44.64 
+L 392.4 44.64 
+z
+" clip-path="url(#p4eef84f9a5)" style="fill: #d3c4e6; stroke: #c5d2da; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 475.2 98.47916 
+Q 475.2 108.719303 475.2 117.841413 
+" clip-path="url(#p4eef84f9a5)" style="fill: none; stroke: #5e7689; stroke-linecap: round"/>
+    <path d="M 478.4 111.441413 
+L 475.2 117.841413 
+L 472 111.441413 
+z
+" clip-path="url(#p4eef84f9a5)" style="fill: #5e7689; stroke: #5e7689; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 25.2 285.84 
+L 183.6 285.84 
+L 183.6 173.52 
+L 25.2 173.52 
+z
+" clip-path="url(#p4eef84f9a5)" style="fill: #f2f6f9; stroke: #c5d2da; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 208.8 285.84 
+L 367.2 285.84 
+L 367.2 173.52 
+L 208.8 173.52 
+z
+" clip-path="url(#p4eef84f9a5)" style="fill: #f2f6f9; stroke: #c5d2da; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 392.4 285.84 
+L 550.8 285.84 
+L 550.8 173.52 
+L 392.4 173.52 
+z
+" clip-path="url(#p4eef84f9a5)" style="fill: #f2f6f9; stroke: #c5d2da; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 36 270.72 
+L 172.8 270.72 
+L 172.8 209.52 
+L 36 209.52 
+z
+" clip-path="url(#p4eef84f9a5)" style="fill: #91cdb1; stroke: #c5d2da; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 219.6 246.24 
+L 356.4 246.24 
+L 356.4 209.52 
+L 219.6 209.52 
+z
+" clip-path="url(#p4eef84f9a5)" style="fill: #92bde1; stroke: #c5d2da; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 219.6 270.72 
+L 302.4 270.72 
+L 302.4 249.12 
+L 219.6 249.12 
+z
+" clip-path="url(#p4eef84f9a5)" style="fill: #91cdb1; stroke: #c5d2da; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 403.2 270.72 
+L 540 270.72 
+L 540 209.52 
+L 403.2 209.52 
+z
+" clip-path="url(#p4eef84f9a5)" style="fill: #91cdb1; stroke: #c5d2da; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 15px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #203b4c" x="18" y="23.805234" transform="rotate(-0 18 23.805234)">当前外部规则对照：替换决策，共用Env能力</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203b4c" x="100.8" y="65.412188" transform="rotate(-0 100.8 65.412188)">Env＋当前规则</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203b4c" x="100.8" y="85.814648" transform="rotate(-0 100.8 85.814648)">连续30秒才借卡</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203b4c" x="288" y="65.341875" transform="rotate(-0 288 65.341875)">Env＋RLinf规则</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203b4c" x="288" y="85.835156" transform="rotate(-0 288 85.835156)">按请求数估计所需副本</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203b4c" x="475.2" y="65.341875" transform="rotate(-0 475.2 65.341875)">Env＋Firepool规则</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203b4c" x="475.2" y="85.855664" transform="rotate(-0 475.2 85.855664)">按可借空闲配额决定</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203b4c" x="288" y="138.82875" transform="rotate(-0 288 138.82875)">三组共同使用：会话容器、CPU／文件状态、准入账本、物理归还</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203b4c" x="288" y="159.295664" transform="rotate(-0 288 159.295664)">下面是共同支持的放置形态；能力示意，不是一次实验的设备分区</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203b4c" x="104.4" y="192.82875" transform="rotate(-0 104.4 192.82875)">独立环境GPU</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203b4c" x="288" y="192.805313" transform="rotate(-0 288 192.805313)">推理余量共享</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203b4c" x="471.6" y="192.82875" transform="rotate(-0 471.6 192.82875)">整卡借给环境</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203b4c" x="104.4" y="242.532187" transform="rotate(-0 104.4 242.532187)">环境命令 A／B</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203b4c" x="288" y="230.656719" transform="rotate(-0 288 230.656719)">vLLM常驻权重</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203b4c" x="260.64" y="262.830156" transform="rotate(-0 260.64 262.830156)">环境命令</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203b4c" x="329.04" y="262.791094" transform="rotate(-0 329.04 262.791094)">余量</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203b4c" x="471.6" y="234.976719" transform="rotate(-0 471.6 234.976719)">vLLM已休眠</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #203b4c" x="471.6" y="255.899687" transform="rotate(-0 471.6 255.899687)">环境可用容量增加</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #203b4c" x="18" y="313.499687" transform="rotate(-0 18 313.499687)">共同控制：借出时SMG排空与休眠校验；收回时恢复模型与同步权重</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #203b4c" x="18" y="343.30875" transform="rotate(-0 18 343.30875)">能回答：在相同Env能力上，哪种借还规则更好？</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #203b4c" x="18" y="369.252187" transform="rotate(-0 18 369.252187)">不能回答：完整Env系统是否胜过原始RLinf或原始Firepool系统？</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4eef84f9a5">
+   <rect x="0" y="0" width="576" height="396"/>
+  </clipPath>
+ </defs>
+</svg>

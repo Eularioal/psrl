@@ -7,8 +7,8 @@
     "baseline",
     "results"
   ],
-  "documents": 205,
-  "documents_with_explanatory_images": 205,
+  "documents": 207,
+  "documents_with_explanatory_images": 207,
   "generated_figures": 187,
   "chapter_explanations_with_question_map": 187,
   "new_image_placements": 309,
@@ -352,7 +352,9 @@
       "document": "docs/env-worker-deep-dive/env-service-verification/scripts/README.md",
       "figures": [
         "../../../_static/img/document-figures/evidence-levels-screen.png",
-        "../../../_static/img/document-figures/evidence-levels-screen-02.png"
+        "../../../_static/img/document-figures/evidence-levels-screen-02.png",
+        "../../../_static/img/science-common-backend.png",
+        "../../../_static/img/science-native-dynamic.png"
       ],
       "decorative_images": [],
       "remote_images": []
@@ -509,7 +511,10 @@
         "../../_static/img/document-figures/explained-automatic-reservation-70f6d6f-screen.png",
         "../../_static/img/document-figures/explained-automatic-reservation-70f6d6f-screen-02.png",
         "../../_static/img/document-figures/explained-automatic-reservation-70f6d6f-screen-03.png",
-        "../../_static/img/document-figures/explained-automatic-reservation-70f6d6f-screen-04.png"
+        "../../_static/img/document-figures/explained-automatic-reservation-70f6d6f-screen-04.png",
+        "benchmark-gpu-lifetime-boundaries.png",
+        "episode-candidate-protocols.png",
+        "reservation-cost-boundary.png"
       ],
       "decorative_images": [],
       "remote_images": []
@@ -583,10 +588,24 @@
       "figures": [
         "partition-episode-baseline.png",
         "partition-overlap-proposal.png",
-        "partition-evidence-overview.png",
-        "partition-long-completed.png",
+        "report-module-history.png",
+        "report-module-capacity.png",
+        "queue-pressure-evidence.png",
+        "report-module-startup.png",
+        "december-pressure-completed.png",
+        "report-module-progress.png",
         "partition-current-comparison.png",
-        "handover-completed-work.png"
+        "handover-completed-work.png",
+        "scheduling-tradeoffs.png",
+        "memory-pressure-completed.png",
+        "initialization-only-vision.png",
+        "initialization-control-rpc.png",
+        "initialization-rpc-remote.png",
+        "initialization-semantic-boundary.png",
+        "initialization-model-critical-path.png",
+        "initialization-replay-v3-results.png",
+        "initialization-exact90-progress.png",
+        "initialization-replay-plan.png"
       ],
       "decorative_images": [],
       "remote_images": []
@@ -598,7 +617,34 @@
         "expanded-partition-replay.png",
         "diverse-workloads-replay.png",
         "vision-trace-replay.png",
+        "vision-slowdown-stages.png",
+        "queue-pressure-evidence.png",
+        "service-startup-overlap.png",
+        "memory-pressure-completed.png",
+        "memory-pressure-plan.png",
+        "december-pressure-completed.png",
         "partition-long-completed.png",
+        "initialization-only-vision.png",
+        "initialization-only-vision-timeline.png",
+        "memory-startup-breakdown.png",
+        "pipeline-manager-overlap.png",
+        "initialization-control-preparation.png",
+        "initialization-manager-order.png",
+        "initialization-manager-early.png",
+        "initialization-control-rpc.png",
+        "initialization-rpc-remote.png",
+        "initialization-semantic-boundary.png",
+        "initialization-sleep-failure.png",
+        "initialization-exact90-progress.png",
+        "initialization-model-critical-path.png",
+        "initialization-replay-plan.png",
+        "initialization-replay-v3-results.png",
+        "initialization-aime-process-wait.png",
+        "initialization-engine-three-stages.png",
+        "initialization-engine-generality.png",
+        "initialization-engine-in-pipeline.png",
+        "current-training-replays-20261204.png",
+        "initialization-manager-early-timeline.png",
         "startup-stage-1.png",
         "startup-stage-2.png",
         "startup-stage-3.png",
@@ -607,7 +653,21 @@
         "startup-whole-map.png",
         "startup-optimization-recall.png",
         "gpu-control-startup-stages.png",
+        "startup-step-order.png",
         "vision-startup-audit.png"
+      ],
+      "decorative_images": [],
+      "remote_images": []
+    },
+    {
+      "document": "docs/env-worker-deep-dive/experiments/14-论文稿_面向GPU工具的智能体强化学习调度.md",
+      "figures": [
+        "partition-episode-baseline.png",
+        "partition-overlap-proposal.png",
+        "initialization-semantic-boundary.png",
+        "paper-training-results.png",
+        "current-training-replays-20261204.png",
+        "initialization-replay-v3-results.png"
       ],
       "decorative_images": [],
       "remote_images": []
@@ -992,7 +1052,9 @@
         "../../../_static/img/document-figures/chapter-episode-admission-screen.png",
         "../../../_static/img/document-figures/chapter-gpu-pool-host-screen.png",
         "../../../_static/img/document-figures/chapter-grouped-placement-screen.png",
-        "../../experiments/gpu-control-startup-overlap.png"
+        "../../experiments/initialization-control-rpc.png",
+        "../../experiments/initialization-manager-order.png",
+        "../../experiments/initialization-only-vision-timeline.png"
       ],
       "decorative_images": [],
       "remote_images": []
@@ -1019,7 +1081,13 @@
         "../../experiments/docker-build-volume.png",
         "../../experiments/docker-readiness-timeline.png",
         "../../../_static/img/document-figures/provider-execution-boundary-screen.png",
-        "../../../_static/img/document-figures/provider-execution-boundary-screen-02.png"
+        "../../../_static/img/document-figures/provider-execution-boundary-screen-02.png",
+        "../../../_static/img/environment-pool-capacity.png",
+        "../../env-service-verification/results/science-environment-pool-headroom-20261207/capacity-explanation.png",
+        "../../env-service-verification/results/science-command-tool-pool-20261207/comparison.png",
+        "../../env-service-verification/results/science-command-tool-pool-20261207/container-timeline.png",
+        "../../env-service-verification/results/psrl-command-pool-training-20261207-r2/training-comparison.png",
+        "../../env-service-verification/results/psrl-command-pool-training-20261207/training-supply.png"
       ],
       "decorative_images": [],
       "remote_images": []
@@ -1052,8 +1120,24 @@
       "figures": [
         "../../experiments/episode-partition-queue.png",
         "../../experiments/container-lookup-trace.png",
+        "../../experiments/vision-phase-timing.png",
+        "../../experiments/partition-budget-preflight.png",
+        "../../experiments/failure-cleanup-order.png",
+        "../../experiments/provider-stop-failure.png",
         "../../../_static/img/document-figures/release-logical-and-physical-screen.png",
         "../../../_static/img/document-figures/release-logical-and-physical-screen-02.png"
+      ],
+      "decorative_images": [],
+      "remote_images": []
+    },
+    {
+      "document": "docs/env-worker-deep-dive/knowledge/01-架构与执行/07-源码导读_从会话到GPU归还.md",
+      "figures": [
+        "../../../_static/img/env-code-flow.png",
+        "../../../_static/img/env-code-lifetimes.png",
+        "../../../_static/img/env-code-accounting.png",
+        "../../../_static/img/env-code-return.png",
+        "../../../_static/img/env-code-sharing.png"
       ],
       "decorative_images": [],
       "remote_images": []
@@ -1161,6 +1245,7 @@
         "../../../_static/img/document-figures/chapter-tail-batch-screen.png",
         "../../../_static/img/document-figures/chapter-instances-requests-screen.png",
         "../../../_static/img/document-figures/chapter-rollout-pipeline-screen.png",
+        "../../../_static/img/env-idle-concurrency-model.png",
         "../../experiments/adaptive-admission-design.png",
         "../../experiments/partition-prelaunch-design.png",
         "../../experiments/weight-sync-live-storage.png",
@@ -1489,8 +1574,33 @@
     {
       "document": "docs/env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md",
       "figures": [
-        "../experiments/env-current-layout.png",
+        "../../_static/img/history-peak-policy-replay.png",
+        "../../_static/img/external-baseline-comparison-scope.png",
+        "../../_static/img/env-borrow-independent-clock.png",
+        "../../_static/img/external-partition-rule-explanation.png",
+        "../../_static/img/external-partition-policy-replay.png",
+        "../../_static/img/env-clock-session-wait.png",
+        "../../_static/img/env-idle-concurrency-model.png",
+        "../../_static/img/env-idle-repeat-results.png",
+        "../../_static/img/external-native-baseline-paths.png",
+        "../../_static/img/rlinf-science-gpu.png",
+        "../../_static/img/rlinf-channel-toolworker.png",
+        "../../_static/img/rlinf-aligned-bench-boundary.png",
+        "../env-service-verification/results/psrl-command-pool-training-20261207-r2/training-comparison.png",
+        "../../_static/img/science-native-dynamic.png",
+        "../../_static/img/science-common-backend.png",
+        "../../_static/img/science-common-handoff.png",
+        "../../_static/img/science-common-results.png",
+        "../../_static/img/science-warm-overlap.png",
+        "../../_static/img/science-reward-contract.png",
+        "../../_static/img/science-runtime-and-scaling.png",
+        "../../_static/img/rlinf-vision-four-arm-short.png",
+        "../../_static/img/rlinf-vision-first-command.png",
+        "../../_static/img/rlinf-backend-path-breakdown.png",
+        "../experiments/benchmark-gpu-lifetime-boundaries.png",
         "../../_static/img/document-figures/host-and-gpu-ledgers-screen.png",
+        "../../_static/img/three-role-gpu-loan.png",
+        "../../_static/img/env-next-admission-study.png",
         "../experiments/reservation-batch-dependency.png"
       ],
       "decorative_images": [],
@@ -1991,6 +2101,8 @@
       "figures": [
         "../../_static/img/document-figures/rollout-batch-training-screen.png",
         "../../_static/img/document-figures/rollout-batch-training-screen-02.png",
+        "../../env-worker-deep-dive/env-service-verification/results/psrl-command-pool-training-20261207/training-supply.png",
+        "../../_static/img/distributed-checkpoint-layout.png",
         "../../env-worker-deep-dive/experiments/ps-host-memory.png",
         "../../_static/img/document-figures/chapter-pipeline-overlap-screen.png"
       ],

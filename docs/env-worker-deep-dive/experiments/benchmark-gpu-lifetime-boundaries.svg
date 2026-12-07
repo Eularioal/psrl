@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="417.6pt" viewBox="0 0 576 417.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T00:57:10.091820</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 417.6 
+L 576 417.6 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 122.4 108.72 
+L 403.2 108.72 
+L 403.2 87.12 
+L 122.4 87.12 
+z
+" clip-path="url(#p786d7811b6)" style="fill: #9dc8e6; stroke: #9dc8e6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 403.2 108.72 
+L 489.6 108.72 
+L 489.6 87.12 
+L 403.2 87.12 
+z
+" clip-path="url(#p786d7811b6)" style="fill: #f1c491; stroke: #f1c491; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 122.4 142.56 
+L 187.2 142.56 
+L 187.2 120.96 
+L 122.4 120.96 
+z
+" clip-path="url(#p786d7811b6)" style="fill: #9dc8e6; stroke: #9dc8e6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 187.2 142.56 
+L 273.6 142.56 
+L 273.6 120.96 
+L 187.2 120.96 
+z
+" clip-path="url(#p786d7811b6)" style="fill: #f1c491; stroke: #f1c491; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 338.4 142.56 
+L 403.2 142.56 
+L 403.2 120.96 
+L 338.4 120.96 
+z
+" clip-path="url(#p786d7811b6)" style="fill: #9dc8e6; stroke: #9dc8e6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 122.4 264.96 
+L 187.2 264.96 
+L 187.2 243.36 
+L 122.4 243.36 
+z
+" clip-path="url(#p786d7811b6)" style="fill: #9dc8e6; stroke: #9dc8e6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 338.4 264.96 
+L 403.2 264.96 
+L 403.2 243.36 
+L 338.4 243.36 
+z
+" clip-path="url(#p786d7811b6)" style="fill: #9dc8e6; stroke: #9dc8e6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 122.4 298.8 
+L 403.2 298.8 
+L 403.2 277.2 
+L 122.4 277.2 
+z
+" clip-path="url(#p786d7811b6)" style="fill: #9acbb3; stroke: #9acbb3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 403.2 298.8 
+L 489.6 298.8 
+L 489.6 277.2 
+L 403.2 277.2 
+z
+" clip-path="url(#p786d7811b6)" style="fill: #f1c491; stroke: #f1c491; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 18 203.04 
+L 558 203.04 
+" clip-path="url(#p786d7811b6)" style="fill: none; stroke: #cdd7df; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 15px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243547" x="18.72" y="24.466641" transform="rotate(-0 18.72 24.466641)">选择持卡模式，先看 GPU 状态在哪个边界真正消失</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243547" x="18.72" y="45.535664" transform="rotate(-0 18.72 45.535664)">教学示意：一份 GPU 容量。A 有两次计算，B 在第 3 秒到达、需 4 秒。</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243547" x="18.72" y="73.332187" transform="rotate(-0 18.72 73.332187)">① 独立命令：A 的进程结束后，显存与设备句柄已经归还</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243547" x="19.44" y="101.099687" transform="rotate(-0 19.44 101.099687)">Episode 静态</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243547" x="262.8" y="100.830156" transform="rotate(-0 262.8 100.830156)">A 保留预约，含中间 7 秒空档</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243547" x="446.4" y="100.556719" transform="rotate(-0 446.4 100.556719)">B</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243547" x="19.44" y="134.939687" transform="rotate(-0 19.44 134.939687)">Command 静态</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243547" x="154.8" y="134.396719" transform="rotate(-0 154.8 134.396719)">A①</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243547" x="230.4" y="134.396719" transform="rotate(-0 230.4 134.396719)">B</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243547" x="370.8" y="134.396719" transform="rotate(-0 370.8 134.396719)">A②</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243547" x="122.4" y="161.756719" transform="rotate(-0 122.4 161.756719)">0</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243547" x="187.2" y="161.756719" transform="rotate(-0 187.2 161.756719)">3</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243547" x="273.6" y="161.756719" transform="rotate(-0 273.6 161.756719)">7</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243547" x="338.4" y="161.756719" transform="rotate(-0 338.4 161.756719)">10</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243547" x="403.2" y="161.756719" transform="rotate(-0 403.2 161.756719)">13</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243547" x="489.6" y="161.756719" transform="rotate(-0 489.6 161.756719)">17</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243547" x="529.2" y="161.991094" transform="rotate(-0 529.2 161.991094)">秒</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243547" x="19.44" y="186.081172" transform="rotate(-0 19.44 186.081172)">相同工作量：Episode 第 17 秒完成，Command 第 13 秒完成。</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243547" x="18.72" y="228.132187" transform="rotate(-0 18.72 228.132187)">② 常驻服务：改变的是状态条件，A 的模型跨两条命令留在 GPU</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243547" x="19.44" y="257.361172" transform="rotate(-0 19.44 257.361172)">CPU 命令</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243547" x="154.8" y="257.050625" transform="rotate(-0 154.8 257.050625)">请求①</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243547" x="370.8" y="257.050625" transform="rotate(-0 370.8 257.050625)">请求②</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243547" x="19.44" y="291.179688" transform="rotate(-0 19.44 291.179688)">GPU 实际状态</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243547" x="262.8" y="290.871094" transform="rotate(-0 262.8 290.871094)">A 的模型、缓存与进程持续驻留</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #243547" x="446.4" y="290.636719" transform="rotate(-0 446.4 290.636719)">B</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243547" x="19.44" y="327.201172" transform="rotate(-0 19.44 327.201172)">第 3～10 秒没有推理计算，也不能把 A 占着的显存当成空闲。</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243547" x="19.44" y="351.681172" transform="rotate(-0 19.44 351.681172)">正确动作：保留预约至服务关闭，或有协议地保存、卸载、恢复。</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243547" x="19.44" y="381.775664" transform="rotate(-0 19.44 381.775664)">当前 Auto：独立受管命令可选 Command；常驻或未知状态保留 Episode。</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #243547" x="19.44" y="402.655664" transform="rotate(-0 19.44 402.655664)">持卡不等于缓存：若命令每次退出进程，Episode 也不会自动保住模型。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p786d7811b6">
+   <rect x="0" y="0" width="576" height="417.6"/>
+  </clipPath>
+ </defs>
+</svg>

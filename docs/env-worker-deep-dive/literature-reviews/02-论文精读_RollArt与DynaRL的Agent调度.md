@@ -219,6 +219,10 @@ DynaRL先把“谁依赖谁、各自在哪张卡、哪些请求有缓存”记�
 
 其简化目标可读成“在总资源约束内，让最慢阶段的处理速率尽可能高”。阶段持续时间不平衡、交互轮数变化、尚未到达的数据和迁移成本会使实际调度复杂得多。下面的手算例子帮助理解这个目标，不声称该近似对所有多轮依赖都精确成立。
 
+**生成卡何时交给训练。** 论文 §5.1 描述的是通用规划器，可根据持续低利用识别供给方，比较不同分配下的预计吞吐。我们核对的 RLinf 提交 `0488c53b` 中，公开 `RolloutManager` 用上报的在途生成序列数除以每副本配置的请求容量，向上取整得到仍需保留的副本数。假设 3 个单卡生成副本还处理 32 个序列，每副本容量 16，则至少留 2 个，最多腾出 1 张卡。训练 actor 若能用这张卡达到一个合法的数据并行档位，调度器将待腾卡上的请求重新分配到保留副本，释放对应 GPU 并让训练扩容。另一路负责 log-prob 等前向计算的 inference 组件也能在完成后释放资源。 [论文算法 1](https://www.usenix.org/system/files/osdi26-wang-yuanqing.pdf#page=9) · [公开版本放卡规则](https://github.com/RLinf/RLinf/blob/0488c53be432f76233f83d6429bd4bd65a732138/rlinf/scheduler/dynamic_scheduler/manager.py#L630) · [RLinf 分卡流程](https://rlinf.readthedocs.io/en/release-v0.4/rst_source/guides/dynamic_scheduling.html#scheduling-logic)
+
+在同一个例子中，PSRL EnvRouter 可以在自身门槛满足且环境命令排队时把腾出的生成卡交给环境容器。公开 RLinf 调度器的组件范围是 actor、rollout 和 inference。DynaRL 论文 §6 也讨论了弱状态工具组件的请求迁移，图 13 展示的 GPU 分配对象是 Trainer、Rollout 和 Infer。此前 Science 对照的每卡四个工具槽是本地静态配置，常驻版让下一条命令接着使用同一个容器，环境卡的数量和角色固定。 [论文 GPU 分配时间线](https://www.usenix.org/system/files/osdi26-wang-yuanqing.pdf#page=13) · [公开组件入口](https://github.com/RLinf/RLinf/blob/0488c53be432f76233f83d6429bd4bd65a732138/rlinf/scheduler/dynamic_scheduler/manager.py#L940) · [本地 Science 两种接入](../milestones/05-调度研究_研究全景与证据详解.md#rlinf-的框架流程与本轮接入边界)
+
 **三类迁移怎样理解。** 重启方式保存必要状态后重新启动，普适但可能昂贵。请求重分配将待处理和在途工作重新安排到保留的 worker，需要执行后端支持暂停与资源释放。点对点状态转移面向分布式训练，把参数和优化器等状态交给新 worker，再切换有效执行集合。它们都依赖组件协议，不是任意 CUDA 程序的透明迁移。
 
 <!-- chapter-figure:chapter-warm-layers -->

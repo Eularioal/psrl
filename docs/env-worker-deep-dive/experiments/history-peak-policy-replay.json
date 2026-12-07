@@ -1,0 +1,1636 @@
+{
+  "decision_source_sha256": "1ef41650a27ac917c6f04bf2bd175b3a9de2cdf494782f92837a2c089b2cc5fc",
+  "measurement": "Discrete CPU replay from the first model request through the last trajectory cleanup.",
+  "input_service_times": "Command static durations with GPU admission wait excluded.",
+  "tick_s": 1,
+  "device_budget_gib": 90,
+  "model_headroom_gib": 16,
+  "sleep_s": 4,
+  "wake_and_sync_s": 6,
+  "full_policy": {
+    "request_capacity": 16,
+    "min_replicas": 1,
+    "shrink_fraction": 0.65,
+    "restore_fraction": 0.9,
+    "interval_s": 2,
+    "shrink_window_s": 30,
+    "restore_window_s": 6,
+    "cooldown_s": 60,
+    "peak_history_s": 30,
+    "peak_warmup_s": 6,
+    "peak_cooldown_s": 6,
+    "peak_capacity_fraction": 0.8
+  },
+  "firepool_publication_and_recall_s": [
+    10,
+    15
+  ],
+  "studies": [
+    {
+      "scenario": {
+        "name": "vision",
+        "replicas": 3,
+        "environment_gpus": 3,
+        "trajectories": 80,
+        "model": "Qwen3-8B",
+        "bench": "CIFAR-10+COCO",
+        "request_multiplier": 1,
+        "shared_slowdown": 1.25,
+        "model_budget_gib": 43,
+        "env_memory_gib": 4,
+        "env_concurrency": 4,
+        "env_duration_scale": 1
+      },
+      "input": {
+        "trace_count": 80,
+        "question_groups": 40,
+        "groups_per_step": 20,
+        "trajectories_per_group": 2,
+        "recorded_steps": 2,
+        "commands": 160,
+        "requests": 240,
+        "source_commit": "167f4cd74932346cd7e5bc081d3e486971c9b790",
+        "trace_list_sha256": "97ede89d0be4d551f0f669142e9807088af48acce0cc42ada5aea087bd7cc27b",
+        "observed_rollout_span_s": 337.38412952423096,
+        "first_request_arrival_spread_s": 0.5002150535583496,
+        "median_setup_s": 51.74118685722351,
+        "median_cleanup_s": 14.637690305709839
+      },
+      "strategies": {
+        "episode_static": {
+          "batch_s": 1292,
+          "p95_request_s": 21,
+          "total_gpu_wait_s": 30404,
+          "placements": {
+            "dedicated": 160,
+            "borrowed": 0,
+            "shared": 0,
+            "draining_shared": 0
+          },
+          "role_events": [],
+          "gpu_waited": 68,
+          "gpu_wait_p95_s": 967,
+          "transition_requests": [],
+          "final_roles": {
+            "0": "resident",
+            "1": "resident",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 78,
+            "preparation_s": 212.01487565040588,
+            "cleanup_s": 14.808528184890747,
+            "admission_wait_s": 994,
+            "service_times_s": [
+              13.292717218399048,
+              20.772032499313354,
+              5.668862819671631,
+              14.305585861206055,
+              5.340612411499023
+            ]
+          },
+          "trajectories": 80,
+          "requests": 240
+        },
+        "command_static": {
+          "batch_s": 342,
+          "p95_request_s": 21,
+          "total_gpu_wait_s": 4887,
+          "placements": {
+            "dedicated": 160,
+            "borrowed": 0,
+            "shared": 0,
+            "draining_shared": 0
+          },
+          "role_events": [],
+          "gpu_waited": 148,
+          "gpu_wait_p95_s": 56,
+          "transition_requests": [],
+          "final_roles": {
+            "0": "resident",
+            "1": "resident",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 58,
+            "preparation_s": 212.92886757850647,
+            "cleanup_s": 16.640599250793457,
+            "admission_wait_s": 41,
+            "service_times_s": [
+              12.177138090133667,
+              20.540597677230835,
+              5.534978866577148,
+              17.405237913131714,
+              5.791614055633545
+            ]
+          },
+          "trajectories": 80,
+          "requests": 240
+        },
+        "sharing_only": {
+          "batch_s": 320,
+          "p95_request_s": 21,
+          "total_gpu_wait_s": 2084,
+          "placements": {
+            "dedicated": 114,
+            "borrowed": 0,
+            "shared": 46,
+            "draining_shared": 0
+          },
+          "role_events": [],
+          "gpu_waited": 107,
+          "gpu_wait_p95_s": 33,
+          "transition_requests": [],
+          "final_roles": {
+            "0": "resident",
+            "1": "resident",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 78,
+            "preparation_s": 212.01487565040588,
+            "cleanup_s": 14.808528184890747,
+            "admission_wait_s": 15,
+            "service_times_s": [
+              13.292717218399048,
+              20.772032499313354,
+              5.668862819671631,
+              14.305585861206055,
+              5.340612411499023
+            ]
+          },
+          "trajectories": 80,
+          "requests": 240
+        },
+        "rlinf_request_count": {
+          "batch_s": 306,
+          "p95_request_s": 21,
+          "total_gpu_wait_s": 1390,
+          "placements": {
+            "dedicated": 99,
+            "borrowed": 44,
+            "shared": 17,
+            "draining_shared": 0
+          },
+          "role_events": [
+            [
+              59,
+              0,
+              "borrowed"
+            ],
+            [
+              65,
+              1,
+              "borrowed"
+            ],
+            [
+              101,
+              0,
+              "resident"
+            ],
+            [
+              107,
+              0,
+              "borrowed"
+            ]
+          ],
+          "gpu_waited": 94,
+          "gpu_wait_p95_s": 24,
+          "transition_requests": [
+            [
+              54,
+              0,
+              "borrow"
+            ],
+            [
+              60,
+              1,
+              "borrow"
+            ],
+            [
+              76,
+              0,
+              "restore"
+            ],
+            [
+              102,
+              0,
+              "borrow"
+            ]
+          ],
+          "final_roles": {
+            "0": "borrowed",
+            "1": "borrowed",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 58,
+            "preparation_s": 212.92886757850647,
+            "cleanup_s": 16.640599250793457,
+            "admission_wait_s": 5,
+            "service_times_s": [
+              12.177138090133667,
+              20.540597677230835,
+              5.534978866577148,
+              17.405237913131714,
+              5.791614055633545
+            ]
+          },
+          "trajectories": 80,
+          "requests": 240
+        },
+        "firepool_quota": {
+          "batch_s": 306,
+          "p95_request_s": 21,
+          "total_gpu_wait_s": 1259,
+          "placements": {
+            "dedicated": 97,
+            "borrowed": 48,
+            "shared": 15,
+            "draining_shared": 0
+          },
+          "role_events": [
+            [
+              59,
+              0,
+              "borrowed"
+            ],
+            [
+              65,
+              1,
+              "borrowed"
+            ]
+          ],
+          "gpu_waited": 94,
+          "gpu_wait_p95_s": 21,
+          "transition_requests": [
+            [
+              54,
+              0,
+              "borrow"
+            ],
+            [
+              60,
+              1,
+              "borrow"
+            ]
+          ],
+          "final_roles": {
+            "0": "borrowed",
+            "1": "borrowed",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 58,
+            "preparation_s": 212.92886757850647,
+            "cleanup_s": 16.640599250793457,
+            "admission_wait_s": 5,
+            "service_times_s": [
+              12.177138090133667,
+              20.540597677230835,
+              5.534978866577148,
+              17.405237913131714,
+              5.791614055633545
+            ]
+          },
+          "trajectories": 80,
+          "requests": 240
+        },
+        "full": {
+          "batch_s": 320,
+          "p95_request_s": 21,
+          "total_gpu_wait_s": 2084,
+          "placements": {
+            "dedicated": 114,
+            "borrowed": 0,
+            "shared": 46,
+            "draining_shared": 0
+          },
+          "role_events": [],
+          "gpu_waited": 107,
+          "gpu_wait_p95_s": 33,
+          "transition_requests": [],
+          "final_roles": {
+            "0": "resident",
+            "1": "resident",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 78,
+            "preparation_s": 212.01487565040588,
+            "cleanup_s": 14.808528184890747,
+            "admission_wait_s": 15,
+            "service_times_s": [
+              13.292717218399048,
+              20.772032499313354,
+              5.668862819671631,
+              14.305585861206055,
+              5.340612411499023
+            ]
+          },
+          "trajectories": 80,
+          "requests": 240
+        },
+        "history_peak": {
+          "batch_s": 306,
+          "p95_request_s": 21,
+          "total_gpu_wait_s": 1474,
+          "placements": {
+            "dedicated": 101,
+            "borrowed": 42,
+            "shared": 17,
+            "draining_shared": 0
+          },
+          "role_events": [
+            [
+              59,
+              0,
+              "borrowed"
+            ],
+            [
+              71,
+              1,
+              "borrowed"
+            ],
+            [
+              101,
+              0,
+              "resident"
+            ],
+            [
+              126,
+              2,
+              "borrowed"
+            ]
+          ],
+          "gpu_waited": 94,
+          "gpu_wait_p95_s": 27,
+          "transition_requests": [
+            [
+              54,
+              0,
+              "borrow"
+            ],
+            [
+              66,
+              1,
+              "borrow"
+            ],
+            [
+              76,
+              0,
+              "restore"
+            ],
+            [
+              116,
+              2,
+              "borrow"
+            ]
+          ],
+          "final_roles": {
+            "0": "resident",
+            "1": "borrowed",
+            "2": "borrowed"
+          },
+          "last_trajectory": {
+            "profile_index": 58,
+            "preparation_s": 212.92886757850647,
+            "cleanup_s": 16.640599250793457,
+            "admission_wait_s": 5,
+            "service_times_s": [
+              12.177138090133667,
+              20.540597677230835,
+              5.534978866577148,
+              17.405237913131714,
+              5.791614055633545
+            ]
+          },
+          "trajectories": 80,
+          "requests": 240
+        }
+      }
+    },
+    {
+      "scenario": {
+        "name": "vision",
+        "replicas": 3,
+        "environment_gpus": 3,
+        "trajectories": 80,
+        "model": "Qwen3-8B",
+        "bench": "CIFAR-10+COCO",
+        "request_multiplier": 1,
+        "shared_slowdown": 2,
+        "model_budget_gib": 43,
+        "env_memory_gib": 4,
+        "env_concurrency": 4,
+        "env_duration_scale": 1
+      },
+      "input": {
+        "trace_count": 80,
+        "question_groups": 40,
+        "groups_per_step": 20,
+        "trajectories_per_group": 2,
+        "recorded_steps": 2,
+        "commands": 160,
+        "requests": 240,
+        "source_commit": "167f4cd74932346cd7e5bc081d3e486971c9b790",
+        "trace_list_sha256": "97ede89d0be4d551f0f669142e9807088af48acce0cc42ada5aea087bd7cc27b",
+        "observed_rollout_span_s": 337.38412952423096,
+        "first_request_arrival_spread_s": 0.5002150535583496,
+        "median_setup_s": 51.74118685722351,
+        "median_cleanup_s": 14.637690305709839
+      },
+      "strategies": {
+        "episode_static": {
+          "batch_s": 1292,
+          "p95_request_s": 21,
+          "total_gpu_wait_s": 30404,
+          "placements": {
+            "dedicated": 160,
+            "borrowed": 0,
+            "shared": 0,
+            "draining_shared": 0
+          },
+          "role_events": [],
+          "gpu_waited": 68,
+          "gpu_wait_p95_s": 967,
+          "transition_requests": [],
+          "final_roles": {
+            "0": "resident",
+            "1": "resident",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 78,
+            "preparation_s": 212.01487565040588,
+            "cleanup_s": 14.808528184890747,
+            "admission_wait_s": 994,
+            "service_times_s": [
+              13.292717218399048,
+              20.772032499313354,
+              5.668862819671631,
+              14.305585861206055,
+              5.340612411499023
+            ]
+          },
+          "trajectories": 80,
+          "requests": 240
+        },
+        "command_static": {
+          "batch_s": 342,
+          "p95_request_s": 21,
+          "total_gpu_wait_s": 4887,
+          "placements": {
+            "dedicated": 160,
+            "borrowed": 0,
+            "shared": 0,
+            "draining_shared": 0
+          },
+          "role_events": [],
+          "gpu_waited": 148,
+          "gpu_wait_p95_s": 56,
+          "transition_requests": [],
+          "final_roles": {
+            "0": "resident",
+            "1": "resident",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 58,
+            "preparation_s": 212.92886757850647,
+            "cleanup_s": 16.640599250793457,
+            "admission_wait_s": 41,
+            "service_times_s": [
+              12.177138090133667,
+              20.540597677230835,
+              5.534978866577148,
+              17.405237913131714,
+              5.791614055633545
+            ]
+          },
+          "trajectories": 80,
+          "requests": 240
+        },
+        "sharing_only": {
+          "batch_s": 319,
+          "p95_request_s": 21,
+          "total_gpu_wait_s": 2136,
+          "placements": {
+            "dedicated": 126,
+            "borrowed": 0,
+            "shared": 34,
+            "draining_shared": 0
+          },
+          "role_events": [],
+          "gpu_waited": 105,
+          "gpu_wait_p95_s": 33,
+          "transition_requests": [],
+          "final_roles": {
+            "0": "resident",
+            "1": "resident",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 75,
+            "preparation_s": 206.90739107131958,
+            "cleanup_s": 13.300894498825073,
+            "admission_wait_s": 0,
+            "service_times_s": [
+              13.013591051101685,
+              22.408726930618286,
+              5.371253967285156,
+              17.62912106513977,
+              5.530380010604858
+            ]
+          },
+          "trajectories": 80,
+          "requests": 240
+        },
+        "rlinf_request_count": {
+          "batch_s": 311,
+          "p95_request_s": 21,
+          "total_gpu_wait_s": 1240,
+          "placements": {
+            "dedicated": 107,
+            "borrowed": 37,
+            "shared": 16,
+            "draining_shared": 0
+          },
+          "role_events": [
+            [
+              59,
+              0,
+              "borrowed"
+            ],
+            [
+              65,
+              1,
+              "borrowed"
+            ],
+            [
+              101,
+              0,
+              "resident"
+            ],
+            [
+              107,
+              0,
+              "borrowed"
+            ],
+            [
+              134,
+              0,
+              "resident"
+            ],
+            [
+              141,
+              0,
+              "borrowed"
+            ],
+            [
+              167,
+              0,
+              "resident"
+            ],
+            [
+              227,
+              0,
+              "borrowed"
+            ],
+            [
+              277,
+              0,
+              "resident"
+            ]
+          ],
+          "gpu_waited": 93,
+          "gpu_wait_p95_s": 23,
+          "transition_requests": [
+            [
+              54,
+              0,
+              "borrow"
+            ],
+            [
+              60,
+              1,
+              "borrow"
+            ],
+            [
+              76,
+              0,
+              "restore"
+            ],
+            [
+              102,
+              0,
+              "borrow"
+            ],
+            [
+              118,
+              0,
+              "restore"
+            ],
+            [
+              136,
+              0,
+              "borrow"
+            ],
+            [
+              142,
+              0,
+              "restore"
+            ],
+            [
+              222,
+              0,
+              "borrow"
+            ],
+            [
+              260,
+              0,
+              "restore"
+            ]
+          ],
+          "final_roles": {
+            "0": "resident",
+            "1": "borrowed",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 58,
+            "preparation_s": 212.92886757850647,
+            "cleanup_s": 16.640599250793457,
+            "admission_wait_s": 4,
+            "service_times_s": [
+              12.177138090133667,
+              20.540597677230835,
+              5.534978866577148,
+              17.405237913131714,
+              5.791614055633545
+            ]
+          },
+          "trajectories": 80,
+          "requests": 240
+        },
+        "firepool_quota": {
+          "batch_s": 318,
+          "p95_request_s": 21,
+          "total_gpu_wait_s": 1111,
+          "placements": {
+            "dedicated": 105,
+            "borrowed": 41,
+            "shared": 14,
+            "draining_shared": 0
+          },
+          "role_events": [
+            [
+              59,
+              0,
+              "borrowed"
+            ],
+            [
+              65,
+              1,
+              "borrowed"
+            ],
+            [
+              146,
+              0,
+              "resident"
+            ]
+          ],
+          "gpu_waited": 95,
+          "gpu_wait_p95_s": 21,
+          "transition_requests": [
+            [
+              54,
+              0,
+              "borrow"
+            ],
+            [
+              60,
+              1,
+              "borrow"
+            ],
+            [
+              120,
+              0,
+              "restore"
+            ]
+          ],
+          "final_roles": {
+            "0": "resident",
+            "1": "borrowed",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 75,
+            "preparation_s": 206.90739107131958,
+            "cleanup_s": 13.300894498825073,
+            "admission_wait_s": 0,
+            "service_times_s": [
+              13.013591051101685,
+              22.408726930618286,
+              5.371253967285156,
+              17.62912106513977,
+              5.530380010604858
+            ]
+          },
+          "trajectories": 80,
+          "requests": 240
+        },
+        "full": {
+          "batch_s": 319,
+          "p95_request_s": 21,
+          "total_gpu_wait_s": 2136,
+          "placements": {
+            "dedicated": 126,
+            "borrowed": 0,
+            "shared": 34,
+            "draining_shared": 0
+          },
+          "role_events": [],
+          "gpu_waited": 105,
+          "gpu_wait_p95_s": 33,
+          "transition_requests": [],
+          "final_roles": {
+            "0": "resident",
+            "1": "resident",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 75,
+            "preparation_s": 206.90739107131958,
+            "cleanup_s": 13.300894498825073,
+            "admission_wait_s": 0,
+            "service_times_s": [
+              13.013591051101685,
+              22.408726930618286,
+              5.371253967285156,
+              17.62912106513977,
+              5.530380010604858
+            ]
+          },
+          "trajectories": 80,
+          "requests": 240
+        },
+        "history_peak": {
+          "batch_s": 311,
+          "p95_request_s": 21,
+          "total_gpu_wait_s": 1344,
+          "placements": {
+            "dedicated": 110,
+            "borrowed": 35,
+            "shared": 15,
+            "draining_shared": 0
+          },
+          "role_events": [
+            [
+              59,
+              0,
+              "borrowed"
+            ],
+            [
+              71,
+              1,
+              "borrowed"
+            ],
+            [
+              101,
+              0,
+              "resident"
+            ],
+            [
+              189,
+              2,
+              "borrowed"
+            ],
+            [
+              271,
+              1,
+              "resident"
+            ]
+          ],
+          "gpu_waited": 94,
+          "gpu_wait_p95_s": 24,
+          "transition_requests": [
+            [
+              54,
+              0,
+              "borrow"
+            ],
+            [
+              66,
+              1,
+              "borrow"
+            ],
+            [
+              76,
+              0,
+              "restore"
+            ],
+            [
+              184,
+              2,
+              "borrow"
+            ],
+            [
+              256,
+              1,
+              "restore"
+            ]
+          ],
+          "final_roles": {
+            "0": "resident",
+            "1": "resident",
+            "2": "borrowed"
+          },
+          "last_trajectory": {
+            "profile_index": 58,
+            "preparation_s": 212.92886757850647,
+            "cleanup_s": 16.640599250793457,
+            "admission_wait_s": 4,
+            "service_times_s": [
+              12.177138090133667,
+              20.540597677230835,
+              5.534978866577148,
+              17.405237913131714,
+              5.791614055633545
+            ]
+          },
+          "trajectories": 80,
+          "requests": 240
+        }
+      }
+    },
+    {
+      "scenario": {
+        "name": "pressure",
+        "replicas": 3,
+        "environment_gpus": 3,
+        "trajectories": 160,
+        "model": "Qwen3-8B",
+        "bench": "CIFAR-10+COCO",
+        "request_multiplier": 1,
+        "shared_slowdown": 1.25,
+        "model_budget_gib": 43,
+        "env_memory_gib": 4,
+        "env_concurrency": 4,
+        "env_duration_scale": 1
+      },
+      "input": {
+        "trace_count": 160,
+        "question_groups": 80,
+        "groups_per_step": 40,
+        "trajectories_per_group": 2,
+        "recorded_steps": 2,
+        "commands": 320,
+        "requests": 480,
+        "source_commit": "167f4cd74932346cd7e5bc081d3e486971c9b790",
+        "trace_list_sha256": "eac50f7e327efb70f26fb6b026ef1e546dd219a9a6cb45bd313fcdcd46a04176",
+        "observed_rollout_span_s": 758.0158548355103,
+        "first_request_arrival_spread_s": 1.048917293548584,
+        "median_setup_s": 304.5932774543762,
+        "median_cleanup_s": 14.067874193191528
+      },
+      "strategies": {
+        "episode_static": {
+          "batch_s": 5134,
+          "p95_request_s": 56,
+          "total_gpu_wait_s": 289259,
+          "placements": {
+            "dedicated": 320,
+            "borrowed": 0,
+            "shared": 0,
+            "draining_shared": 0
+          },
+          "role_events": [],
+          "gpu_waited": 148,
+          "gpu_wait_p95_s": 4312,
+          "transition_requests": [],
+          "final_roles": {
+            "0": "resident",
+            "1": "resident",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 154,
+            "preparation_s": 478.43068051338196,
+            "cleanup_s": 13.232165336608887,
+            "admission_wait_s": 4535,
+            "service_times_s": [
+              21.312471628189087,
+              16.855921030044556,
+              5.8149168491363525,
+              11.802084922790527,
+              5.7124552726745605
+            ]
+          },
+          "trajectories": 160,
+          "requests": 480
+        },
+        "command_static": {
+          "batch_s": 742,
+          "p95_request_s": 56,
+          "total_gpu_wait_s": 4859,
+          "placements": {
+            "dedicated": 320,
+            "borrowed": 0,
+            "shared": 0,
+            "draining_shared": 0
+          },
+          "role_events": [],
+          "gpu_waited": 198,
+          "gpu_wait_p95_s": 59,
+          "transition_requests": [],
+          "final_roles": {
+            "0": "resident",
+            "1": "resident",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 145,
+            "preparation_s": 627.5169100761414,
+            "cleanup_s": 14.393428325653076,
+            "admission_wait_s": 0,
+            "service_times_s": [
+              21.86198616027832,
+              14.613047122955322,
+              5.710437059402466,
+              12.566540241241455,
+              5.677991151809692
+            ]
+          },
+          "trajectories": 160,
+          "requests": 480
+        },
+        "sharing_only": {
+          "batch_s": 742,
+          "p95_request_s": 56,
+          "total_gpu_wait_s": 1923,
+          "placements": {
+            "dedicated": 264,
+            "borrowed": 0,
+            "shared": 56,
+            "draining_shared": 0
+          },
+          "role_events": [],
+          "gpu_waited": 89,
+          "gpu_wait_p95_s": 31,
+          "transition_requests": [],
+          "final_roles": {
+            "0": "resident",
+            "1": "resident",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 145,
+            "preparation_s": 627.5169100761414,
+            "cleanup_s": 14.393428325653076,
+            "admission_wait_s": 0,
+            "service_times_s": [
+              21.86198616027832,
+              14.613047122955322,
+              5.710437059402466,
+              12.566540241241455,
+              5.677991151809692
+            ]
+          },
+          "trajectories": 160,
+          "requests": 480
+        },
+        "rlinf_request_count": {
+          "batch_s": 742,
+          "p95_request_s": 56,
+          "total_gpu_wait_s": 1124,
+          "placements": {
+            "dedicated": 244,
+            "borrowed": 64,
+            "shared": 12,
+            "draining_shared": 0
+          },
+          "role_events": [
+            [
+              73,
+              0,
+              "borrowed"
+            ],
+            [
+              79,
+              1,
+              "borrowed"
+            ]
+          ],
+          "gpu_waited": 78,
+          "gpu_wait_p95_s": 18,
+          "transition_requests": [
+            [
+              68,
+              0,
+              "borrow"
+            ],
+            [
+              74,
+              1,
+              "borrow"
+            ]
+          ],
+          "final_roles": {
+            "0": "borrowed",
+            "1": "borrowed",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 145,
+            "preparation_s": 627.5169100761414,
+            "cleanup_s": 14.393428325653076,
+            "admission_wait_s": 0,
+            "service_times_s": [
+              21.86198616027832,
+              14.613047122955322,
+              5.710437059402466,
+              12.566540241241455,
+              5.677991151809692
+            ]
+          },
+          "trajectories": 160,
+          "requests": 480
+        },
+        "firepool_quota": {
+          "batch_s": 742,
+          "p95_request_s": 56,
+          "total_gpu_wait_s": 1139,
+          "placements": {
+            "dedicated": 246,
+            "borrowed": 63,
+            "shared": 11,
+            "draining_shared": 0
+          },
+          "role_events": [
+            [
+              75,
+              0,
+              "borrowed"
+            ],
+            [
+              81,
+              1,
+              "borrowed"
+            ]
+          ],
+          "gpu_waited": 78,
+          "gpu_wait_p95_s": 19,
+          "transition_requests": [
+            [
+              70,
+              0,
+              "borrow"
+            ],
+            [
+              76,
+              1,
+              "borrow"
+            ]
+          ],
+          "final_roles": {
+            "0": "borrowed",
+            "1": "borrowed",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 145,
+            "preparation_s": 627.5169100761414,
+            "cleanup_s": 14.393428325653076,
+            "admission_wait_s": 0,
+            "service_times_s": [
+              21.86198616027832,
+              14.613047122955322,
+              5.710437059402466,
+              12.566540241241455,
+              5.677991151809692
+            ]
+          },
+          "trajectories": 160,
+          "requests": 480
+        },
+        "full": {
+          "batch_s": 742,
+          "p95_request_s": 56,
+          "total_gpu_wait_s": 1923,
+          "placements": {
+            "dedicated": 264,
+            "borrowed": 0,
+            "shared": 56,
+            "draining_shared": 0
+          },
+          "role_events": [],
+          "gpu_waited": 89,
+          "gpu_wait_p95_s": 31,
+          "transition_requests": [],
+          "final_roles": {
+            "0": "resident",
+            "1": "resident",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 145,
+            "preparation_s": 627.5169100761414,
+            "cleanup_s": 14.393428325653076,
+            "admission_wait_s": 0,
+            "service_times_s": [
+              21.86198616027832,
+              14.613047122955322,
+              5.710437059402466,
+              12.566540241241455,
+              5.677991151809692
+            ]
+          },
+          "trajectories": 160,
+          "requests": 480
+        },
+        "history_peak": {
+          "batch_s": 742,
+          "p95_request_s": 56,
+          "total_gpu_wait_s": 1419,
+          "placements": {
+            "dedicated": 249,
+            "borrowed": 55,
+            "shared": 16,
+            "draining_shared": 0
+          },
+          "role_events": [
+            [
+              91,
+              2,
+              "borrowed"
+            ],
+            [
+              107,
+              1,
+              "borrowed"
+            ],
+            [
+              150,
+              1,
+              "resident"
+            ],
+            [
+              170,
+              0,
+              "borrowed"
+            ]
+          ],
+          "gpu_waited": 78,
+          "gpu_wait_p95_s": 25,
+          "transition_requests": [
+            [
+              86,
+              2,
+              "borrow"
+            ],
+            [
+              98,
+              1,
+              "borrow"
+            ],
+            [
+              128,
+              1,
+              "restore"
+            ],
+            [
+              158,
+              0,
+              "borrow"
+            ]
+          ],
+          "final_roles": {
+            "0": "borrowed",
+            "1": "resident",
+            "2": "borrowed"
+          },
+          "last_trajectory": {
+            "profile_index": 145,
+            "preparation_s": 627.5169100761414,
+            "cleanup_s": 14.393428325653076,
+            "admission_wait_s": 0,
+            "service_times_s": [
+              21.86198616027832,
+              14.613047122955322,
+              5.710437059402466,
+              12.566540241241455,
+              5.677991151809692
+            ]
+          },
+          "trajectories": 160,
+          "requests": 480
+        }
+      }
+    },
+    {
+      "scenario": {
+        "name": "pressure",
+        "replicas": 3,
+        "environment_gpus": 3,
+        "trajectories": 160,
+        "model": "Qwen3-8B",
+        "bench": "CIFAR-10+COCO",
+        "request_multiplier": 1,
+        "shared_slowdown": 2,
+        "model_budget_gib": 43,
+        "env_memory_gib": 4,
+        "env_concurrency": 4,
+        "env_duration_scale": 1
+      },
+      "input": {
+        "trace_count": 160,
+        "question_groups": 80,
+        "groups_per_step": 40,
+        "trajectories_per_group": 2,
+        "recorded_steps": 2,
+        "commands": 320,
+        "requests": 480,
+        "source_commit": "167f4cd74932346cd7e5bc081d3e486971c9b790",
+        "trace_list_sha256": "eac50f7e327efb70f26fb6b026ef1e546dd219a9a6cb45bd313fcdcd46a04176",
+        "observed_rollout_span_s": 758.0158548355103,
+        "first_request_arrival_spread_s": 1.048917293548584,
+        "median_setup_s": 304.5932774543762,
+        "median_cleanup_s": 14.067874193191528
+      },
+      "strategies": {
+        "episode_static": {
+          "batch_s": 5134,
+          "p95_request_s": 56,
+          "total_gpu_wait_s": 289259,
+          "placements": {
+            "dedicated": 320,
+            "borrowed": 0,
+            "shared": 0,
+            "draining_shared": 0
+          },
+          "role_events": [],
+          "gpu_waited": 148,
+          "gpu_wait_p95_s": 4312,
+          "transition_requests": [],
+          "final_roles": {
+            "0": "resident",
+            "1": "resident",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 154,
+            "preparation_s": 478.43068051338196,
+            "cleanup_s": 13.232165336608887,
+            "admission_wait_s": 4535,
+            "service_times_s": [
+              21.312471628189087,
+              16.855921030044556,
+              5.8149168491363525,
+              11.802084922790527,
+              5.7124552726745605
+            ]
+          },
+          "trajectories": 160,
+          "requests": 480
+        },
+        "command_static": {
+          "batch_s": 742,
+          "p95_request_s": 56,
+          "total_gpu_wait_s": 4859,
+          "placements": {
+            "dedicated": 320,
+            "borrowed": 0,
+            "shared": 0,
+            "draining_shared": 0
+          },
+          "role_events": [],
+          "gpu_waited": 198,
+          "gpu_wait_p95_s": 59,
+          "transition_requests": [],
+          "final_roles": {
+            "0": "resident",
+            "1": "resident",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 145,
+            "preparation_s": 627.5169100761414,
+            "cleanup_s": 14.393428325653076,
+            "admission_wait_s": 0,
+            "service_times_s": [
+              21.86198616027832,
+              14.613047122955322,
+              5.710437059402466,
+              12.566540241241455,
+              5.677991151809692
+            ]
+          },
+          "trajectories": 160,
+          "requests": 480
+        },
+        "sharing_only": {
+          "batch_s": 742,
+          "p95_request_s": 56,
+          "total_gpu_wait_s": 1885,
+          "placements": {
+            "dedicated": 278,
+            "borrowed": 0,
+            "shared": 42,
+            "draining_shared": 0
+          },
+          "role_events": [],
+          "gpu_waited": 98,
+          "gpu_wait_p95_s": 28,
+          "transition_requests": [],
+          "final_roles": {
+            "0": "resident",
+            "1": "resident",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 145,
+            "preparation_s": 627.5169100761414,
+            "cleanup_s": 14.393428325653076,
+            "admission_wait_s": 0,
+            "service_times_s": [
+              21.86198616027832,
+              14.613047122955322,
+              5.710437059402466,
+              12.566540241241455,
+              5.677991151809692
+            ]
+          },
+          "trajectories": 160,
+          "requests": 480
+        },
+        "rlinf_request_count": {
+          "batch_s": 742,
+          "p95_request_s": 56,
+          "total_gpu_wait_s": 1014,
+          "placements": {
+            "dedicated": 250,
+            "borrowed": 57,
+            "shared": 13,
+            "draining_shared": 0
+          },
+          "role_events": [
+            [
+              73,
+              0,
+              "borrowed"
+            ],
+            [
+              79,
+              1,
+              "borrowed"
+            ],
+            [
+              127,
+              0,
+              "resident"
+            ],
+            [
+              171,
+              0,
+              "borrowed"
+            ],
+            [
+              179,
+              0,
+              "resident"
+            ],
+            [
+              193,
+              0,
+              "borrowed"
+            ]
+          ],
+          "gpu_waited": 78,
+          "gpu_wait_p95_s": 16,
+          "transition_requests": [
+            [
+              68,
+              0,
+              "borrow"
+            ],
+            [
+              74,
+              1,
+              "borrow"
+            ],
+            [
+              102,
+              0,
+              "restore"
+            ],
+            [
+              144,
+              0,
+              "borrow"
+            ],
+            [
+              172,
+              0,
+              "restore"
+            ],
+            [
+              180,
+              0,
+              "borrow"
+            ]
+          ],
+          "final_roles": {
+            "0": "borrowed",
+            "1": "borrowed",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 145,
+            "preparation_s": 627.5169100761414,
+            "cleanup_s": 14.393428325653076,
+            "admission_wait_s": 0,
+            "service_times_s": [
+              21.86198616027832,
+              14.613047122955322,
+              5.710437059402466,
+              12.566540241241455,
+              5.677991151809692
+            ]
+          },
+          "trajectories": 160,
+          "requests": 480
+        },
+        "firepool_quota": {
+          "batch_s": 742,
+          "p95_request_s": 56,
+          "total_gpu_wait_s": 870,
+          "placements": {
+            "dedicated": 249,
+            "borrowed": 55,
+            "shared": 16,
+            "draining_shared": 0
+          },
+          "role_events": [
+            [
+              75,
+              0,
+              "borrowed"
+            ],
+            [
+              81,
+              1,
+              "borrowed"
+            ],
+            [
+              168,
+              0,
+              "resident"
+            ],
+            [
+              453,
+              2,
+              "borrowed"
+            ]
+          ],
+          "gpu_waited": 74,
+          "gpu_wait_p95_s": 16,
+          "transition_requests": [
+            [
+              70,
+              0,
+              "borrow"
+            ],
+            [
+              76,
+              1,
+              "borrow"
+            ],
+            [
+              136,
+              0,
+              "restore"
+            ],
+            [
+              448,
+              2,
+              "borrow"
+            ]
+          ],
+          "final_roles": {
+            "0": "resident",
+            "1": "borrowed",
+            "2": "borrowed"
+          },
+          "last_trajectory": {
+            "profile_index": 145,
+            "preparation_s": 627.5169100761414,
+            "cleanup_s": 14.393428325653076,
+            "admission_wait_s": 0,
+            "service_times_s": [
+              21.86198616027832,
+              14.613047122955322,
+              5.710437059402466,
+              12.566540241241455,
+              5.677991151809692
+            ]
+          },
+          "trajectories": 160,
+          "requests": 480
+        },
+        "full": {
+          "batch_s": 742,
+          "p95_request_s": 56,
+          "total_gpu_wait_s": 1885,
+          "placements": {
+            "dedicated": 278,
+            "borrowed": 0,
+            "shared": 42,
+            "draining_shared": 0
+          },
+          "role_events": [],
+          "gpu_waited": 98,
+          "gpu_wait_p95_s": 28,
+          "transition_requests": [],
+          "final_roles": {
+            "0": "resident",
+            "1": "resident",
+            "2": "resident"
+          },
+          "last_trajectory": {
+            "profile_index": 145,
+            "preparation_s": 627.5169100761414,
+            "cleanup_s": 14.393428325653076,
+            "admission_wait_s": 0,
+            "service_times_s": [
+              21.86198616027832,
+              14.613047122955322,
+              5.710437059402466,
+              12.566540241241455,
+              5.677991151809692
+            ]
+          },
+          "trajectories": 160,
+          "requests": 480
+        },
+        "history_peak": {
+          "batch_s": 742,
+          "p95_request_s": 56,
+          "total_gpu_wait_s": 1353,
+          "placements": {
+            "dedicated": 256,
+            "borrowed": 50,
+            "shared": 14,
+            "draining_shared": 0
+          },
+          "role_events": [
+            [
+              94,
+              2,
+              "borrowed"
+            ],
+            [
+              321,
+              1,
+              "borrowed"
+            ]
+          ],
+          "gpu_waited": 74,
+          "gpu_wait_p95_s": 26,
+          "transition_requests": [
+            [
+              86,
+              2,
+              "borrow"
+            ],
+            [
+              316,
+              1,
+              "borrow"
+            ]
+          ],
+          "final_roles": {
+            "0": "resident",
+            "1": "borrowed",
+            "2": "borrowed"
+          },
+          "last_trajectory": {
+            "profile_index": 145,
+            "preparation_s": 627.5169100761414,
+            "cleanup_s": 14.393428325653076,
+            "admission_wait_s": 0,
+            "service_times_s": [
+              21.86198616027832,
+              14.613047122955322,
+              5.710437059402466,
+              12.566540241241455,
+              5.677991151809692
+            ]
+          },
+          "trajectories": 160,
+          "requests": 480
+        }
+      }
+    }
+  ]
+}

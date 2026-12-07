@@ -33,7 +33,15 @@ tensorflow/my_graph/*
 
 # Documentation figures are source assets, not runtime artifacts, so they are
 # re-included after the broad file-type rules above.
+!docs/env-worker-deep-dive/experiments/paper-training-results.png
+!docs/env-worker-deep-dive/experiments/memory-pressure-completed.png
+!docs/env-worker-deep-dive/experiments/partition-episode-baseline.png
+!docs/env-worker-deep-dive/experiments/partition-overlap-proposal.png
+!docs/env-worker-deep-dive/experiments/initialization-semantic-boundary.png
+!docs/env-worker-deep-dive/experiments/initialization-replay-v3-results.png
+!docs/env-worker-deep-dive/experiments/psrl-env-gpu-scheduling-paper.pdf
 !docs/_static/img/*.png
+!docs/env-worker-deep-dive/experiments/scheduling-tradeoffs.png
 !assets/*.png
 
 # AIRS-Bench pinned parquet dataset files (small metadata, not training data).

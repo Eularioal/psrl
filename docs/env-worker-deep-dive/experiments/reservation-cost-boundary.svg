@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="388.8pt" viewBox="0 0 576 388.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T10:43:42.654861</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 388.8 
+L 576 388.8 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 97.2 141.84 
+L 226.8 141.84 
+L 226.8 121.68 
+L 97.2 121.68 
+z
+" clip-path="url(#p4ca36c9cae)" style="fill: #dce4eb; stroke: #dce4eb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 226.8 141.84 
+L 313.2 141.84 
+L 313.2 121.68 
+L 226.8 121.68 
+z
+" clip-path="url(#p4ca36c9cae)" style="fill: #8ebfe4; stroke: #8ebfe4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 313.2 141.84 
+L 399.6 141.84 
+L 399.6 121.68 
+L 313.2 121.68 
+z
+" clip-path="url(#p4ca36c9cae)" style="fill: #efbf79; stroke: #efbf79; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 97.2 173.52 
+L 183.6 173.52 
+L 183.6 153.36 
+L 97.2 153.36 
+z
+" clip-path="url(#p4ca36c9cae)" style="fill: #efbf79; stroke: #efbf79; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 183.6 173.52 
+L 356.4 173.52 
+L 356.4 153.36 
+L 183.6 153.36 
+z
+" clip-path="url(#p4ca36c9cae)" style="fill: #b9a5df; stroke: #b9a5df; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 356.4 173.52 
+L 442.8 173.52 
+L 442.8 153.36 
+L 356.4 153.36 
+z
+" clip-path="url(#p4ca36c9cae)" style="fill: #8ebfe4; stroke: #8ebfe4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 97.2 257.04 
+L 313.2 257.04 
+L 313.2 236.88 
+L 97.2 236.88 
+z
+" clip-path="url(#p4ca36c9cae)" style="fill: #dce4eb; stroke: #dce4eb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 313.2 257.04 
+L 399.6 257.04 
+L 399.6 236.88 
+L 313.2 236.88 
+z
+" clip-path="url(#p4ca36c9cae)" style="fill: #8ebfe4; stroke: #8ebfe4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 399.6 257.04 
+L 486 257.04 
+L 486 236.88 
+L 399.6 236.88 
+z
+" clip-path="url(#p4ca36c9cae)" style="fill: #efbf79; stroke: #efbf79; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 97.2 288.72 
+L 183.6 288.72 
+L 183.6 268.56 
+L 97.2 268.56 
+z
+" clip-path="url(#p4ca36c9cae)" style="fill: #efbf79; stroke: #efbf79; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 183.6 288.72 
+L 356.4 288.72 
+L 356.4 268.56 
+L 183.6 268.56 
+z
+" clip-path="url(#p4ca36c9cae)" style="fill: #b9a5df; stroke: #b9a5df; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 356.4 288.72 
+L 442.8 288.72 
+L 442.8 268.56 
+L 356.4 268.56 
+z
+" clip-path="url(#p4ca36c9cae)" style="fill: #8ebfe4; stroke: #8ebfe4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 14px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="17.28" y="22.794219" transform="rotate(-0 17.28 22.794219)">保留还是归还：原任务少等，不一定等于整批更早完成</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="17.28" y="44.795156" transform="rotate(-0 17.28 44.795156)">教学假设：一张卡。A下一次计算4秒，B已就绪需4秒，恢复A额外需8秒。</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="17.28" y="66.270156" transform="rotate(-0 17.28 66.270156)">前提：适配器允许正确保存与恢复；当前通用Command不提供活进程迁移。</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="17.28" y="104.26875" transform="rotate(-0 17.28 104.26875)">等待模型的空档 G = 6 秒</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="17.28" y="134.896719" transform="rotate(-0 17.28 134.896719)">保留GPU</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="162" y="134.611562" transform="rotate(-0 162 134.611562)">保留</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="270" y="134.396719" transform="rotate(-0 270 134.396719)">A</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="356.4" y="134.396719" transform="rotate(-0 356.4 134.396719)">B</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="405.36" y="134.631094" transform="rotate(-0 405.36 134.631094)">14秒</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="17.28" y="166.598203" transform="rotate(-0 17.28 166.598203)">归还再恢复</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="140.4" y="166.076719" transform="rotate(-0 140.4 166.076719)">B</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="270" y="166.311094" transform="rotate(-0 270 166.311094)">恢复</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="399.6" y="166.076719" transform="rotate(-0 399.6 166.076719)">A</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="448.56" y="166.311094" transform="rotate(-0 448.56 166.311094)">16秒</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="17.28" y="192.395156" transform="rotate(-0 17.28 192.395156)">A多等6秒，整批多用2秒，应保留。</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="17.28" y="219.46875" transform="rotate(-0 17.28 219.46875)">等待模型的空档 G = 10 秒</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="17.28" y="250.096719" transform="rotate(-0 17.28 250.096719)">保留GPU</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="205.2" y="249.811563" transform="rotate(-0 205.2 249.811563)">保留</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="356.4" y="249.596719" transform="rotate(-0 356.4 249.596719)">A</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="442.8" y="249.596719" transform="rotate(-0 442.8 249.596719)">B</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="491.76" y="249.831094" transform="rotate(-0 491.76 249.831094)">18秒</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="17.28" y="281.798203" transform="rotate(-0 17.28 281.798203)">归还再恢复</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="140.4" y="281.276719" transform="rotate(-0 140.4 281.276719)">B</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="270" y="281.511094" transform="rotate(-0 270 281.511094)">恢复</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="399.6" y="281.276719" transform="rotate(-0 399.6 281.276719)">A</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="448.56" y="281.511094" transform="rotate(-0 448.56 281.511094)">16秒</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="17.28" y="307.615664" transform="rotate(-0 17.28 307.615664)">A多等2秒，但整批少用2秒；当前零额外等待规则仍建议保留。</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="97.2" y="339.596719" transform="rotate(-0 97.2 339.596719)">0</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="183.6" y="339.596719" transform="rotate(-0 183.6 339.596719)">4</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="270" y="339.596719" transform="rotate(-0 270 339.596719)">8</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="356.4" y="339.596719" transform="rotate(-0 356.4 339.596719)">12</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="442.8" y="339.596719" transform="rotate(-0 442.8 339.596719)">16</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #23394b" x="486" y="339.596719" transform="rotate(-0 486 339.596719)">18</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="518.4" y="339.831094" transform="rotate(-0 518.4 339.831094)">秒</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="17.28" y="364.350156" transform="rotate(-0 17.28 364.350156)">同一时间起点：A上一条工作完成、B就绪；两组只改变A等待模型的时长。</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #23394b" x="17.28" y="380.890625" transform="rotate(-0 17.28 380.890625)">紫色只计归还造成的额外恢复，双方本来都需的准备不能重复算作Command代价。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4ca36c9cae">
+   <rect x="0" y="0" width="576" height="388.8"/>
+  </clipPath>
+ </defs>
+</svg>

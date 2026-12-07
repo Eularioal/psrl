@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="403.2pt" viewBox="0 0 576 403.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T11:26:20.582525</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 403.2 
+L 576 403.2 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 25.2 89.28 
+L 176.4 89.28 
+L 176.4 59.04 
+L 25.2 59.04 
+z
+" clip-path="url(#paccf3e4bac)" style="fill: #e7eef4"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 25.2 89.28 
+L 129.15 89.28 
+L 129.15 59.04 
+L 25.2 59.04 
+z
+" clip-path="url(#paccf3e4bac)" style="fill: #91b9de"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 205.2 89.28 
+L 356.4 89.28 
+L 356.4 59.04 
+L 205.2 59.04 
+z
+" clip-path="url(#paccf3e4bac)" style="fill: #e7eef4"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 205.2 89.28 
+L 309.15 89.28 
+L 309.15 59.04 
+L 205.2 59.04 
+z
+" clip-path="url(#paccf3e4bac)" style="fill: #91b9de"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 385.2 89.28 
+L 536.4 89.28 
+L 536.4 59.04 
+L 385.2 59.04 
+z
+" clip-path="url(#paccf3e4bac)" style="fill: #e7eef4"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 385.2 89.28 
+L 479.7 89.28 
+L 479.7 59.04 
+L 385.2 59.04 
+z
+" clip-path="url(#paccf3e4bac)" style="fill: #91b9de"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 100.8 277.2 
+L 424.8 277.2 
+L 424.8 252.72 
+L 100.8 252.72 
+z
+" clip-path="url(#paccf3e4bac)" style="fill: #e7eef4"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 100.8 277.2 
+L 252 277.2 
+L 252 252.72 
+L 100.8 252.72 
+z
+" clip-path="url(#paccf3e4bac)" style="fill: #91c9b4"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 100.8 316.8 
+L 424.8 316.8 
+L 424.8 292.32 
+L 100.8 292.32 
+z
+" clip-path="url(#paccf3e4bac)" style="fill: #e7eef4"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 100.8 316.8 
+L 208.8 316.8 
+L 208.8 292.32 
+L 100.8 292.32 
+z
+" clip-path="url(#paccf3e4bac)" style="fill: #91c9b4"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 424.8 324.72 
+L 424.8 247.68 
+" clip-path="url(#paccf3e4bac)" style="fill: none; stroke-dasharray: 7.4,3.2; stroke-dashoffset: 0; stroke: #bb4c43; stroke-width: 2"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 15px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #21394c" x="17.28" y="23.026641" transform="rotate(-0 17.28 23.026641)">三种本地借卡规则：同一执行器，不同出手时机</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #21394c" x="17.28" y="45.659688" transform="rotate(-0 17.28 45.659688)">教学状态：3张推理卡，环境有排队；每卡请求容量配置为16。</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #21394c" x="100.8" y="77.339688" transform="rotate(-0 100.8 77.339688)">GPU 0：11 / 16 个请求</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #21394c" x="280.8" y="77.339688" transform="rotate(-0 280.8 77.339688)">GPU 1：11 / 16 个请求</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #21394c" x="460.8" y="77.339688" transform="rotate(-0 460.8 77.339688)">GPU 2：10 / 16 个请求</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #21394c" x="18" y="115.671562" transform="rotate(-0 18 115.671562)">RLinf适配</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #21394c" x="126" y="115.741875" transform="rotate(-0 126 115.741875)">32 ÷ 16 = 2张够用 → 可发起借出1张</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #21394c" x="18" y="143.751562" transform="rotate(-0 18 143.751562)">Firepool适配</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #21394c" x="126" y="143.86875" transform="rotate(-0 126 143.86875)">没有零请求的卡 → 此刻不发布可借配额</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #21394c" x="18" y="171.972187" transform="rotate(-0 18 171.972187)">当前完整策略</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #21394c" x="126" y="171.925312" transform="rotate(-0 126 171.925312)">2 × 16 × 65% = 20.8 &lt; 32 → 此刻不借</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10.5px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #21394c" x="18" y="201.035156" transform="rotate(-0 18 201.035156)">容量16是配置值，并非实测SM饱和点；发起借卡后仍要排空、休眠和校验。</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #21394c" x="18" y="231.303203" transform="rotate(-0 18 231.303203)">两次CPU回放：完整策略的合格观察窗都不足30秒</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #21394c" x="18" y="268.42875" transform="rotate(-0 18 268.42875)">视觉</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #21394c" x="259.2" y="268.118203" transform="rotate(-0 259.2 268.118203)">最长 14 秒</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #21394c" x="18" y="308.02875" transform="rotate(-0 18 308.02875)">高压力</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #21394c" x="216" y="307.718203" transform="rotate(-0 216 307.718203)">最长 10 秒</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #21394c" x="435.6" y="286.859688" transform="rotate(-0 435.6 286.859688)">要求持续30秒</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #21394c" x="18" y="351.681172" transform="rotate(-0 18 351.681172)">结果：两次回放完整策略均未借整卡；RLinf／Firepool适配借到了卡。</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #21394c" x="18" y="378.321172" transform="rotate(-0 18 378.321172)">这解释了回放差异，尚不能代替真实PSRL训练时间及推理延迟对照。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="paccf3e4bac">
+   <rect x="0" y="0" width="576" height="403.2"/>
+  </clipPath>
+ </defs>
+</svg>

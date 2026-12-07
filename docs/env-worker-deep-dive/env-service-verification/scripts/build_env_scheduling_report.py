@@ -15,9 +15,19 @@ except ModuleNotFoundError:
 
 
 EXPERIMENTS = Path(__file__).resolve().parents[2] / "experiments"
-REPORT = EXPERIMENTS / "12-研究报告_PSRL环境GPU调度的设计与评估.md"
+EDITIONS = {
+    "history": (
+        "12-研究报告_PSRL环境GPU调度的设计与评估.md",
+        "psrl-env-gpu-scheduling-report.pdf",
+        "HISTORICAL EVIDENCE",
+    ),
+    "paper": (
+        "14-论文稿_面向GPU工具的智能体强化学习调度.md",
+        "psrl-env-gpu-scheduling-paper.pdf",
+        "SYSTEMS PAPER",
+    ),
+}
 DEFAULT_FONT = Path("/usr/share/fonts/google-droid/DroidSansFallback.ttf")
-DEFAULT_OUTPUT = EXPERIMENTS / "psrl-env-gpu-scheduling-report.pdf"
 
 STYLESHEET = """
 @page {
@@ -74,7 +84,6 @@ li { margin-bottom: 4pt; break-inside: avoid; }
 
 def report_html(source):
     """Keep public citations in the PDF and present local evidence links as labels."""
-    source = re.sub(r"^## 目录\n.*?(?=^## 1 引言)", "", source, flags=re.M | re.S)
     source = re.sub(r"^技术报告 · .*$", r'<p class="edition">\g<0></p>', source, flags=re.M)
     html = markdown.markdown(
         source,
@@ -96,10 +105,13 @@ def report_html(source):
     return re.sub(r'<a href="(?!https://|#)[^"]+">([^<]+)</a>', r'\1', html)
 
 
-def export(font, output):
-    source = REPORT.read_text(encoding="utf-8")
+def export(font, output, edition):
+    source_name, pdf_name, footer = EDITIONS[edition]
+    source = (EXPERIMENTS / source_name).read_text(encoding="utf-8")
+    output = output or EXPERIMENTS / pdf_name
     title = source.splitlines()[0].removeprefix("# ")
-    css = f'@font-face {{font-family: Report; src: url("{font.resolve(strict=True).as_uri()}");}}\n' + STYLESHEET
+    css = f'@font-face {{font-family: Report; src: url("{font.resolve(strict=True).as_uri()}");}}\n'
+    css += STYLESHEET.replace("TECHNICAL REPORT", footer)
     html = f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>{title}</title></head>'
     html += f"<body>{report_html(source)}</body></html>"
     font_config = FontConfiguration()
@@ -111,6 +123,7 @@ def export(font, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--font", type=Path, default=DEFAULT_FONT, help="Path to a Chinese TrueType font.")
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="Output PDF path.")
+    parser.add_argument("--edition", choices=EDITIONS, default="history", help="Select the report edition.")
+    parser.add_argument("--output", type=Path, help="Override the selected edition's output path.")
     args = parser.parse_args()
-    export(args.font, args.output)
+    export(args.font, args.output, args.edition)

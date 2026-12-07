@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="390" viewBox="0 0 800 390">
+  <title>第三张推理卡借给环境的教学时间线</title>
+  <desc>第三张推理卡闲时借出，四秒交接、十八秒执行并释放、五秒恢复，第27秒回到推理。训练所需两项工作到第35秒都就绪，比热待命方案早十三秒。</desc>
+  <rect width="800" height="390" fill="#ffffff"/>
+  <g font-family="'Droid Sans', sans-serif" fill="#172b48">
+    <text x="28" y="37" font-size="24" font-weight="700">第三张推理卡借给环境，何时值得？</text>
+    <text x="28" y="67" font-size="16">教学算例 · 从借卡决策计时 · 两个保留副本继续生成，两种方案完成同一批工作</text>
+    <rect x="154" y="91" width="598" height="174" rx="10" fill="#f4f7fb"/>
+    <path d="M154 91V296 M217 91V296 M343 91V296 M469 91V296 M595 91V296 M721 91V296" stroke="#d6e0ec" stroke-width="1"/>
+    <path d="M557 91V265" stroke="#344d70" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="553" y="111" text-anchor="end" font-size="15">预计第 32 秒需要第三个推理副本</text>
+    <text x="28" y="145" font-size="18" font-weight="700">热待命</text>
+    <text x="28" y="168" font-size="15">环境命令 A</text>
+    <rect x="154" y="128" width="378" height="36" rx="5" fill="#e0e7ef"/>
+    <text x="343" y="151" text-anchor="middle" font-size="16">A 等独立环境卡 30 秒</text>
+    <rect x="532" y="128" width="227" height="36" rx="5" fill="#176c5f"/>
+    <text x="645" y="151" text-anchor="middle" font-size="16" fill="#ffffff">A 执行并归还 · 48 秒完成</text>
+    <text x="28" y="217" font-size="18" font-weight="700">临时借卡</text>
+    <text x="28" y="240" font-size="15">第三张推理卡</text>
+    <rect x="154" y="200" width="50" height="36" rx="5" fill="#b97026"/>
+    <text x="179" y="223" text-anchor="middle" font-size="15" fill="#ffffff">交接</text>
+    <rect x="204" y="200" width="227" height="36" rx="5" fill="#176c5f"/>
+    <text x="317" y="223" text-anchor="middle" font-size="16" fill="#ffffff">A 执行并归还 · 22 秒完成</text>
+    <rect x="431" y="200" width="63" height="36" rx="5" fill="#b97026"/>
+    <text x="462" y="223" text-anchor="middle" font-size="15" fill="#ffffff">恢复</text>
+    <rect x="494" y="200" width="265" height="36" rx="5" fill="#235ca5"/>
+    <text x="627" y="223" text-anchor="middle" font-size="16" fill="#ffffff">第 27 秒起可接推理请求</text>
+    <path d="M154 276H759" stroke="#344d70" stroke-width="1.5"/>
+    <path d="M154 271v10 M217 271v10 M343 271v10 M469 271v10 M595 271v10 M721 271v10" stroke="#344d70" stroke-width="1.5"/>
+    <g font-size="15" text-anchor="middle">
+      <text x="154" y="302">0</text>
+      <text x="217" y="302">5</text>
+      <text x="343" y="302">15</text>
+      <text x="469" y="302">25</text>
+      <text x="595" y="302">35</text>
+      <text x="721" y="302">45</text>
+      <text x="761" y="302">秒</text>
+    </g>
+    <rect x="28" y="326" width="744" height="43" rx="7" fill="#e3f3ee"/>
+    <text x="46" y="353" font-size="17" fill="#124b40">另一项前置工作 B 固定在第 35 秒完成，训练开工从第 48 秒提前到第 35 秒。</text>
+  </g>
+</svg>

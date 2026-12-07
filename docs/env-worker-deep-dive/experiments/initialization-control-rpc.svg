@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="432pt" viewBox="0 0 576 432" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-03T11:13:49.061794</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 432 
+L 576 432 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 22.5792 179.2152 
+L 238.2336 179.2152 
+Q 240.9984 179.2152 240.9984 177.2928 
+L 240.9984 69.6384 
+Q 240.9984 67.716 238.2336 67.716 
+L 22.5792 67.716 
+Q 19.8144 67.716 19.8144 69.6384 
+L 19.8144 177.2928 
+Q 19.8144 179.2152 22.5792 179.2152 
+z
+" clip-path="url(#pf511813113)" style="fill: #eaf0f5; stroke: #526776; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 39.168 163.836 
+L 221.6448 163.836 
+Q 224.4096 163.836 224.4096 161.9136 
+L 224.4096 111.9312 
+Q 224.4096 110.0088 221.6448 110.0088 
+L 39.168 110.0088 
+Q 36.4032 110.0088 36.4032 111.9312 
+L 36.4032 161.9136 
+Q 36.4032 163.836 39.168 163.836 
+z
+" clip-path="url(#pf511813113)" style="fill: #f7d3a6; stroke: #526776; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 354.3552 179.2152 
+L 553.4208 179.2152 
+Q 556.1856 179.2152 556.1856 177.2928 
+L 556.1856 69.6384 
+Q 556.1856 67.716 553.4208 67.716 
+L 354.3552 67.716 
+Q 351.5904 67.716 351.5904 69.6384 
+L 351.5904 177.2928 
+Q 351.5904 179.2152 354.3552 179.2152 
+z
+" clip-path="url(#pf511813113)" style="fill: #dbe9f6; stroke: #526776; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 22.5792 340.6968 
+L 238.2336 340.6968 
+Q 240.9984 340.6968 240.9984 338.7744 
+L 240.9984 231.12 
+Q 240.9984 229.1976 238.2336 229.1976 
+L 22.5792 229.1976 
+Q 19.8144 229.1976 19.8144 231.12 
+L 19.8144 338.7744 
+Q 19.8144 340.6968 22.5792 340.6968 
+z
+" clip-path="url(#pf511813113)" style="fill: #eaf0f5; stroke: #526776; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 39.168 325.3176 
+L 221.6448 325.3176 
+Q 224.4096 325.3176 224.4096 323.3952 
+L 224.4096 273.4128 
+Q 224.4096 271.4904 221.6448 271.4904 
+L 39.168 271.4904 
+Q 36.4032 271.4904 36.4032 273.4128 
+L 36.4032 323.3952 
+Q 36.4032 325.3176 39.168 325.3176 
+z
+" clip-path="url(#pf511813113)" style="fill: #cde8dc; stroke: #526776; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 354.3552 340.6968 
+L 553.4208 340.6968 
+Q 556.1856 340.6968 556.1856 338.7744 
+L 556.1856 231.12 
+Q 556.1856 229.1976 553.4208 229.1976 
+L 354.3552 229.1976 
+Q 351.5904 229.1976 351.5904 231.12 
+L 351.5904 338.7744 
+Q 351.5904 340.6968 354.3552 340.6968 
+z
+" clip-path="url(#pf511813113)" style="fill: #dbe9f6; stroke: #526776; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="22.5792" y="50.4144" transform="rotate(-0 22.5792 50.4144)">① 旧连接：Ray 接收句柄时还原工作类</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="130.4064" y="81.1728" transform="rotate(-0 130.4064 81.1728)">Router：CPU 调度进程</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'" transform="translate(74.912259 133.936072)">额外导入 Torch／vLLM</text>
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'" transform="translate(69.9064 146.182166)">没有在这里加载模型权重</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="130.4064" y="100.3968" transform="rotate(-0 130.4064 100.3968)">只想查询余量、申请与归还</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(417.888 113.5281)">已有推理进程</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(394.91925 126.93435)">vLLM 实现＋GPU 模型</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(387.888 140.293725)">持有原来的准入锁与状态</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 274.825405 106.80484 
+Q 260.293435 107.404398 246.878548 107.957867 
+" style="fill: none; stroke: #bc7840; stroke-linecap: round"/>
+    <path d="M 250.957594 109.791276 
+L 246.878548 107.957867 
+L 250.792702 105.794676 
+" style="fill: none; stroke: #bc7840; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: end" x="348.8256" y="108.0864" transform="rotate(-0 348.8256 108.0864)">句柄携带类引用</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; fill: #a35b22" transform="translate(264 137.019825)">局部就绪</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; fill: #a35b22" transform="translate(265.59375 150.3792)">40.47 秒</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="22.5792" y="211.896" transform="rotate(-0 22.5792 211.896)">② 新连接：地址＋凭据＋JSON，原控制函数继续执行</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="130.4064" y="242.6544" transform="rotate(-0 130.4064 242.6544)">Router：CPU 调度进程</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'" transform="translate(102.9064 295.439156)">轻量客户端</text>
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'" transform="translate(69.412259 307.728219)">实测未导入 Torch／vLLM</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="130.4064" y="261.8784" transform="rotate(-0 130.4064 261.8784)">同样查询余量、申请与归还</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(411.888 275.0097)">同一个推理进程</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(413.083313 288.41595)">复用 gRPC 服务</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(381.888 301.775325)">同一组校验、锁和归还状态</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 307.764682 267.976075 
+Q 327.296437 268.733318 345.710996 269.447247 
+" style="fill: none; stroke: #2f876a; stroke-linecap: round"/>
+    <path d="M 341.79148 267.293786 
+L 345.710996 269.447247 
+L 341.636518 271.290783 
+" style="fill: none; stroke: #2f876a; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="243.7632" y="269.568" transform="rotate(-0 243.7632 269.568)">小型控制消息</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; fill: #2f876a" transform="translate(264 298.501425)">局部就绪</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; fill: #2f876a" transform="translate(268.898438 311.8608)">0.12 秒</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="22.5792" y="373.3776" transform="rotate(-0 22.5792 373.3776)">数值：实际 Ray／gRPC 连接探针；没有加载 GPU 模型或派发任务。</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="22.5792" y="396.4464" transform="rotate(-0 22.5792 396.4464)">减少重复依赖，不省略安全检查；40秒不能直接从整段初始化中扣除。</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="22.5792" y="419.5152" transform="rotate(-0 22.5792 419.5152)">探针两组完成并保存记录；外层退出码137，原因未定，详见正文边界。</text>
+   </g>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 16px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="288" y="21.765" transform="rotate(-0 288 21.765)">只发控制消息，为什么会加载一套推理依赖？</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf511813113">
+   <rect x="11.52" y="38.88" width="552.96" height="384.48"/>
+  </clipPath>
+ </defs>
+</svg>

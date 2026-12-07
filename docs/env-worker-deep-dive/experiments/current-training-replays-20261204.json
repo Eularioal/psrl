@@ -1,0 +1,1074 @@
+{
+  "checked_at": "2026-12-04T10:22:38.191031",
+  "scope": "18 complete arms, same-source within case, single sequential run, no confidence interval. Excludes failed cap8 attempt.",
+  "rows": [
+    {
+      "scene": "视觉20题组",
+      "steps": 2,
+      "source": "docs/env-worker-deep-dive/env-service-verification/results/current-training-replay-vision-20261203/g20-2/comparison.json",
+      "comparison": {
+        "status": "complete",
+        "arms": {
+          "command_elastic": {
+            "status": "complete",
+            "work": {
+              "steps": 2,
+              "trajectories": 80,
+              "commands": 160,
+              "requests": 240,
+              "environment_updates": 10240
+            },
+            "complete_workload": true,
+            "initialization_s": 349.20894479751587,
+            "training_s": 348.52201965393033,
+            "first_step_s": 300.41367776098195,
+            "remaining_steps_median_s": 48.108341892948374,
+            "wait_for_gen_s": 245.5579944769852,
+            "training_step_s": [
+              [
+                1,
+                300.41367776098195
+              ],
+              [
+                2,
+                48.108341892948374
+              ]
+            ],
+            "launch_to_cleanup_s": 725.6696681976318,
+            "query_p95_s": 13.630834341049194,
+            "generated_tokens": 92081,
+            "command_placements": {
+              "gpu-5": 37,
+              "gpu-6": 32,
+              "gpu-7": 33,
+              "gpu-4": 13,
+              "gpu-2": 29,
+              "gpu-3": 16
+            },
+            "borrow_count": 2
+          },
+          "command_static": {
+            "status": "complete",
+            "work": {
+              "steps": 2,
+              "trajectories": 80,
+              "commands": 160,
+              "requests": 240,
+              "environment_updates": 10240
+            },
+            "complete_workload": true,
+            "initialization_s": 372.7794086933136,
+            "training_s": 367.38486869295593,
+            "first_step_s": 297.9291974019725,
+            "remaining_steps_median_s": 69.45567129098345,
+            "wait_for_gen_s": 278.7415218040114,
+            "training_step_s": [
+              [
+                1,
+                297.9291974019725
+              ],
+              [
+                2,
+                69.45567129098345
+              ]
+            ],
+            "launch_to_cleanup_s": 762.1677505970001,
+            "query_p95_s": 12.767175197601318,
+            "generated_tokens": 92160,
+            "command_placements": {
+              "gpu-5": 55,
+              "gpu-7": 53,
+              "gpu-6": 52
+            }
+          },
+          "episode_static": {
+            "status": "complete",
+            "work": {
+              "steps": 2,
+              "trajectories": 80,
+              "commands": 160,
+              "requests": 240,
+              "environment_updates": 10240
+            },
+            "complete_workload": true,
+            "initialization_s": 351.47394919395447,
+            "training_s": 522.8112993459217,
+            "first_step_s": 445.09524877392687,
+            "remaining_steps_median_s": 77.71605057199486,
+            "wait_for_gen_s": 439.7797666809056,
+            "training_step_s": [
+              [
+                1,
+                445.09524877392687
+              ],
+              [
+                2,
+                77.71605057199486
+              ]
+            ],
+            "launch_to_cleanup_s": 894.2382912635803,
+            "query_p95_s": 13.37596845626831,
+            "generated_tokens": 92160,
+            "command_placements": {
+              "gpu-6": 56,
+              "gpu-5": 54,
+              "gpu-7": 50
+            }
+          }
+        },
+        "dynamic_savings_pct": {
+          "episode_static": {
+            "training_s": 33.33693818592695,
+            "launch_to_cleanup_s": 18.850526164313198,
+            "wait_for_gen_s": 44.16341699158784,
+            "query_p95_s": -1.905401359267156
+          },
+          "command_static": {
+            "training_s": 5.134356541719831,
+            "launch_to_cleanup_s": 4.788720379572553,
+            "wait_for_gen_s": 11.904766506354303,
+            "query_p95_s": -6.7646846704989105
+          }
+        }
+      }
+    },
+    {
+      "scene": "视觉20题组",
+      "steps": 10,
+      "source": "docs/env-worker-deep-dive/env-service-verification/results/current-training-replay-vision-20261203/g20-10/comparison.json",
+      "comparison": {
+        "status": "complete",
+        "arms": {
+          "episode_static": {
+            "status": "complete",
+            "work": {
+              "steps": 10,
+              "trajectories": 400,
+              "commands": 800,
+              "requests": 1200,
+              "environment_updates": 51200
+            },
+            "complete_workload": true,
+            "initialization_s": 341.36125016212463,
+            "training_s": 2400.1049124540295,
+            "first_step_s": 414.23468034609687,
+            "remaining_steps_median_s": 93.09284155094065,
+            "wait_for_gen_s": 2084.370488955057,
+            "training_step_s": [
+              [
+                1,
+                414.23468034609687
+              ],
+              [
+                2,
+                93.09284155094065
+              ],
+              [
+                3,
+                361.61838890600484
+              ],
+              [
+                4,
+                29.92376241297461
+              ],
+              [
+                5,
+                485.1952913920395
+              ],
+              [
+                6,
+                29.996091757901013
+              ],
+              [
+                7,
+                453.722294129082
+              ],
+              [
+                8,
+                29.701166440034285
+              ],
+              [
+                9,
+                473.69193497800734
+              ],
+              [
+                10,
+                28.928460540948436
+              ]
+            ],
+            "launch_to_cleanup_s": 2763.7176654338837,
+            "query_p95_s": 8.730764389038086,
+            "generated_tokens": 460800,
+            "command_placements": {
+              "gpu-5": 280,
+              "gpu-6": 264,
+              "gpu-7": 256
+            }
+          },
+          "command_static": {
+            "status": "complete",
+            "work": {
+              "steps": 10,
+              "trajectories": 400,
+              "commands": 800,
+              "requests": 1200,
+              "environment_updates": 51200
+            },
+            "complete_workload": true,
+            "initialization_s": 351.3198912143707,
+            "training_s": 1574.0014740778133,
+            "first_step_s": 331.6198955109576,
+            "remaining_steps_median_s": 142.22741178795695,
+            "wait_for_gen_s": 1241.3990230201744,
+            "training_step_s": [
+              [
+                1,
+                331.6198955109576
+              ],
+              [
+                2,
+                79.54233150801156
+              ],
+              [
+                3,
+                176.7495281569427
+              ],
+              [
+                4,
+                150.03290552494582
+              ],
+              [
+                5,
+                130.25455737800803
+              ],
+              [
+                6,
+                170.75708738400135
+              ],
+              [
+                7,
+                118.31862713699229
+              ],
+              [
+                8,
+                166.69538564397953
+              ],
+              [
+                9,
+                142.22741178795695
+              ],
+              [
+                10,
+                107.80374404601753
+              ]
+            ],
+            "launch_to_cleanup_s": 1947.0092129707336,
+            "query_p95_s": 10.321702718734741,
+            "generated_tokens": 460402,
+            "command_placements": {
+              "gpu-7": 267,
+              "gpu-5": 272,
+              "gpu-6": 261
+            }
+          },
+          "command_elastic": {
+            "status": "complete",
+            "work": {
+              "steps": 10,
+              "trajectories": 400,
+              "commands": 800,
+              "requests": 1200,
+              "environment_updates": 51200
+            },
+            "complete_workload": true,
+            "initialization_s": 355.8402462005615,
+            "training_s": 1489.299458573223,
+            "first_step_s": 296.30497432802804,
+            "remaining_steps_median_s": 139.25630778900813,
+            "wait_for_gen_s": 1145.5264316858957,
+            "training_step_s": [
+              [
+                1,
+                296.30497432802804
+              ],
+              [
+                2,
+                67.31337001000065
+              ],
+              [
+                3,
+                167.84697949199472
+              ],
+              [
+                4,
+                145.12344270804897
+              ],
+              [
+                5,
+                130.7790972639341
+              ],
+              [
+                6,
+                139.25630778900813
+              ],
+              [
+                7,
+                132.05600823403802
+              ],
+              [
+                8,
+                156.02970702806488
+              ],
+              [
+                9,
+                152.00883687206078
+              ],
+              [
+                10,
+                102.58073484804481
+              ]
+            ],
+            "launch_to_cleanup_s": 1877.4540994167328,
+            "query_p95_s": 23.82510280609131,
+            "generated_tokens": 459974,
+            "command_placements": {
+              "gpu-5": 171,
+              "gpu-7": 151,
+              "gpu-2": 111,
+              "gpu-6": 163,
+              "gpu-3": 132,
+              "gpu-4": 72
+            },
+            "borrow_count": 7
+          }
+        },
+        "dynamic_savings_pct": {
+          "episode_static": {
+            "training_s": 37.94856837943544,
+            "launch_to_cleanup_s": 32.06780407064532,
+            "wait_for_gen_s": 45.042091233014226,
+            "query_p95_s": -172.88679140173483
+          },
+          "command_static": {
+            "training_s": 5.381317419300135,
+            "launch_to_cleanup_s": 3.572408034365393,
+            "wait_for_gen_s": 7.722947219745047,
+            "query_p95_s": -130.82531492451128
+          }
+        }
+      }
+    },
+    {
+      "scene": "普通AIME",
+      "steps": 2,
+      "source": "docs/env-worker-deep-dive/env-service-verification/results/current-training-replay-aime-20261203-v2/aime-2/comparison.json",
+      "comparison": {
+        "status": "complete",
+        "arms": {
+          "command_elastic": {
+            "status": "complete",
+            "work": {
+              "steps": 2,
+              "trajectories": 40,
+              "commands": 80,
+              "requests": 120,
+              "environment_updates": 19712
+            },
+            "complete_workload": true,
+            "initialization_s": 386.9529502391815,
+            "training_s": 538.0859594456851,
+            "first_step_s": 519.4820337444544,
+            "remaining_steps_median_s": 18.603925701230764,
+            "wait_for_gen_s": 479.4594148173928,
+            "training_step_s": [
+              [
+                1,
+                519.4820337444544
+              ],
+              [
+                2,
+                18.603925701230764
+              ]
+            ],
+            "launch_to_cleanup_s": 953.9997956752777,
+            "query_p95_s": 7.926386594772339,
+            "generated_tokens": 46080,
+            "command_placements": {
+              "gpu-7": 15,
+              "gpu-5": 15,
+              "gpu-4": 3,
+              "gpu-2": 16,
+              "gpu-3": 16,
+              "gpu-6": 15
+            },
+            "borrow_count": 2
+          },
+          "command_static": {
+            "status": "complete",
+            "work": {
+              "steps": 2,
+              "trajectories": 40,
+              "commands": 80,
+              "requests": 120,
+              "environment_updates": 19712
+            },
+            "complete_workload": true,
+            "initialization_s": 364.0696749687195,
+            "training_s": 632.3772550486028,
+            "first_step_s": 614.6437706016004,
+            "remaining_steps_median_s": 17.73348444700241,
+            "wait_for_gen_s": 578.3138213455677,
+            "training_step_s": [
+              [
+                1,
+                614.6437706016004
+              ],
+              [
+                2,
+                17.73348444700241
+              ]
+            ],
+            "launch_to_cleanup_s": 1016.5239772796631,
+            "query_p95_s": 7.846463203430176,
+            "generated_tokens": 46080,
+            "command_placements": {
+              "gpu-6": 26,
+              "gpu-5": 28,
+              "gpu-7": 26
+            }
+          },
+          "episode_static": {
+            "status": "complete",
+            "work": {
+              "steps": 2,
+              "trajectories": 40,
+              "commands": 80,
+              "requests": 120,
+              "environment_updates": 19712
+            },
+            "complete_workload": true,
+            "initialization_s": 346.8820502758026,
+            "training_s": 637.5163210295141,
+            "first_step_s": 494.1272504106164,
+            "remaining_steps_median_s": 143.38907061889768,
+            "wait_for_gen_s": 576.4277778752148,
+            "training_step_s": [
+              [
+                1,
+                494.1272504106164
+              ],
+              [
+                2,
+                143.38907061889768
+              ]
+            ],
+            "launch_to_cleanup_s": 1001.4461777210236,
+            "query_p95_s": 7.813438177108765,
+            "generated_tokens": 46080,
+            "command_placements": {
+              "gpu-6": 30,
+              "gpu-7": 20,
+              "gpu-5": 30
+            }
+          }
+        },
+        "dynamic_savings_pct": {
+          "episode_static": {
+            "training_s": 15.59652016802653,
+            "launch_to_cleanup_s": 4.737786523257681,
+            "wait_for_gen_s": 16.82229184291908,
+            "query_p95_s": -1.445566152868305
+          },
+          "command_static": {
+            "training_s": 14.9106083196605,
+            "launch_to_cleanup_s": 6.150782765764895,
+            "wait_for_gen_s": 17.09355766358298,
+            "query_p95_s": -1.0185912973787126
+          }
+        }
+      }
+    },
+    {
+      "scene": "普通AIME",
+      "steps": 10,
+      "source": "docs/env-worker-deep-dive/env-service-verification/results/current-training-replay-aime-20261203-v2/aime-10/comparison.json",
+      "comparison": {
+        "status": "complete",
+        "arms": {
+          "episode_static": {
+            "status": "complete",
+            "work": {
+              "steps": 10,
+              "trajectories": 200,
+              "commands": 400,
+              "requests": 600,
+              "environment_updates": 98560
+            },
+            "complete_workload": true,
+            "initialization_s": 356.30141282081604,
+            "training_s": 3071.2282655909657,
+            "first_step_s": 527.8252873234451,
+            "remaining_steps_median_s": 145.17342710867524,
+            "wait_for_gen_s": 2857.4781006015837,
+            "training_step_s": [
+              [
+                1,
+                527.8252873234451
+              ],
+              [
+                2,
+                143.05805757269263
+              ],
+              [
+                3,
+                407.7187511101365
+              ],
+              [
+                4,
+                145.17342710867524
+              ],
+              [
+                5,
+                478.02066333964467
+              ],
+              [
+                6,
+                17.70803089439869
+              ],
+              [
+                7,
+                635.1555999368429
+              ],
+              [
+                8,
+                26.575766187161207
+              ],
+              [
+                9,
+                636.5676889754832
+              ],
+              [
+                10,
+                53.42499314248562
+              ]
+            ],
+            "launch_to_cleanup_s": 3453.3643617630005,
+            "query_p95_s": 7.904567718505859,
+            "generated_tokens": 230400,
+            "command_placements": {
+              "gpu-5": 140,
+              "gpu-6": 140,
+              "gpu-7": 120
+            }
+          },
+          "command_static": {
+            "status": "complete",
+            "work": {
+              "steps": 10,
+              "trajectories": 200,
+              "commands": 400,
+              "requests": 600,
+              "environment_updates": 98560
+            },
+            "complete_workload": true,
+            "initialization_s": 380.25557708740234,
+            "training_s": 2901.7501436918974,
+            "first_step_s": 605.614599391818,
+            "remaining_steps_median_s": 125.62364577129483,
+            "wait_for_gen_s": 2701.4682610183954,
+            "training_step_s": [
+              [
+                1,
+                605.614599391818
+              ],
+              [
+                2,
+                17.397817723453045
+              ],
+              [
+                3,
+                542.3080173395574
+              ],
+              [
+                4,
+                66.9036593735218
+              ],
+              [
+                5,
+                469.63409834727645
+              ],
+              [
+                6,
+                125.62364577129483
+              ],
+              [
+                7,
+                447.2489026412368
+              ],
+              [
+                8,
+                67.39512383192778
+              ],
+              [
+                9,
+                488.7800974175334
+              ],
+              [
+                10,
+                70.84418185427785
+              ]
+            ],
+            "launch_to_cleanup_s": 3300.2387039661407,
+            "query_p95_s": 8.040607213973999,
+            "generated_tokens": 230400,
+            "command_placements": {
+              "gpu-6": 130,
+              "gpu-5": 139,
+              "gpu-7": 131
+            }
+          },
+          "command_elastic": {
+            "status": "complete",
+            "work": {
+              "steps": 10,
+              "trajectories": 200,
+              "commands": 400,
+              "requests": 600,
+              "environment_updates": 98560
+            },
+            "complete_workload": true,
+            "initialization_s": 364.6042146682739,
+            "training_s": 2676.82232426852,
+            "first_step_s": 497.43203634023666,
+            "remaining_steps_median_s": 43.945179119706154,
+            "wait_for_gen_s": 2472.2355583161116,
+            "training_step_s": [
+              [
+                1,
+                497.43203634023666
+              ],
+              [
+                2,
+                17.91417459398508
+              ],
+              [
+                3,
+                536.2537882365286
+              ],
+              [
+                4,
+                18.1479061357677
+              ],
+              [
+                5,
+                548.0106750279665
+              ],
+              [
+                6,
+                37.06831616163254
+              ],
+              [
+                7,
+                481.76019225269556
+              ],
+              [
+                8,
+                43.945179119706154
+              ],
+              [
+                9,
+                467.42395024746656
+              ],
+              [
+                10,
+                28.866106152534485
+              ]
+            ],
+            "launch_to_cleanup_s": 3071.2085943222046,
+            "query_p95_s": 12.121998310089111,
+            "generated_tokens": 230400,
+            "command_placements": {
+              "gpu-2": 77,
+              "gpu-5": 81,
+              "gpu-6": 77,
+              "gpu-7": 76,
+              "gpu-3": 74,
+              "gpu-4": 15
+            },
+            "borrow_count": 2
+          }
+        },
+        "dynamic_savings_pct": {
+          "episode_static": {
+            "training_s": 12.84196117042946,
+            "launch_to_cleanup_s": 11.066187271524953,
+            "wait_for_gen_s": 13.481907077585909,
+            "query_p95_s": -53.35434829294423
+          },
+          "command_static": {
+            "training_s": 7.751453718796131,
+            "launch_to_cleanup_s": 6.939804365323443,
+            "wait_for_gen_s": 8.485485689765904,
+            "query_p95_s": -50.7597372624041
+          }
+        }
+      }
+    },
+    {
+      "scene": "高压力40题组",
+      "steps": 2,
+      "source": "docs/env-worker-deep-dive/env-service-verification/results/current-training-pressure-20261204/g40-2/comparison.json",
+      "comparison": {
+        "status": "complete",
+        "arms": {
+          "episode_static": {
+            "status": "complete",
+            "work": {
+              "steps": 2,
+              "trajectories": 160,
+              "commands": 320,
+              "requests": 480,
+              "environment_updates": 20480
+            },
+            "complete_workload": true,
+            "initialization_s": 361.1812353134155,
+            "training_s": 1380.7212934568524,
+            "first_step_s": 1164.845483969897,
+            "remaining_steps_median_s": 215.8758094869554,
+            "wait_for_gen_s": 1251.4812697693706,
+            "training_step_s": [
+              [
+                1,
+                1164.845483969897
+              ],
+              [
+                2,
+                215.8758094869554
+              ]
+            ],
+            "launch_to_cleanup_s": 1762.2465288639069,
+            "query_p95_s": 21.375615119934082,
+            "generated_tokens": 184290,
+            "command_placements": {
+              "gpu-7": 106,
+              "gpu-6": 108,
+              "gpu-5": 106
+            }
+          },
+          "command_static": {
+            "status": "complete",
+            "work": {
+              "steps": 2,
+              "trajectories": 160,
+              "commands": 320,
+              "requests": 480,
+              "environment_updates": 20480
+            },
+            "complete_workload": true,
+            "initialization_s": 371.3976483345032,
+            "training_s": 812.2602251432836,
+            "first_step_s": 710.6275274045765,
+            "remaining_steps_median_s": 101.63269773870707,
+            "wait_for_gen_s": 673.6028787493706,
+            "training_step_s": [
+              [
+                1,
+                710.6275274045765
+              ],
+              [
+                2,
+                101.63269773870707
+              ]
+            ],
+            "launch_to_cleanup_s": 1202.5468633174896,
+            "query_p95_s": 22.541046380996704,
+            "generated_tokens": 184316,
+            "command_placements": {
+              "gpu-6": 109,
+              "gpu-7": 106,
+              "gpu-5": 105
+            }
+          },
+          "command_elastic": {
+            "status": "complete",
+            "work": {
+              "steps": 2,
+              "trajectories": 160,
+              "commands": 320,
+              "requests": 480,
+              "environment_updates": 20480
+            },
+            "complete_workload": true,
+            "initialization_s": 366.9192638397217,
+            "training_s": 736.7998872473836,
+            "first_step_s": 672.3025533668697,
+            "remaining_steps_median_s": 64.4973338805139,
+            "wait_for_gen_s": 572.5675196014345,
+            "training_step_s": [
+              [
+                1,
+                672.3025533668697
+              ],
+              [
+                2,
+                64.4973338805139
+              ]
+            ],
+            "launch_to_cleanup_s": 1134.0960431098938,
+            "query_p95_s": 24.028644323349,
+            "generated_tokens": 184320,
+            "command_placements": {
+              "gpu-7": 53,
+              "gpu-6": 54,
+              "gpu-2": 64,
+              "gpu-5": 63,
+              "gpu-4": 32,
+              "gpu-3": 54
+            },
+            "borrow_count": 2
+          }
+        },
+        "dynamic_savings_pct": {
+          "episode_static": {
+            "training_s": 46.63659561570971,
+            "launch_to_cleanup_s": 35.644870082903324,
+            "wait_for_gen_s": 54.24881431050501,
+            "query_p95_s": -12.41147535885787
+          },
+          "command_static": {
+            "training_s": 9.290167800914872,
+            "launch_to_cleanup_s": 5.6921540686372225,
+            "wait_for_gen_s": 14.999246935452692,
+            "query_p95_s": -6.599507037998098
+          }
+        }
+      }
+    },
+    {
+      "scene": "高压力40题组",
+      "steps": 10,
+      "source": "docs/env-worker-deep-dive/env-service-verification/results/current-training-pressure-20261204/g40-10/comparison.json",
+      "comparison": {
+        "status": "complete",
+        "arms": {
+          "command_elastic": {
+            "status": "complete",
+            "work": {
+              "steps": 10,
+              "trajectories": 800,
+              "commands": 1600,
+              "requests": 2400,
+              "environment_updates": 102400
+            },
+            "complete_workload": true,
+            "initialization_s": 381.29187774658203,
+            "training_s": 3719.171936262399,
+            "first_step_s": 694.0793669894338,
+            "remaining_steps_median_s": 116.44263324141502,
+            "wait_for_gen_s": 3140.0509930327535,
+            "training_step_s": [
+              [
+                1,
+                694.0793669894338
+              ],
+              [
+                2,
+                116.44263324141502
+              ],
+              [
+                3,
+                567.7855099737644
+              ],
+              [
+                4,
+                52.732416942715645
+              ],
+              [
+                5,
+                664.9770417809486
+              ],
+              [
+                6,
+                52.38988147303462
+              ],
+              [
+                7,
+                746.5612881854177
+              ],
+              [
+                8,
+                53.004104409366846
+              ],
+              [
+                9,
+                718.3252823278308
+              ],
+              [
+                10,
+                52.874410938471556
+              ]
+            ],
+            "launch_to_cleanup_s": 4134.587988853455,
+            "query_p95_s": 22.520915985107422,
+            "generated_tokens": 921600,
+            "command_placements": {
+              "gpu-6": 289,
+              "gpu-2": 302,
+              "gpu-7": 267,
+              "gpu-5": 309,
+              "gpu-3": 277,
+              "gpu-4": 156
+            },
+            "borrow_count": 11
+          },
+          "command_static": {
+            "status": "complete",
+            "work": {
+              "steps": 10,
+              "trajectories": 800,
+              "commands": 1600,
+              "requests": 2400,
+              "environment_updates": 102400
+            },
+            "complete_workload": true,
+            "initialization_s": 402.7722010612488,
+            "training_s": 4024.760740235448,
+            "first_step_s": 709.9732716716826,
+            "remaining_steps_median_s": 123.38302754238248,
+            "wait_for_gen_s": 3456.8921204283834,
+            "training_step_s": [
+              [
+                1,
+                709.9732716716826
+              ],
+              [
+                2,
+                123.38302754238248
+              ],
+              [
+                3,
+                743.2223719730973
+              ],
+              [
+                4,
+                52.99541575089097
+              ],
+              [
+                5,
+                806.1467392332852
+              ],
+              [
+                6,
+                53.93913274630904
+              ],
+              [
+                7,
+                705.4178113564849
+              ],
+              [
+                8,
+                53.14985393360257
+              ],
+              [
+                9,
+                724.5392805337906
+              ],
+              [
+                10,
+                51.993835493922234
+              ]
+            ],
+            "launch_to_cleanup_s": 4449.950357913971,
+            "query_p95_s": 16.41696071624756,
+            "generated_tokens": 921600,
+            "command_placements": {
+              "gpu-6": 532,
+              "gpu-5": 538,
+              "gpu-7": 530
+            }
+          },
+          "episode_static": {
+            "status": "complete",
+            "work": {
+              "steps": 10,
+              "trajectories": 800,
+              "commands": 1600,
+              "requests": 2400,
+              "environment_updates": 102400
+            },
+            "complete_workload": true,
+            "initialization_s": 354.12128043174744,
+            "training_s": 6831.807247895747,
+            "first_step_s": 1159.1717312410474,
+            "remaining_steps_median_s": 600.3007584363222,
+            "wait_for_gen_s": 6277.515669938177,
+            "training_step_s": [
+              [
+                1,
+                1159.1717312410474
+              ],
+              [
+                2,
+                871.1487349160016
+              ],
+              [
+                3,
+                53.4999594129622
+              ],
+              [
+                4,
+                1335.8823880441487
+              ],
+              [
+                5,
+                52.95880100876093
+              ],
+              [
+                6,
+                1336.3919081836939
+              ],
+              [
+                7,
+                53.339987464249134
+              ],
+              [
+                8,
+                1317.4519294314086
+              ],
+              [
+                9,
+                51.661049757152796
+              ],
+              [
+                10,
+                600.3007584363222
+              ]
+            ],
+            "launch_to_cleanup_s": 7215.285410642624,
+            "query_p95_s": 14.70970892906189,
+            "generated_tokens": 921581,
+            "command_placements": {
+              "gpu-7": 524,
+              "gpu-6": 534,
+              "gpu-5": 542
+            }
+          }
+        },
+        "dynamic_savings_pct": {
+          "episode_static": {
+            "training_s": 45.56093576252559,
+            "launch_to_cleanup_s": 42.69681996563999,
+            "wait_for_gen_s": 49.97940016191663,
+            "query_p95_s": -53.10239035806463
+          },
+          "command_static": {
+            "training_s": 7.5927197589184425,
+            "launch_to_cleanup_s": 7.086873868146936,
+            "wait_for_gen_s": 9.165490745958438,
+            "query_p95_s": -37.18078744513833
+          }
+        }
+      }
+    }
+  ]
+}

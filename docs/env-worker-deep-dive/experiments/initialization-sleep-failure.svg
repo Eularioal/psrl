@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="417.6pt" viewBox="0 0 576 417.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-03T13:56:23.683675</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 417.6 
+L 576 417.6 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 21.6 77.76 
+L 190.8 77.76 
+L 190.8 191.52 
+L 21.6 191.52 
+z
+" clip-path="url(#pa17a6bbeea)" style="fill: #dceafa; stroke: #486582; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 34.56 111.6 
+L 62.64 111.6 
+L 62.64 153.36 
+L 34.56 153.36 
+z
+" clip-path="url(#pa17a6bbeea)" style="fill: #5473b8"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 69.84 111.6 
+L 97.92 111.6 
+L 97.92 153.36 
+L 69.84 153.36 
+z
+" clip-path="url(#pa17a6bbeea)" style="fill: #5473b8"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 105.12 111.6 
+L 133.2 111.6 
+L 133.2 153.36 
+L 105.12 153.36 
+z
+" clip-path="url(#pa17a6bbeea)" style="fill: #5473b8"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 140.4 111.6 
+L 168.48 111.6 
+L 168.48 153.36 
+L 140.4 153.36 
+z
+" clip-path="url(#pa17a6bbeea)" style="fill: #5473b8"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 326.88 77.76 
+L 548.64 77.76 
+L 548.64 191.52 
+L 326.88 191.52 
+z
+" clip-path="url(#pa17a6bbeea)" style="fill: #e1f0e9; stroke: #47745d; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 341.28 111.6 
+L 416.88 111.6 
+L 416.88 153.36 
+L 341.28 153.36 
+z
+" clip-path="url(#pa17a6bbeea)" style="fill: #49a68b"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 430.56 111.6 
+L 530.64 111.6 
+L 530.64 153.36 
+L 430.56 153.36 
+z
+" clip-path="url(#pa17a6bbeea)" style="fill: #fae0dc; stroke: #b34d45; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 194.960457 131.76 
+Q 258.11969 131.76 319.042855 131.76 
+" clip-path="url(#pa17a6bbeea)" style="fill: none; stroke: #486582; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 313.042855 128.76 
+L 319.042855 131.76 
+L 313.042855 134.76 
+z
+" clip-path="url(#pa17a6bbeea)" style="fill: #486582; stroke: #486582; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 17px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="18" y="23.04" transform="rotate(-0 18 23.04)">CUDA 错误出现在哪里，哪些原因还未证实？</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="18" y="49.68" transform="rotate(-0 18 49.68)">真实故障：停止推理并排空请求后，vLLM 开始把权重搬到主存。</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="34.56" y="97.2" transform="rotate(-0 34.56 97.2)">GPU：策略权重</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #ffffff" x="48.24" y="133.2" transform="rotate(-0 48.24 133.2)">1</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #ffffff" x="83.52" y="133.2" transform="rotate(-0 83.52 133.2)">2</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #ffffff" x="118.8" y="133.2" transform="rotate(-0 118.8 133.2)">3</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #ffffff" x="154.08" y="133.2" transform="rotate(-0 154.08 133.2)">4</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="34.56" y="174.24" transform="rotate(-0 34.56 174.24)">NIXL 已登记这些内存区域</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="338.4" y="97.2" transform="rotate(-0 338.4 97.2)">CPU 主存：准备权重备份</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #ffffff" x="378.72" y="132.48" transform="rotate(-0 378.72 132.48)">锁页缓冲区</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: middle; fill: #a13932" x="480.24" y="128.16" transform="rotate(-0 480.24 128.16)">分配时报错</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="480.24" y="143.28" transform="rotate(-0 480.24 143.28)">invalid argument</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="338.4" y="174.24" transform="rotate(-0 338.4 174.24)">这种主存分配仍要调用 CUDA</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'; text-anchor: middle" x="257.04" y="118.08" transform="rotate(-0 257.04 118.08)">复制到 CPU 后腾卡</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #24745e" x="18" y="220.32" transform="rotate(-0 18 220.32)">事后核验：基础分配能力正常</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(18 255.056719)">事后主存充足，锁页限额无限制，小型锁页分配通过。</text>
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'" transform="translate(18 273.220781)">这些证据还不能排除引擎内部状态或更早的异步 CUDA 错误。</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 13px; font-family: 'Droid Sans Fallback'; text-anchor: start; fill: #996b20" x="18" y="289.44" transform="rotate(-0 18 289.44)">生命周期顺序对照：两种顺序都通过小型 GPU 探针</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="18" y="313.2" transform="rotate(-0 18 313.2)">现有：NIXL 保持登记 → 休眠释放显存 → 撤销登记</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 12px; font-family: 'Droid Sans Fallback'; text-anchor: start" x="18" y="334.8" transform="rotate(-0 18 334.8)">对照：先撤销 NIXL 登记 → 休眠 → 唤醒并校验恢复的数据</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'" transform="translate(18 385.164219)">实测64／256MiB，各两轮，张量恢复正确、物理释放通过。</text>
+    <text style="font-size: 11px; font-family: 'Droid Sans Fallback'" transform="translate(18 397.49625)">未复现原错误；未覆盖完整引擎与在途传输，生产顺序未改。</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa17a6bbeea">
+   <rect x="0" y="0" width="576" height="417.6"/>
+  </clipPath>
+ </defs>
+</svg>

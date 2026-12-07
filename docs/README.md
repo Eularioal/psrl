@@ -1,5 +1,7 @@
 # PSRL 文档总览
 
+- [完整 Env 与原生 RLinf 的共同底座](env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#完整-env-接入共同底座接线补了什么)：Science 多轮协议、控制接口适配、GPU 分区与同后端四组比较。
+
 后台实验的有界轮询、成功组跳过与终止留证见[集群预检指南](psrl/psrl-run-guide/02-集群预检_依赖地址与GPU资源核验.md#1616-独立-ray-不等于物理-gpu-独占)和[辅助脚本入口](env-worker-deep-dive/env-service-verification/scripts/README.md)。
 
 > **核心结论**：第一次了解项目，先读一条完整流程，再按问题进入专题。实现说明、文献调研、研究提案和实验记录各有独立目录。同一问题的机制、例子和直接相关结果集中阅读，较长时用目录定位。
@@ -15,8 +17,9 @@
 | 现在怎样工作，哪些已实现、默认是否启用 | [Env架构：现状与完整执行流程](env-worker-deep-dive/knowledge/01-架构与执行/01-Env架构_现状与完整执行流程.md#先看结论现有能力与主基线) |
 | 相比统一主基线有什么优势，证据到哪里 | [实验总览：调度收益与证据范围](env-worker-deep-dive/experiments/01-实验总览_调度收益与证据范围.md#统一主基线与当前结论) |
 | 具体做过什么实验，每轮结果与原因 | [九轮资源分区实验](env-worker-deep-dive/experiments/09-资源分区_静态卡池与推理余量共享.md#实验总览每一轮验证了什么)与[完整实验目录](env-worker-deep-dive/experiments/README.md) |
-| 下一步还能做什么，先验证什么 | [研究优先级与验收边界](env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#接下来可以做什么优先级与验收边界) |
+| 下一步还能做什么，先验证什么 | [研究优先级与验收边界](env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#接下来可以做什么优先级与验收边界) · [RLinf 实机对照](env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#rlinf-与-firepool-的独立接入) · [训推环境三方借卡](env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#训推环境之间怎样分配可借-gpu) |
 | 论文还缺什么，自动持卡有什么研究价值 | [证据缺口、自适应持卡与训练依赖](env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#论文还缺什么自适应持卡的研究切口) |
+| 现有实验够不够，哪些论文基线可复现 | [论文证据审查](env-worker-deep-dive/experiments/12-研究报告_PSRL环境GPU调度的设计与评估.md#64-论文证据是否充分)与[外部基线实现核对](env-worker-deep-dive/experiments/12-研究报告_PSRL环境GPU调度的设计与评估.md#7-相关工作) |
 
 主基线固定为同次冻结实现的 episode 静态环境池，满池排队。Episode 补测已完成相同两步，Command 静态完整时间观察到少 14.77%，重叠交接补跑少 38.39%。实测差值包含启动和运行配置的差异。
 
@@ -61,7 +64,7 @@
 
 | 文档 | 适合什么读者 | 主要内容 |
 |---|---|---|
-| [PSRL 环境 GPU 调度研究报告](env-worker-deep-dive/experiments/12-研究报告_PSRL环境GPU调度的设计与评估.md) | 研究交流与设计评审 | 命令级借还、常驻共享与整卡分配，附等工作量的完整训练和交接对照 |
+| [PSRL 环境 GPU 调度研究报告](env-worker-deep-dive/experiments/12-研究报告_PSRL环境GPU调度的设计与评估.md) | 研究交流与设计评审 | 按跨任务、容量分卡、消融、初始化、到达压力五模块看完整方案收益，附分阶段与未完成证据 |
 | [调度研究 Big Map 精简版](env-worker-deep-dive/milestones/04-调度研究_研究全景交流版.md) | 与师兄讨论选题 | 框架能力、容量与 PSRL 依赖主线、状态放置支线和证据边界，附[详细版](env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md) |
 | [简版介绍](env-worker-deep-dive/milestones/01-Science介绍_已接入任务与研究价值.md) | 第一次了解这项工作 | 解决什么问题、数字分类题的完整过程、已有任务与研究价值 |
 | [各 bench 任务与目录导览](env-worker-deep-dive/milestones/README.md#各-bench-的任务与代码入口) | 想找某个 bench 的代码或题库 | 各 bench 做什么、代码目录、任务准备器、已准备题库与两条接入方式 |
@@ -248,7 +251,7 @@
 - [推理与训练专题：阅读顺序与章节索引](psrl/推理与训练/README.md)（目录导航）
 - [01 · vLLM推理：计算瓶颈与KV缓存](psrl/推理与训练/01-vLLM推理_计算瓶颈与KV缓存.md)
 - [02 · 训练并行：模型切分与通信带宽](psrl/推理与训练/02-训练并行_模型切分与通信带宽.md)
-- [03 · 训推协作：异步流水线与版本协调](psrl/推理与训练/03-训推协作_异步流水线与版本协调.md)
+- [03 · 训推协作：异步流水线与版本协调](psrl/推理与训练/03-训推协作_异步流水线与版本协调.md)：含训练供样等待实测、增卡条件、Megatron 分布式检查点与在线扩容图解。
 - [04 · 性能分析：公式速查与历史实验](psrl/推理与训练/04-性能分析_公式速查与历史实验.md)
 
 
@@ -270,7 +273,7 @@
 - [Env架构与执行：从任务申请到容器回收](env-worker-deep-dive/knowledge/01-架构与执行/README.md)（目录导航）
 - [01 · Env架构：现状与完整执行流程](env-worker-deep-dive/knowledge/01-架构与执行/01-Env架构_现状与完整执行流程.md)
 - [02 · 统一执行：EnvRouter与容器及预算策略](env-worker-deep-dive/knowledge/01-架构与执行/02-统一执行_EnvRouter与容器及预算策略.md)
-- [03 · 容器后端：EnvWorker与Harbor统一实现](env-worker-deep-dive/knowledge/01-架构与执行/03-容器后端_EnvWorker与Harbor统一实现.md)：第 0 节讲 Docker、Compose 与查询修复，0.7.1节解释会话子网池耗尽、GPU空闲与网络容量的区别，再用网站例子解释网络、存储和健康检查。
+- [03 · 容器后端：EnvWorker与Harbor统一实现](env-worker-deep-dive/knowledge/01-架构与执行/03-容器后端_EnvWorker与Harbor统一实现.md)：第 0 节讲 Docker、Compose 与查询修复，0.7.1节解释会话子网池耗尽、GPU空闲与网络容量的区别，再用网站例子解释网络、存储和健康检查；第 6.1～6.3 节解释有界容器池、RLinf 容量对照与命令级容器复用，包含真实 GPU 时间线。
 - [04 · GPU作业：生命周期与任务遥测](env-worker-deep-dive/knowledge/01-架构与执行/04-GPU作业_生命周期与任务遥测.md)
 - [05 · EnvRouter：配置恢复与Worker重试](env-worker-deep-dive/knowledge/01-架构与执行/05-EnvRouter_配置恢复与Worker重试.md)
 - [06 · 工程审查：待修复问题与优先级](env-worker-deep-dive/knowledge/01-架构与执行/06-工程审查_待修复问题与优先级.md)
@@ -283,7 +286,7 @@
 - [02 · 命令调度：GPU申请归还与状态保留](env-worker-deep-dive/knowledge/02-资源与调度/02-命令调度_GPU申请归还与状态保留.md)
 - [03 · 进程归属：PID身份与显存记账](env-worker-deep-dive/knowledge/02-资源与调度/03-进程归属_PID身份与显存记账.md)
 - [04 · GPU并行：MPS执行后端](env-worker-deep-dive/knowledge/02-资源与调度/04-GPU并行_MPS执行后端.md)
-- [05 · 训推共享：vLLM余量与容量调度](env-worker-deep-dive/knowledge/02-资源与调度/05-训推共享_vLLM余量与容量调度.md)，含[默认放满的动态准入设计](env-worker-deep-dive/knowledge/02-资源与调度/05-训推共享_vLLM余量与容量调度.md#默认放满并用完成时间反馈收紧准入)。
+- [05 · 训推共享：vLLM余量与容量调度](env-worker-deep-dive/knowledge/02-资源与调度/05-训推共享_vLLM余量与容量调度.md)，含[Roofline 辅助单卡校准](env-worker-deep-dive/knowledge/02-资源与调度/05-训推共享_vLLM余量与容量调度.md#单卡短测怎样选并发再接回完整训练)与[默认放满的动态准入设计](env-worker-deep-dive/knowledge/02-资源与调度/05-训推共享_vLLM余量与容量调度.md#默认放满并用完成时间反馈收紧准入)。
 - [06 · 训推借卡：Rollout睡眠与归还协议](env-worker-deep-dive/knowledge/02-资源与调度/06-训推借卡_Rollout睡眠与归还协议.md)
 - [07 · 状态复用：基线状态寿命与版本正确性](env-worker-deep-dive/knowledge/02-资源与调度/07-状态复用_基线状态寿命与版本正确性.md)
 - [08 · 命令预测：适用条件与时长估计](env-worker-deep-dive/knowledge/02-资源与调度/08-命令预测_适用条件与时长估计.md)
@@ -343,11 +346,13 @@
 - [06 · 训推共享：常驻vLLM与环境并行实验](env-worker-deep-dive/experiments/06-训推共享_常驻vLLM与环境并行实验.md)
 - [07 · vLLM并发：吞吐与请求延迟曲线](env-worker-deep-dive/experiments/07-vLLM并发_吞吐与请求延迟曲线.md)
 - [08 · 模式选择：Command与Episode及等待预测](env-worker-deep-dive/experiments/08-模式选择_Command与Episode及等待预测.md)
+  - [已接入bench的Episode适用边界](env-worker-deep-dive/experiments/08-模式选择_Command与Episode及等待预测.md#已接入任务里哪些更适合episode)；[外部baseline与后续实验](env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#外部baseline怎样做才算公平)。
 - [09 · 资源分区：静态卡池与推理余量共享](env-worker-deep-dive/experiments/09-资源分区_静态卡池与推理余量共享.md)：按九轮实验回顾借卡、突发、完整训练、并发、分卡和同步。统一主基线为静态环境池＋episode 持卡＋满池排队，1200 秒 episode 补测已完成，历史四组的训练与完整作业分别比较。此前启动修复复测未触发借卡。新配对观察到 GPU2 交接由 98.11 降至 5.19 秒。首次重叠组命令超时，补跑完成两步。
 - [10 · 进程归属：Procfs挂载障碍与处理](env-worker-deep-dive/experiments/10-进程归属_Procfs挂载障碍与处理.md)
 - [11 · 历史审阅：低负载配对与GateAB设计](env-worker-deep-dive/experiments/11-历史审阅_低负载配对与GateAB设计.md)
 - [12 · 研究报告：PSRL 环境 GPU 调度的设计与评估](env-worker-deep-dive/experiments/12-研究报告_PSRL环境GPU调度的设计与评估.md)
-- [13 · 扩展对照：八卡单批次与多负载回放](env-worker-deep-dive/experiments/13-扩展对照_八卡单批次与多负载回放.md)，含[七页初始化图解](env-worker-deep-dive/experiments/psrl-startup-visual-guide.pdf)与[初始化分解与控制连接重叠](env-worker-deep-dive/experiments/13-扩展对照_八卡单批次与多负载回放.md#初始化为什么更久与怎样缩短)
+- [14 · 论文稿：面向 GPU 工具的智能体强化学习调度](env-worker-deep-dive/experiments/14-论文稿_面向GPU工具的智能体强化学习调度.md) · [当前实现 PDF](env-worker-deep-dive/experiments/psrl-env-gpu-scheduling-paper.pdf) · [历史证据 PDF](env-worker-deep-dive/experiments/psrl-env-gpu-scheduling-report.pdf)
+- [13 · 扩展对照：八卡单批次与多负载回放](env-worker-deep-dive/experiments/13-扩展对照_八卡单批次与多负载回放.md)，含[七页初始化图解](env-worker-deep-dive/experiments/psrl-startup-visual-guide.pdf)与[初始化分解与控制连接重叠](env-worker-deep-dive/experiments/13-扩展对照_八卡单批次与多负载回放.md#初始化为什么更久与怎样缩短)，以及[零压力初始化专项：完整方案比两个静态池多约4%](env-worker-deep-dive/experiments/13-扩展对照_八卡单批次与多负载回放.md#零压力两步的182秒实测分账原因边界与进一步优化)，补充[子进程三段启动与六配置复核](env-worker-deep-dive/experiments/13-扩展对照_八卡单批次与多负载回放.md#子进程的三段启动为什么进程已经存在却还不能推理)
 
 **`env-worker-deep-dive/experiments/gpu-benchmarks`**
 
@@ -399,7 +404,7 @@
 - [02 · Science现状：任务覆盖与接入路线](env-worker-deep-dive/milestones/02-Science现状_任务覆盖与接入路线.md)
 - [03 · Science验收：接入流程与环境隔离](env-worker-deep-dive/milestones/03-Science验收_接入流程与环境隔离.md)
 - [04 · 调度研究：研究全景交流版](env-worker-deep-dive/milestones/04-调度研究_研究全景交流版.md)
-- [05 · 调度研究：研究全景与证据详解](env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md)
+- [05 · 调度研究：研究全景与证据详解](env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md)：含 [Science 接入故障复盘](env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#science-接入故障复盘接口进程归属与训练数值)，解释奖励张量、工具反馈 mask、Ray 生命周期与梯度缩放。
 - [06 · 历史阶段：2026年10月28日实现与规划](env-worker-deep-dive/milestones/06-历史阶段_2026年10月28日实现与规划.md)
 
 
