@@ -1928,14 +1928,15 @@ class PSRL_AgentLoopManager:
         await self.ps_manager_handle.ensure_train_buffer_exists.remote(buffer_id)
         self._raise_if_refill_breaker_tripped()
 
-        if buffer_id in self.train_data_buffers:
-            # If the buffer is ready, return immediately
-            psrl_logger.info(f"Training buffer ready: buffer_id={buffer_id}.")
-            return self.consume_buffer(buffer_id)
+        # Publication may complete while acquiring the lock. Inspect state only after acquisition.
+        async with AsyncBusyPollingRayLock(self.ps_manager_handle):
+            self._raise_if_refill_breaker_tripped()
+            if buffer_id in self.train_data_buffers:
+                psrl_logger.info(f"Training buffer ready: buffer_id={buffer_id}.")
+                return self.consume_buffer(buffer_id)
 
-        # TODO(lhy): Support additional stuck-buffer consumption strategies.
-        if buffer_id in self.train_accumulated_buffers:
-            async with AsyncBusyPollingRayLock(self.ps_manager_handle):
+            # TODO(lhy): Support additional stuck-buffer consumption strategies.
+            if buffer_id in self.train_accumulated_buffers:
                 await self.handle_waiting_buffer(buffer_id)
 
                 if self.train_accumulated_buffer_size[buffer_id] == self.ready_entries_per_buffer:
@@ -1946,11 +1947,11 @@ class PSRL_AgentLoopManager:
                         psrl_logger.info(f"Recovered training buffer: buffer_id={buffer_id}.")
                         return self.consume_buffer(buffer_id)
 
-        # If the buffer is still not ready after the abort and truncate strategy, wait for it to be ready
-        psrl_logger.info(f"Waiting for training buffer: buffer_id={buffer_id}.")
-        self._raise_if_refill_breaker_tripped()
-        fut = asyncio.get_event_loop().create_future()
-        self._train_buffer_waiters.setdefault(buffer_id, []).append(fut)
+            # Register before releasing the lock so publication cannot miss this waiter.
+            psrl_logger.info(f"Waiting for training buffer: buffer_id={buffer_id}.")
+            self._raise_if_refill_breaker_tripped()
+            fut = asyncio.get_running_loop().create_future()
+            self._train_buffer_waiters.setdefault(buffer_id, []).append(fut)
         batch_meta = await fut
         return batch_meta
 
