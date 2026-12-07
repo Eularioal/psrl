@@ -4,7 +4,7 @@ import hashlib
 import json
 from collections.abc import Mapping
 
-ROUTER_PROTOCOL_VERSION = 2
+ROUTER_PROTOCOL_VERSION = 4
 
 
 def router_contract(config, train_rollout_node_ips=()):

@@ -1,8 +1,10 @@
+from __future__ import annotations
+
 import asyncio
 import logging
 import os
 from dataclasses import dataclass
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import ray
@@ -25,8 +27,10 @@ from psrl.utils.logger import (
 from psrl.utils.server.command import Command, CommandExtension, CommandType
 from psrl.workers.ps.request_status_tracker import PSRL_RequestStatus
 from psrl.workers.reward.reward_loop import load_reward_manager
-from psrl.workers.reward.reward_model import RewardModelManager
 from psrl.workers.reward.utils import ensure_reward_attention_mask
+
+if TYPE_CHECKING:
+    from psrl.workers.reward.reward_model.manager import RewardModelManager
 
 psrl_logger = logging.getLogger(__name__)
 psrl_logger.setLevel(os.getenv("PSRL_LOGGING_LEVEL", "WARN"))

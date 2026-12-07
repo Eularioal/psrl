@@ -16,32 +16,18 @@ from verl.single_controller.base.decorator import (
     register,
 )
 from verl.utils import tensordict_utils as tu
-from verl.utils.device import get_device_id, is_cuda_available
+from verl.utils.device import get_device_id
 from verl.utils.fs import copy_to_local
 from verl.utils.memory_utils import aggressive_empty_cache
 from verl.workers.config import DistillationConfig
 from verl.workers.engine_workers import ActorRolloutRefWorker
 
+from psrl.utils.common.nixl_names import NIXL_META_SERVER_NAME
 from psrl.utils.common.patch_utils import apply_tms_patch
+from psrl.utils.common.worker_naming import train_client_name
 from psrl.utils.converter import create_parameter_mapping
 from psrl.utils.converter.param_sync import ParamSyncPlan
-
-# Set an architecture before guarded Megatron imports on CPU workers.
-if not is_cuda_available and "TORCH_CUDA_ARCH_LIST" not in os.environ:
-    os.environ["TORCH_CUDA_ARCH_LIST"] = "8.0"
-
-try:
-    from psrl.utils.converter.megatron_converter import convert_megatron_inplace  # noqa: E402
-except ImportError:
-    convert_megatron_inplace = None
-from megatron.bridge.models.conversion.utils import unwrap_model  # noqa: PLC0415
-
-if not is_cuda_available and os.environ.get("TORCH_CUDA_ARCH_LIST") == "8.0":
-    del os.environ["TORCH_CUDA_ARCH_LIST"]
-
-from psrl.utils.common.nixl_names import NIXL_META_SERVER_NAME  # noqa: E402
-from psrl.utils.common.worker_naming import train_client_name  # noqa: E402
-from psrl.utils.logger import (  # noqa: E402
+from psrl.utils.logger import (
     DualOutputHandler,
     EventType,
     MemoryLogger,
@@ -50,12 +36,12 @@ from psrl.utils.logger import (  # noqa: E402
     log_dual_events,
     log_tensor,
 )
-from psrl.utils.nixl import (  # noqa: E402
+from psrl.utils.nixl import (
     NIXLClientType,
     NIXLStorageClient,
 )
-from psrl.utils.ray import exclusive_push_model_context  # noqa: E402
-from psrl.workers.train.base_train_worker import PSRL_BaseTrainWorker, TrainInterface  # noqa: E402
+from psrl.utils.ray import exclusive_push_model_context
+from psrl.workers.train.base_train_worker import PSRL_BaseTrainWorker, TrainInterface
 
 if TYPE_CHECKING:
     from torch.distributed.tensor import DTensor
@@ -177,9 +163,8 @@ class PSRL_EngineTrainWorker(ActorRolloutRefWorker, PSRL_BaseTrainWorker):
             )
             self.param_sync_plan = ParamSyncPlan()
         elif strategy == "megatron":
-            assert convert_megatron_inplace is not None, (
-                "psrl.utils.converter.megatron_converter could not be imported. Make sure Megatron-LM is installed."
-            )
+            from psrl.utils.converter.megatron_converter import convert_megatron_inplace
+
             parameter_mapping = create_parameter_mapping("Megatron", model_config)
             conversion_result = convert_megatron_inplace(
                 parameter_mapping,
@@ -372,6 +357,8 @@ class PSRL_EngineTrainWorker(ActorRolloutRefWorker, PSRL_BaseTrainWorker):
         Parameters and gradients are views into contiguous DDP buffers, so resizing
         those buffers releases the underlying allocation.
         """
+        from megatron.bridge.models.conversion.utils import unwrap_model
+
         try:
             from megatron.core import DistributedDataParallel as DDP  # noqa: PLC0415
         except ImportError:
@@ -403,6 +390,8 @@ class PSRL_EngineTrainWorker(ActorRolloutRefWorker, PSRL_BaseTrainWorker):
 
         Existing parameter views remain valid. The subsequent NIXL pull restores weights.
         """
+        from megatron.bridge.models.conversion.utils import unwrap_model
+
         try:
             from megatron.core import DistributedDataParallel as DDP  # noqa: PLC0415
         except ImportError:
@@ -549,6 +538,7 @@ class PSRL_EngineTrainWorker(ActorRolloutRefWorker, PSRL_BaseTrainWorker):
                         max_elements=max_elements,
                     )
         elif strategy == "megatron":
+            from megatron.bridge.models.conversion.utils import unwrap_model
 
             def _iter_model_chunks():
                 model = self.actor.engine.module
@@ -558,7 +548,7 @@ class PSRL_EngineTrainWorker(ActorRolloutRefWorker, PSRL_BaseTrainWorker):
                     yield 0, model
 
             for chunk_idx, model_chunk in _iter_model_chunks():
-                chunk_module = unwrap_model(model_chunk) if unwrap_model is not None else model_chunk
+                chunk_module = unwrap_model(model_chunk)
                 for tensor_type, named_tensors in (
                     ("param", chunk_module.named_parameters()),
                     ("buffer", chunk_module.named_buffers()),

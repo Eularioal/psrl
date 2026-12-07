@@ -1,8 +1,10 @@
+from __future__ import annotations
+
 import asyncio
 import inspect
 from collections.abc import Callable
 from functools import partial
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
 
 from omegaconf import DictConfig
 from verl.trainer.ppo.reward import _call_with_kwargs, _call_with_kwargs_async
@@ -11,7 +13,9 @@ from verl.workers.config.reward import RewardManagerConfig
 from psrl.utils.reward_score import default_compute_score_async
 from psrl.workers.reward.gen_reward_function import get_gen_reward_function_cls
 from psrl.workers.reward.reward_loop.base import RawRewardFn, RewardManagerBase
-from psrl.workers.reward.reward_model import RewardModelManager
+
+if TYPE_CHECKING:
+    from psrl.workers.reward.reward_model.manager import RewardModelManager
 
 __all__ = ["register", "get_reward_manager_cls", "load_reward_manager"]
 

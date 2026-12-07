@@ -75,6 +75,7 @@ class EnvRouterCore:
         self._gpu_commands.shared_margin_mb = self._sharing_margin_mb
         self._gpu_commands.shared_max_command_s = float(sharing.get("max_command_s", 30))
         self._gpu_commands.reuse_sleeping = bool(sharing.get("reuse_sleeping", True))
+        self._gpu_commands.resident_enabled = bool(sharing.get("resident_enabled", True))
         import math
 
         if self._sharing_margin_mb <= 0 or not (0 < self._gpu_commands.shared_max_command_s <= 300):
@@ -161,6 +162,29 @@ class EnvRouterCore:
             train_rollout_gpu_indices={ip: frozenset(map(int, indices)) for ip, indices in gpu_indices.items()},
         )
         self._warnings = lint_units(list(self._ledger._units.values()), self._ledger._rules)
+
+    def gpu_control_runtime_status(self):
+        """Expose dependency residency without leaking control capabilities."""
+        import sys
+
+        return {
+            "transport": "grpc-json",
+            "torch_loaded": "torch" in sys.modules,
+            "vllm_loaded": "vllm" in sys.modules,
+            "inference_server_loaded": "psrl.workers.gen.vllm_async_server" in sys.modules,
+            "coordinator_loaded": "psrl.workers.gen.rollout_coordination.coordinator" in sys.modules,
+        }
+
+    async def close_gpu_control_clients(self):
+        """Close control channels only after all owned leases have been released."""
+        from psrl.workers.env_service.control_rpc import ControlClient
+
+        if self._ledger._leases:
+            raise RuntimeError("Cannot close GPU controls with active environment leases.")
+        if self._prepared_gpu_bindings is not None:
+            servers, coordinator = self._prepared_gpu_bindings
+            clients = [*servers.values(), coordinator, getattr(self, "_partition_coordinator", None)]
+            await asyncio.gather(*(client.close() for client in clients if isinstance(client, ControlClient)))
 
     def prepare_gpu_bindings(self, servers, coordinator):
         """Load control handles while model initialization continues without opening admission."""
@@ -770,6 +794,7 @@ try:
                 finally:
                     ray.kill(service, no_restart=True)
             self._node_handles.clear()
+            await self.close_gpu_control_clients()
             if errors:
                 raise RuntimeError(f"Node service shutdown errors: {errors!r}.")
 

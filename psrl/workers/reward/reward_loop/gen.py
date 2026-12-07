@@ -7,10 +7,13 @@ Endpoint mapping from `third_party/smg/model_gateway/src/server.rs`:
 `pooling/embed*` -> `POST /v1/embeddings` -> `data[0]["embedding"]`
 """
 
+from __future__ import annotations
+
 import inspect
 import logging
 import os
 from collections.abc import Callable
+from typing import TYPE_CHECKING
 
 import aiohttp
 import numpy as np
@@ -24,7 +27,9 @@ from psrl.utils.logger import DualOutputHandler
 from psrl.workers.reward.gen_reward_function import DefaultGenRewardFunction, GenRewardFunctionBase
 from psrl.workers.reward.reward_loop.base import RewardManagerBase
 from psrl.workers.reward.reward_loop.registry import register
-from psrl.workers.reward.reward_model.manager import RewardModelManager
+
+if TYPE_CHECKING:
+    from psrl.workers.reward.reward_model.manager import RewardModelManager
 
 psrl_logger = logging.getLogger(__name__)
 psrl_logger.setLevel(os.getenv("PSRL_LOGGING_LEVEL", "WARN"))

@@ -303,6 +303,31 @@ class RolloutCoordinator(
                     await self._set_routing_loop_running(True)
             return {"slept": selected}
 
+    async def get_env_control_endpoint(self):
+        """Serve environment controls in this process using plain connection data."""
+        from psrl.workers.env_service.control_rpc import start_control_service
+
+        if not hasattr(self, "_env_control_endpoint_lock"):
+            self._env_control_endpoint_lock = asyncio.Lock()
+        async with self._env_control_endpoint_lock:
+            if not hasattr(self, "_env_control_descriptor"):
+                host = ray.util.get_node_ip_address()
+                server, service, descriptor = await start_control_service(self, "coordinator", host)
+                self._env_control_server = server
+                self._env_control_service = service
+                self._env_control_descriptor = descriptor
+        return dict(self._env_control_descriptor)
+
+    async def close_env_control_endpoint(self):
+        """Close the private control socket after Router has finished physical cleanup."""
+        service = getattr(self, "_env_control_service", None)
+        if service is None:
+            return
+        if service.pending:
+            raise RuntimeError("GPU control operations are still in flight.")
+        await self._env_control_server.stop(0)
+        del self._env_control_server, self._env_control_service, self._env_control_descriptor
+
     def get_gpu_lending_server(self, replica_rank: int):
         """Resolve the complete rollout replica that a GPU unit will borrow."""
         replica_id = self.replica_idx_to_replica_id[replica_rank]

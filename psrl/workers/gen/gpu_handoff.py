@@ -104,6 +104,13 @@ def gpu_control(method):
 class GpuHandoffMixin:
     """Expose acknowledged GPU handoff while fencing every ordinary control path."""
 
+    def get_env_control_endpoint(self):
+        """Return control connection data without exporting the concrete actor type."""
+        descriptor = getattr(self, "_env_control_descriptor", None)
+        if descriptor is None:
+            raise RuntimeError("This replica has no configured environment control endpoint.")
+        return dict(descriptor)
+
     def env_control_status(self):
         """Expose bounded control timing separately from ordinary inference activity."""
         return {

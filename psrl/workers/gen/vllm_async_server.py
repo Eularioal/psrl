@@ -297,6 +297,10 @@ class PSRL_vLLMHttpServer(GpuHandoffMixin, vLLMHttpServer):
         1. Additional setup for PSRL features (e.g., rollout scheduler, stat collector, scheduler abort processor).
         2. Use gRPC mode.
         """
+        started = time.perf_counter()
+        if self.node_rank == 0:
+            self.log_prefix = f"vLLMHTTPServer_Replica{self.get_replica_idx()}"
+            psrl_logger.addHandler(DualOutputHandler(self.psrl_config.logging_path, self.log_prefix))
         if self.node_rank != 0:
             assert master_address and master_port and dp_rpc_port, (
                 "non-master node should provide master_address, master_port and dp_rpc_port"
@@ -489,6 +493,12 @@ class PSRL_vLLMHttpServer(GpuHandoffMixin, vLLMHttpServer):
         server_args.model = server_args.model_tag
         if server_args.subparser in cmds:
             cmds[server_args.subparser].validate(server_args)
+        psrl_logger.info(
+            "Startup vLLM argument preparation took %.3f seconds on replica %d rank %d.",
+            time.perf_counter() - started,
+            self.replica_rank,
+            self.node_rank,
+        )
 
         # 3. launch server
         if self.node_rank == 0:
@@ -498,11 +508,10 @@ class PSRL_vLLMHttpServer(GpuHandoffMixin, vLLMHttpServer):
 
         # AGENT(VERL): log server launch completion for PSRL
         if self.node_rank == 0:
-            self.log_prefix = f"vLLMHTTPServer_Replica{self.get_replica_idx()}"
-            psrl_logger.addHandler(DualOutputHandler(self.psrl_config.logging_path, self.log_prefix))
             psrl_logger.info(f"Initialized on {get_worker_info()}.")
 
     async def run_server(self, args: argparse.Namespace):
+        started = time.perf_counter()
         engine_args = AsyncEngineArgs.from_cli_args(args)
         usage_context = UsageContext.OPENAI_API_SERVER
         vllm_config = engine_args.create_engine_config(usage_context=usage_context)
@@ -551,12 +560,29 @@ class PSRL_vLLMHttpServer(GpuHandoffMixin, vLLMHttpServer):
         else:
             kwargs["stat_loggers"] = [self.psrl_preemption_logger]
 
+        psrl_logger.info(
+            "Startup vLLM engine config and hooks took %.3f seconds on replica %d.",
+            time.perf_counter() - started,
+            self.replica_rank,
+        )
+        started = time.perf_counter()
         engine_client = AsyncLLM.from_vllm_config(vllm_config=vllm_config, usage_context=usage_context, **kwargs)
+        psrl_logger.info(
+            "Startup vLLM engine creation took %.3f seconds on replica %d.",
+            time.perf_counter() - started,
+            self.replica_rank,
+        )
 
         # Don't keep the dummy data in memory
+        started = time.perf_counter()
         await engine_client.reset_mm_cache()
         await engine_client.collective_rpc(
             method="monkey_patch_model", kwargs={"vocab_size": len(self.model_config.tokenizer)}
+        )
+        psrl_logger.info(
+            "Startup vLLM cache reset and worker setup took %.3f seconds on replica %d.",
+            time.perf_counter() - started,
+            self.replica_rank,
         )
 
         if self.replica_rank == 0 and self.node_rank == 0:
@@ -570,7 +596,13 @@ class PSRL_vLLMHttpServer(GpuHandoffMixin, vLLMHttpServer):
         psrl_logger.info("[KVCacheManager]: Engine attached after vLLM server initialization.")
 
         # self._server_port, self._server_task = await run_unvicorn(app, args, self._server_address)
+        started = time.perf_counter()
         self._server_port = await self._start_grpc_server(engine_client)
+        psrl_logger.info(
+            "Startup vLLM gRPC server setup took %.3f seconds on replica %d.",
+            time.perf_counter() - started,
+            self.replica_rank,
+        )
 
         # NOTE(linsh): Initialize `PoolingParams` only for pooling models.
         if self.is_pooling_model:
@@ -623,6 +655,18 @@ class PSRL_vLLMHttpServer(GpuHandoffMixin, vLLMHttpServer):
             ],
         )
         vllm_engine_pb2_grpc.add_VllmEngineServicer_to_server(servicer, server)
+        env_units = (self.psrl_config.get("env_service") or {}).get("units") or []
+        control = None
+        if any(
+            unit.get("rollout_replica_rank") == self.get_replica_idx()
+            or unit.get("shared_rollout_replica_rank") == self.get_replica_idx()
+            for unit in env_units
+        ):
+            from psrl.workers.env_service.control_rpc import ControlService
+
+            control = ControlService(self, "replica")
+            control.register(server)
+
 
         # Enable gRPC reflection so ``grpcurl`` and SMG's health-probe can discover services.
         service_names = (
@@ -638,6 +682,12 @@ class PSRL_vLLMHttpServer(GpuHandoffMixin, vLLMHttpServer):
         # Keep a reference to the server object so it is not garbage-collected
         # while the process is alive.
         self._grpc_server = server
+        if control is not None:
+            self._env_control_service = control
+            address = self._server_address
+            if is_valid_ipv6_address(address):
+                address = f"[{address}]"
+            self._env_control_descriptor = control.descriptor(f"{address}:{port}")
 
         psrl_logger.info(
             "gRPC server started on %s:%d (replica=%d, node_rank=%d)",

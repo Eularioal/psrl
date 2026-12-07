@@ -314,6 +314,9 @@ class PSRL_RayPPOTrainer(RayPPOTrainer):
         # Env service (unit-based admission for sandbox containers). Both stay empty unless
         # `psrl.env_service.enable` is set.
         self.env_router_handle = None
+        self._env_control_coordinator = None
+        self._env_control_coordinator_actor = None
+        self._env_control_servers = {}
         self.env_unit_node_ips: list[str] = []
         self.agent_worker_node_ips: list[str] = []
 
@@ -411,15 +414,28 @@ class PSRL_RayPPOTrainer(RayPPOTrainer):
 
         self.port_scanner_handles = create_port_scanners(self.ip_to_node_id)
 
-        self._init_ps_manager()
+        startup_started = time.perf_counter()
+        ps_manager_ready = self._init_ps_manager()
+        psrl_logger.info(
+            f"Startup parameter service submission took {time.perf_counter() - startup_started:.3f} seconds."
+        )
 
         # NOTE(linsh): Launch the gateway early to overlap its startup with remaining initialization.
-        self.rollout_gateway = self.init_rollout_gateway()
+        self.rollout_gateway = self.init_rollout_gateway(ps_manager_ready)
         self._launch_gateway_future = self.rollout_gateway.launch_router.remote()
 
         # Initialize data first so worker optimizer schedules receive `total_training_steps`.
+        startup_started = time.perf_counter()
         self._init_tokenizer()
+        psrl_logger.info("Startup trainer tokenizer took %.3f seconds.", time.perf_counter() - startup_started)
+        startup_started = time.perf_counter()
         self._init_data_processor()
+        psrl_logger.info("Startup trainer data processor took %.3f seconds.", time.perf_counter() - startup_started)
+        startup_started = time.perf_counter()
+        self.ps_manager_grpc_port = ray.get(ps_manager_ready)
+        psrl_logger.info(
+            f"Startup parameter service remaining wait took {time.perf_counter() - startup_started:.3f} seconds."
+        )
         self._init_dump_executor()
 
     def _init_tokenizer(self):
@@ -458,7 +474,7 @@ class PSRL_RayPPOTrainer(RayPPOTrainer):
         )
 
     def _init_ps_manager(self):
-        """Initialize the PS manager for handling model version, requests condition and staleness."""
+        """Start the parameter service and return its readiness reference without blocking data preparation."""
         # Set the validation rollout number in the config
         try:
             OmegaConf.set_struct(self.config, True)
@@ -482,7 +498,7 @@ class PSRL_RayPPOTrainer(RayPPOTrainer):
             )
             .remote(self.config.psrl)
         )
-        self.ps_manager_grpc_port = ray.get(self.ps_manager_handle.start_grpc_server.remote())
+        return self.ps_manager_handle.start_grpc_server.remote()
 
     def stop_ps_manager(self):
         """Stop the PS manager."""
@@ -599,6 +615,10 @@ class PSRL_RayPPOTrainer(RayPPOTrainer):
             return
         try:
             ray.get(self.env_router_handle.shutdown_nodes.remote(), timeout=15)
+            if self._env_control_coordinator_actor is not None:
+                ray.get(self._env_control_coordinator_actor.close_env_control_endpoint.remote(), timeout=5)
+            self._env_control_coordinator_actor = None
+            self._env_control_servers.clear()
         except Exception as exc:
             psrl_logger.warning("Env service shutdown did not finish cleanly: %r.", exc)
         finally:
@@ -634,6 +654,9 @@ class PSRL_RayPPOTrainer(RayPPOTrainer):
             return
         if self.config.psrl.profile.fix_weight and any(unit.rollout_replica_rank is not None for unit in units):
             raise ValueError("GPU lending requires weight restoration with profile.fix_weight=False.")
+        from psrl.workers.env_service.control_rpc import ControlClient
+
+        control_timeout = float(self.config.psrl.env_service.gpu_lending.get("transition_timeout_s", 60))
         servers = {}
         for unit in units:
             replica = unit.rollout_replica_rank
@@ -648,9 +671,15 @@ class PSRL_RayPPOTrainer(RayPPOTrainer):
             for other_name, other_slots in placements.items():
                 if other_name != name and slots & other_slots:
                     raise ValueError(f"GPU lending replica {name!r} overlaps another GPU owner {other_name!r}.")
-            servers[unit.unit_id] = ray.get(self.rollout_coordinator.get_gpu_lending_server.remote(replica))
+            server = ray.get(self.rollout_coordinator.get_gpu_lending_server.remote(replica))
+            self._env_control_servers[unit.unit_id] = server
+            descriptor = ray.get(server.get_env_control_endpoint.remote())
+            servers[unit.unit_id] = ControlClient(descriptor, control_timeout)
         psrl_logger.info("Env GPU control handle preparation submitted.")
-        return self.env_router_handle.prepare_gpu_bindings.remote(servers, self.rollout_coordinator)
+        descriptor = ray.get(self.rollout_coordinator.get_env_control_endpoint.remote())
+        self._env_control_coordinator_actor = self.rollout_coordinator
+        self._env_control_coordinator = ControlClient(descriptor, control_timeout)
+        return self.env_router_handle.prepare_gpu_bindings.remote(servers, self._env_control_coordinator)
 
     def _init_gpu_lending(self, preparation):
         """Open validated GPU units only after initial model weights are ready."""
@@ -676,8 +705,9 @@ class PSRL_RayPPOTrainer(RayPPOTrainer):
                 if u.shared_rollout_replica_rank is not None
             ]
             ray.get(self.rollout_coordinator.configure_env_partition.remote(self.env_router_handle, partition_units))
-            ray.get(self.env_router_handle.bind_partition_controller.remote(self.rollout_coordinator))
+            ray.get(self.env_router_handle.bind_partition_controller.remote(self._env_control_coordinator))
         psrl_logger.info("Env GPU admission activation: %.3f seconds.", time.monotonic() - started)
+        psrl_logger.info("Env GPU control runtime: %s.", ray.get(self.env_router_handle.gpu_control_runtime_status.remote()))
 
     def init_agent_loop_manager(self):
         if self.agent_loop_manager is not None:
@@ -737,11 +767,12 @@ class PSRL_RayPPOTrainer(RayPPOTrainer):
         else:
             psrl_logger.warning("Agent loop manager is not initialized, skipping stop operation.")
 
-    def init_rollout_gateway(self) -> ray.actor.ActorHandle:
+    def init_rollout_gateway(self, ps_manager_ready) -> ray.actor.ActorHandle:
+        """Let Ray resolve the service port before constructing the gateway actor."""
         return RolloutGateway.remote(
             self.config,
             self.config.psrl.ps_manager_ip,
-            self.ps_manager_grpc_port,
+            ps_manager_ready,
         )
 
     def init_rollout_coordinator(self):
@@ -1080,6 +1111,8 @@ class PSRL_RayPPOTrainer(RayPPOTrainer):
 
     def init_reward_manager(self):
         """Initialize a single reward manager for both training and validation reward computation."""
+        if self.reward_manager is not None:
+            return
         ip_to_node_id = self.ip_to_node_id
         assert self.data_processor is not None, (
             "Data processor must be initialized before starting reward computation."
@@ -2044,6 +2077,14 @@ class PSRL_RayPPOTrainer(RayPPOTrainer):
         rollout_init_executor = ThreadPoolExecutor(max_workers=1)
         rollout_init_future = rollout_init_executor.submit(self.init_rollout_servers, self.rollout_wg_list, "rollout")
         psrl_logger.info("Launched rollout server init in background thread (before PS init)")
+
+        # CPU managers need service handles, not loaded weights. Dispatch starts only in `fit`.
+        startup_started = time.perf_counter()
+        self.init_agent_loop_manager()
+        self.init_reward_manager()
+        psrl_logger.info(
+            "Startup pipeline manager submission took %.3f seconds.", time.perf_counter() - startup_started
+        )
 
         ps_nixl_futures = []
         model_init_futures = []
@@ -3412,7 +3453,9 @@ class PSRL_RayPPOTrainer(RayPPOTrainer):
         self.global_steps = 0
 
         # load checkpoint before doing anything
+        startup_started = time.perf_counter()
         self._load_checkpoint()
+        psrl_logger.info("Startup checkpoint restore took %.3f seconds.", time.perf_counter() - startup_started)
         # Record starting step so buffer_id is always relative to this run's step 0.
         # Subtracting the starting step keeps the first `buffer_id` at zero.
         self._start_global_steps = self.global_steps
@@ -3427,6 +3470,7 @@ class PSRL_RayPPOTrainer(RayPPOTrainer):
             return
 
         # AGENT(VERL): PSRL specific initialization process
+        startup_started = time.perf_counter()
         self.init_agent_loop_manager()
 
         # Initialize agent loop manager with the resume version so it can correctly
@@ -3439,7 +3483,12 @@ class PSRL_RayPPOTrainer(RayPPOTrainer):
         for agent_loop_worker in self.agent_loop_workers:
             futures.append(agent_loop_worker.set_agent_loop_manager.remote(self.agent_loop_manager))
         ray.get(futures)
+        psrl_logger.info(
+            "Startup agent manager remaining readiness and binding took %.3f seconds.",
+            time.perf_counter() - startup_started,
+        )
 
+        startup_started = time.perf_counter()
         self.init_reward_manager()
         futures = []
         futures.append(self.data_processor.set_reward_manager.remote(self.reward_manager))
@@ -3450,6 +3499,10 @@ class PSRL_RayPPOTrainer(RayPPOTrainer):
         for reward_loop_worker in self.reward_loop_workers:
             futures.append(reward_loop_worker.set_reward_manager.remote(self.reward_manager))
         ray.get(futures)
+        psrl_logger.info(
+            "Startup reward manager remaining readiness and binding took %.3f seconds.",
+            time.perf_counter() - startup_started,
+        )
 
         # Start data pipeline
         # Start rollout coordinator to handle rollouts and data generation

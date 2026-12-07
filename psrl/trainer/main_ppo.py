@@ -2,6 +2,7 @@ import logging
 import os
 import random
 import socket
+from time import perf_counter
 
 import hydra
 import ray
@@ -36,6 +37,7 @@ def seed_everything(seed: int):
 
 @hydra.main(config_path="config", config_name="ppo_trainer", version_base=None)
 def main(config):
+    started = perf_counter()
     from verl.trainer.ppo.utils import need_critic, need_reference_policy
     from verl.utils.device import auto_set_device
 
@@ -52,6 +54,7 @@ def main(config):
         use_reference_policy=need_reference_policy(config),
         use_critic=need_critic(config),
     )
+    psrl_logger.info("Startup driver config and seed preparation took %.3f seconds.", perf_counter() - started)
 
     # AGENT(VERL): Skip migrate legacy reward impl
     run_ppo(config, task_runner_class=TaskRunner)
@@ -139,6 +142,7 @@ def run_ppo(config, task_runner_class=None) -> None:
     with cleanup_scope() as cleanup:
         cleanup("Ray client", ray.shutdown)
         if not ray.is_initialized():
+            started = perf_counter()
             default_runtime_env = get_ppo_ray_runtime_env()
             ray_init_kwargs = config.ray_kwargs.get("ray_init", {})
             runtime_env_kwargs = OmegaConf.to_container(OmegaConf.create(ray_init_kwargs.get("runtime_env", {})))
@@ -153,6 +157,7 @@ def run_ppo(config, task_runner_class=None) -> None:
             ray_init_kwargs = OmegaConf.create({**ray_init_kwargs, "runtime_env": runtime_env})
             psrl_logger.info(f"ray init kwargs: {ray_init_kwargs}")
             ray.init(**OmegaConf.to_container(ray_init_kwargs))
+            psrl_logger.info("Startup driver Ray connection took %.3f seconds.", perf_counter() - started)
 
         # NOTE(claude): Keep the handle list alive for the entire job lifetime so Ray
         # does not garbage-collect the reservation actors before the job finishes.
@@ -183,6 +188,7 @@ def run_ppo(config, task_runner_class=None) -> None:
             runner = task_runner_class.options(runtime_env=runner_runtime_env).remote()
         else:
             runner = task_runner_class.options(runtime_env=runner_runtime_env).remote()
+        psrl_logger.info("Startup driver submitted the TaskRunner job.")
         ray.get(runner.run.remote(config))
 
         # [Optional] get the path of the timeline trace file from the configuration, default to None
@@ -399,6 +405,15 @@ class TaskRunner:
             config: Training configuration object containing all parameters needed
                    for setting up and running the PPO training process.
         """
+        # Ray restores Logger objects by name, without preserving their level or handlers.
+        # Configure this process explicitly; an inherited WARNING handler may hide INFO timings.
+        psrl_logger.setLevel(os.getenv("PSRL_LOGGING_LEVEL", "WARN"))
+        if not psrl_logger.handlers:
+            handler = logging.StreamHandler()
+            handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+            psrl_logger.addHandler(handler)
+        psrl_logger.propagate = False
+        psrl_logger.info("Startup TaskRunner entered its run method.")
         # Print the initial configuration. `resolve=True` will evaluate symbolic values.
         from pprint import pprint
 
@@ -415,6 +430,7 @@ class TaskRunner:
             cleanup("TransferQueue", tq.close)
             # Overlap tq.init (network/storage I/O, ~38s) with add_workers (Python imports, ~79s)
             # since they have no shared dependencies. This reduces total from ~117s to ~79s.
+            started = perf_counter()
             with ThreadPoolExecutor(max_workers=1) as executor:
                 tq_future = executor.submit(tq.init, config.transfer_queue)
                 self.add_actor_rollout_worker(config)
@@ -427,14 +443,21 @@ class TaskRunner:
                 # NOTE(linsh): Add a dummy worker so Ray does not classify fused workers as asynchronous.
                 self.add_dummy_worker(config)
 
+                psrl_logger.info("Startup TaskRunner worker registration took %.3f seconds.", perf_counter() - started)
+                wait_started = perf_counter()
                 tq_future.result()
+                psrl_logger.info(
+                    "Startup TaskRunner remaining TransferQueue wait took %.3f seconds.", perf_counter() - wait_started
+                )
 
             resource_pool_manager = self.init_resource_pool_mgr(config)
 
             # NOTE(linsh): Lazily import `PSRL_RayPPOTrainer` here to avoid implicit `ray.init()`
             # during initialization of nixl modules.
+            started = perf_counter()
             from psrl.trainer.ppo.ray_trainer import PSRL_RayPPOTrainer
 
+            psrl_logger.info("Startup TaskRunner trainer import took %.3f seconds.", perf_counter() - started)
             # Initialize the PPO trainer.
             trainer = PSRL_RayPPOTrainer(
                 config=config,
