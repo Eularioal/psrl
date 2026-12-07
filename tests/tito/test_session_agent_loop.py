@@ -3,8 +3,10 @@ from __future__ import annotations
 from contextlib import nullcontext
 from types import SimpleNamespace
 
+import aiohttp
 import pytest
 from examples.mini_swe.runner import _build_model_config
+from psrl.utils.common import http_utils
 from psrl.utils.rollout.vision_utils import normalize_messages
 from psrl.workers.agent_loop.loops import session_agent_loop as module
 from psrl.workers.agent_loop.loops.session_agent_loop import SessionAgentLoop
@@ -111,6 +113,27 @@ async def test_session_scope_cleans_up_after_external_agent_error():
         async with loop.session_scope({"uid": 1}):
             raise RuntimeError("agent failed")
     assert deleted == ["sid"]
+
+
+@pytest.mark.asyncio
+async def test_delete_session_retries_a_disconnected_response(monkeypatch):
+    requests = []
+
+    async def client():
+        return object()
+
+    async def request_once(session, method, url, **kwargs):
+        requests.append((method, url))
+        if len(requests) == 1:
+            raise aiohttp.ServerDisconnectedError()
+        return 204, b"", {}, None
+
+    monkeypatch.setattr(http_utils, "_ensure_http_client", client)
+    monkeypatch.setattr(http_utils, "_request_once", request_once)
+
+    await _bare_loop().delete_session("sid")
+
+    assert requests == [("DELETE", "http://session-router/sessions/sid")] * 2
 
 
 @pytest.mark.asyncio

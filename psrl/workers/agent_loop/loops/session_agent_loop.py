@@ -74,7 +74,8 @@ class SessionAgentLoop(AgentLoopBase):
 
     async def delete_session(self, session_id: str) -> None:
         """Delete one TITO session after its requests have drained."""
-        response = await delete(f"{self.session_router_url}/sessions/{session_id}")
+        # The DELETE can be repeated if the connection drops before its response arrives.
+        response = await delete(f"{self.session_router_url}/sessions/{session_id}", max_retries=2)
         psrl_logger.debug("Deleted TITO session %r with status %r.", session_id, response.status)
 
     async def get_session_data(self, session_id: str) -> dict:
