@@ -132,6 +132,30 @@ def main(args):
     run_prepared(args, source)
 
 
+def remove_owned_networks(output):
+    """Remove disconnected networks whose Compose projects belong to recorded episodes."""
+    projects = {
+        episode.name
+        for mode in ("fixed", "resident")
+        for episode in (output / mode / "episodes").glob("*")
+        if episode.is_dir()
+    }
+    if not projects:
+        return []
+    ids = subprocess.check_output(["docker", "network", "ls", "-q"], text=True, timeout=10).split()
+    if not ids:
+        return []
+    networks = json.loads(subprocess.check_output(["docker", "network", "inspect", *ids], text=True, timeout=20))
+    removed = []
+    for network in networks:
+        project = (network.get("Labels") or {}).get("com.docker.compose.project")
+        if project not in projects or network.get("Containers"):
+            continue
+        subprocess.run(["docker", "network", "rm", network["Id"]], capture_output=True, timeout=20, check=True)
+        removed.append(network["Id"])
+    return removed
+
+
 def verify_release(source, output, gpu_indices=SIX_GPU_LAYOUT):
     """Inspect physical GPUs using the frozen probe, independent of installed PSRL."""
     spec = importlib.util.spec_from_file_location(
@@ -240,6 +264,7 @@ if result.get('exit_code') != 0 or not result.get('physical_release_verified'):
             child.wait(timeout=10)
         try:
             state["removed_containers"] = remove_owned_containers(output)
+            state["removed_networks"] = remove_owned_networks(output)
             state["physical_release_verified"] = verify_release(source, output, gpu_indices)
         except Exception as exc:
             state["cleanup_error"] = repr(exc)
@@ -253,6 +278,19 @@ if result.get('exit_code') != 0 or not result.get('physical_release_verified'):
         complete = sorted(result["steps"]) == list(range(1, expected_steps + 1)) and state.get(
             "physical_release_verified", False
         )
+        if getattr(args, "initialization_only", False):
+            marker = output / args.mode / "initialization-ready.json"
+            ready = json.loads(marker.read_text()) if marker.is_file() else None
+            no_episodes = not list((output / args.mode / "episodes").glob("*/episode.json"))
+            no_work = no_episodes and result["commands_completed"] == result["queries_completed"] == 0
+            complete = complete and bool(ready) and no_work and ready["training_steps"] == 0
+            arm_status = json.loads((output / args.mode / "status.json").read_text())
+            state["initialization_probe"] = {
+                "ready": ready, "no_work": no_work,
+                "launch_to_ready_s": ready["ready_at"] - started if ready else None,
+                "arm_entry_to_ready_s": ready["ready_at"] - arm_status["started_at"] if ready else None,
+                "scope": "Initialization only. No training throughput claim.",
+            }
         state["status"] = "complete" if complete else "failed"
         save(output / "analysis.json", result)
     manifest = json.loads((output / "source-manifest.json").read_text())

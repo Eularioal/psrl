@@ -58,16 +58,23 @@ class ResidentPressure:
     def stop(self):
         if self.process is None:
             return {"started": False}
-        if self.process.poll() is None:
-            self.process.terminate()
-            try:
-                self.process.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                self.process.kill()
-                self.process.wait(timeout=5)
-        if self.log:
-            self.log.close()
-        return {"pid": self.process.pid, "exit_code": self.process.returncode}
+        pending = False
+        try:
+            if self.process.poll() is None:
+                self.process.terminate()
+                try:
+                    self.process.wait(timeout=60)
+                except subprocess.TimeoutExpired:
+                    self.process.kill()
+                    try:
+                        self.process.wait(timeout=15)
+                    except subprocess.TimeoutExpired:
+                        # Continue sibling cleanup and leave release verification to the owner.
+                        pending = True
+        finally:
+            if self.log:
+                self.log.close()
+        return {"pid": self.process.pid, "exit_code": self.process.returncode, "release_pending": pending}
 
 
 def hold(args):

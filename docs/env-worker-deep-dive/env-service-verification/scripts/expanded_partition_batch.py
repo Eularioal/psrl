@@ -11,10 +11,14 @@ from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 
+import yaml
+
 from analyze_handover_overlap import handovers
 from analyze_integrated_partition import analyze
 from capacity_validation_pipeline import save
 from episode_partition_followup import replace_once
+from experiment_source import freeze_current, record_drift
+from experiment_source import manifest as source_manifest
 from partition_budget import budget_report, validate_deadlines
 from partition_followup import run_prepared, verify_release
 
@@ -26,7 +30,12 @@ ARMS = {
     "episode_static": ("fixed", "episode"),
     "command_static": ("fixed", "command"),
     "command_elastic": ("resident", "command"),
+    "command_shared": ("resident", "command"),
+    "command_lending": ("resident", "command"),
+    "rlinf_request_count": ("resident", "command"),
+    "firepool_quota": ("resident", "command"),
 }
+EXTERNAL_PARTITION_POLICIES = ("rlinf_request_count", "firepool_quota")
 EPISODE_COMMAND_CAP = (
     "max_gpu_commands=args.dedicated_cap,",
     'max_gpu_commands=args.dedicated_cap if args.gpu_reservation == "command" else 0,',
@@ -155,6 +164,8 @@ def prepare(args):
     save(args.output / "budget-preflight.json", preflight)
     runtime = args.output / "frozen"
     shutil.copytree(reference / "source", runtime, ignore=shutil.ignore_patterns("__pycache__", "outputs"))
+    source_audit = freeze_current(args.repo, runtime, args.output)
+    manifest = source_manifest(runtime)
     runner = runtime / "integrated_partition_training.py"
     old_runner = runner.read_text()
     replace_once(
@@ -204,7 +215,8 @@ def prepare(args):
     replace_once(
         runner,
         '"psrl.env_service.default_gpu_memory_mb=16384",',
-        'f"psrl.env_service.default_gpu_memory_mb={args.env_gpu_memory_mb}",',
+        'f"psrl.env_service.default_gpu_memory_mb={args.env_gpu_memory_mb}",\n'
+        '            f"psrl.env_service.gpu_sharing.resident_enabled={args.resident_enabled}",',
     )
     replace_once(
         runner,
@@ -306,6 +318,8 @@ def prepare(args):
     )
     dedicated_cap = min(16, 92160 // args.env_gpu_memory_mb)
     protocol = {
+        "source_commit": source_audit["commit"],
+        "source_audit": "source-input-audit.json",
         "reference_commit": design["commit"],
         "reference_changes": changed,
         "gpu_layout": LAYOUT,
@@ -351,7 +365,8 @@ def prepare(args):
             mode=mode,
             arm_timeout=args.arm_timeout_s,
             total_timeout=args.arm_timeout_s,
-            elastic_partition=mode == "resident",
+            elastic_partition=name in ("command_elastic", "command_lending"),
+            resident_enabled=name != "command_lending",
             gpu_reservation=reservation,
             episode_timeout_s=args.episode_timeout_s,
             gpu_wait_timeout_s=args.gpu_wait_timeout_s,
@@ -359,6 +374,7 @@ def prepare(args):
             container_memory_mb=args.container_memory_mb,
             rollout_memory_utilization=args.rollout_memory_utilization,
         )
+        settings["repo"] = str(args.repo)
         save(
             out / "design.json",
             dict(
@@ -378,6 +394,9 @@ def run_arm(out, mode, expected):
     """Collect observed workload and resource state for one arm."""
     design = json.loads((out / "design.json").read_text())
     settings = design["args"]
+    audit_path = out.parent / "source-input-audit.json"
+    if audit_path.exists():
+        record_drift(audit_path, out / "source-drift.json")
     source = out / "source"
     if not verify_release(source, out, GPU_INDICES):
         raise RuntimeError("All eight target GPUs must be idle before starting an arm.")
@@ -386,7 +405,7 @@ def run_arm(out, mode, expected):
             output=out,
             mode=mode,
             budget_s=settings["arm_timeout"],
-            rollout_replicas=3,
+            rollout_replicas=settings["rollout_replicas"],
             local_python_site=settings["local_python_site"],
         ),
         source,
@@ -412,17 +431,39 @@ def run_arm(out, mode, expected):
             for row in records
         )
         layout_verified = mode != "fixed" or set(result["command_placements"]) <= {
-            f"gpu-{gpu}" for gpu in LAYOUT["dedicated_environment"]
+            f"gpu-{gpu}" for gpu in design["gpu_budget"]["dedicated_environment"]
         }
         benchmark_counts = dict(Counter(row.get("benchmark", "aime2025") for row in records))
         benchmarks_verified = benchmark_counts == design.get("benchmark_trajectories", benchmark_counts)
+        expected_policy = settings.get("partition_decision_policy")
+        policy_verified = True
+        if expected_policy is not None:
+            config_path = out / mode / "hydra/.hydra/config.yaml"
+            policy_verified = False
+            if config_path.is_file():
+                partition = yaml.safe_load(config_path.read_text())["psrl"]["env_service"]["elastic_partition"]
+                policy_verified = (
+                    partition.get("decision_policy") == expected_policy
+                    and partition["enable"] == settings["elastic_partition"]
+                )
+            if policy_verified and settings["elastic_partition"]:
+                with (out / mode / "telemetry.jsonl").open() as telemetry:
+                    policy_verified = any(
+                        snapshot.get("decision_policy") == expected_policy
+                        for line in telemetry
+                        if (snapshot := json.loads(line).get("partition"))
+                    )
+            supervisor["partition_decision_policy"] = expected_policy
+            supervisor["partition_policy_verified"] = policy_verified
         supervisor.update(
             work=work,
             hold_mode_verified=holding_verified,
             placement_verified=layout_verified,
             benchmark_trajectories=benchmark_counts,
             benchmarks_verified=benchmarks_verified,
-            work_verified=work == expected and holding_verified and layout_verified and benchmarks_verified,
+            work_verified=(
+                work == expected and holding_verified and layout_verified and benchmarks_verified and policy_verified
+            ),
         )
         if mode == "resident":
             save(out / "handover.json", handovers(out))
@@ -488,13 +529,19 @@ def save_comparison(output, state):
                 command_placements=result["command_placements"],
             )
             if (arm / "handover.json").exists():
-                transitions = json.loads((arm / "handover.json").read_text())["transitions"]
+                handover = json.loads((arm / "handover.json").read_text())
+                transitions = handover["transitions"]
                 entry["borrow_count"] = sum(row["borrowed"] for row in transitions)
+                if name in EXTERNAL_PARTITION_POLICIES or supervisor.get("partition_decision_policy"):
+                    entry["restore_count"] = len(handover["restorations"])
+            if "partition_decision_policy" in supervisor:
+                entry["partition_decision_policy"] = supervisor["partition_decision_policy"]
+                entry["partition_policy_verified"] = supervisor["partition_policy_verified"]
         metrics[name] = entry
     comparison = {}
     method = metrics.get("command_elastic", {})
     if method.get("complete_workload"):
-        for baseline in ("episode_static", "command_static"):
+        for baseline in ("episode_static", "command_static", *EXTERNAL_PARTITION_POLICIES):
             ref = metrics.get(baseline, {})
             if ref.get("complete_workload"):
                 comparison[baseline] = {
@@ -506,6 +553,9 @@ def save_comparison(output, state):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=lambda value: Path(value).resolve(),
+                        default=Path(__file__).resolve().parents[4],
+                        help="Current working tree supplying application code for a new batch.")
     for key in ("reference", "output", "model", "data", "local-python-site"):
         parser.add_argument(f"--{key}", required=True, type=lambda value: Path(value).resolve())
     parser.add_argument("--env-model", type=lambda value: Path(value).resolve())
@@ -517,7 +567,8 @@ if __name__ == "__main__":
         default=2,
         help="PSRL steps per arm. Use 2 for short or 10 for long.",
     )
-    parser.add_argument("--arms", nargs="+", choices=tuple(ARMS), default=list(ARMS))
+    parser.add_argument("--arms", nargs="+", choices=[name for name in ARMS if name not in EXTERNAL_PARTITION_POLICIES],
+                        default=["episode_static", "command_static", "command_elastic"])
     parser.add_argument("--arm-timeout-s", type=int, default=2100)
     parser.add_argument("--episode-timeout-s", type=int, default=1200)
     parser.add_argument("--gpu-wait-timeout-s", type=int, default=600)

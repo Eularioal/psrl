@@ -111,7 +111,7 @@ class Study:
                 cpu_quota=8,
                 memory_mb=65536,
                 gpu_indices=[self.gpu],
-                gpu_memory_mb=20000,
+                gpu_memory_mb=getattr(self.args, "gpu_pool_mb", 20000),
                 max_containers=2,
                 gpu_reservation=mode,
             )
@@ -136,7 +136,10 @@ class Study:
         artifact.mkdir()
         submitted = time.monotonic()
         handle = await self.clients[mode].acquire(
-            f"{trial}-{role}", EnvDemand(2, 16384, True, 14000, gpu_execution_contract=contract), max_wait_s=240
+            f"{trial}-{role}",
+            EnvDemand(2, getattr(self.args, "host_memory_mb", 16384), True, getattr(self.args, "gpu_demand_mb", 14000),
+                      gpu_execution_contract=contract),
+            max_wait_s=240,
         )
         self.handles.append(handle)
         admitted = time.monotonic()
@@ -165,6 +168,11 @@ class Study:
                 )
             )
         )
+        if getattr(self.args, "container_python_site", None):
+            compose["services"]["main"]["volumes"].append(
+                f"{self.args.container_python_site}:/study-dependencies:ro"
+            )
+            compose["services"]["main"]["environment"]["PYTHONPATH"] = "/study-dependencies:/study"
         (folder / "docker-compose.yaml").write_text(yaml.safe_dump(compose))
         overlay = build_lease_overlay(handle.lease, resolve_driver_libs(read_kernel_driver_version()))
         path = write_overlay(overlay)
@@ -174,7 +182,9 @@ class Study:
             environment_name=f"{self.tag}-{trial}-{role}",
             session_id=uuid.uuid4().hex[:10],
             trial_paths=TrialPaths(folder / "trial"),
-            task_env_config=EnvironmentConfig(docker_image=self.args.image, cpus=2, memory_mb=16384),
+            task_env_config=EnvironmentConfig(
+                docker_image=self.args.image, cpus=2, memory_mb=getattr(self.args, "host_memory_mb", 16384)
+            ),
             extra_docker_compose=[path],
             lease_overlay=overlay,
             gpu_execution=dict(

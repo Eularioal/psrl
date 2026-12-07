@@ -58,6 +58,7 @@ def run(trace):
     parser.add_argument("--steps", type=int, required=True, help="Number of training epochs.")
     parser.add_argument("--learning-rate", type=float, required=True)
     parser.add_argument("--data-root", type=Path, required=True)
+    parser.add_argument("--checkpoint", type=Path, default=Path("/artifact/model.pt"))
     args = parser.parse_args()
 
     trace.phase("torch_import")
@@ -74,7 +75,7 @@ def run(trace):
     result = vision.evaluate(
         args.mode,
         task_root / "public",
-        Path("/artifact/model.pt"),
+        args.checkpoint,
         task_root / "private",
         epochs=args.steps,
         learning_rate=args.learning_rate,

@@ -44,6 +44,17 @@ def runtime_sources():
     }
 
 
+def module_origins_match(origins, expected):
+    """Check physical import locations while allowing aliases of the frozen root."""
+    try:
+        return all(
+            Path(origins[name]).resolve(strict=True).is_relative_to(Path(root).resolve(strict=True))
+            for name, root in expected.items()
+        )
+    except (KeyError, TypeError, OSError, RuntimeError):
+        return False
+
+
 def gpu_layout(rollout_replicas):
     """Partition six physical GPUs while preserving the dedicated first-fit order."""
     if rollout_replicas not in (1, 2, 3):
@@ -195,7 +206,7 @@ def run_arm(args, out, mode):
         if local_site:
             expected["transformers"] = Path(local_site) / "transformers"
         driver_imports = {name: importlib.util.find_spec(name).origin for name in expected}
-        if any(not Path(driver_imports[name]).is_relative_to(root) for name, root in expected.items()):
+        if not module_origins_match(driver_imports, expected):
             raise RuntimeError(f"Driver module paths do not match the frozen launch: {driver_imports!r}.")
         record["driver_module_origins"] = driver_imports
         mark_startup("driver_module_paths_checked")
@@ -286,7 +297,7 @@ def run_arm(args, out, mode):
             .remote(),
             timeout=180,
         )
-        if any(not Path(record["worker_imports"][name]).is_relative_to(root) for name, root in expected.items()):
+        if not module_origins_match(record["worker_imports"], expected):
             raise RuntimeError(f"Worker module paths do not match the frozen launch: {record['worker_imports']!r}.")
         save(arm / "worker-imports.json", record["worker_imports"])
         mark_startup("worker_imports_finished")
@@ -314,6 +325,7 @@ def run_arm(args, out, mode):
                 )
             units.append(unit)
         overrides = [
+            f"hydra.run.dir={arm / 'hydra'}",
             "psrl.rollout_n=2",
             "psrl.agentic_rl.refill_failure_threshold=1",
             f"psrl.staleness_buffer_entries={args.groups}",

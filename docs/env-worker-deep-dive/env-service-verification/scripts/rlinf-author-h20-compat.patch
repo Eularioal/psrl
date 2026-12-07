@@ -1,0 +1,164 @@
+--- a/examples/reasoning/main_grpo.py
++++ b/examples/reasoning/main_grpo.py
+@@ -45,6 +45,18 @@
+ 
+     cluster = Cluster(cluster_cfg=cfg.cluster)
+     component_placement = ModelParallelComponentPlacement(cfg, cluster)
++
++    # Publish the scheduler channels before any rollout worker connects to them.
++    if component_placement._placement_mode == PlacementMode.AUTO:
++        scheduler_placement_strategy = NodePlacementStrategy(node_ranks=[0])
++        scheduler = SchedulerWorker.create_group(cfg, component_placement).launch(
++            cluster=cluster,
++            name="DynamicScheduler",
++            placement_strategy=scheduler_placement_strategy,
++        )
++        scheduler._is_ready().wait()
++    else:
++        scheduler = None
+ 
+     # Rollout group
+     rollout_worker_cls = get_rollout_backend_worker(cfg)
+@@ -122,17 +134,6 @@
+     else:
+         critic_group = None
+ 
+-    # Dynamic Scheduler group
+-    if component_placement._placement_mode == PlacementMode.AUTO:
+-        scheduler_placement_strategy = NodePlacementStrategy(node_ranks=[0])
+-        scheduler = SchedulerWorker.create_group(cfg, component_placement).launch(
+-            cluster=cluster,
+-            name="DynamicScheduler",
+-            placement_strategy=scheduler_placement_strategy,
+-        )
+-    else:
+-        scheduler = None
+-
+     tokenizer = hf_tokenizer(cfg.actor.tokenizer.tokenizer_model)
+     if cfg.data.type == VLM_DATA_TYPE:
+         train_ds, val_ds = create_vlm_datasets(cfg, tokenizer)
+--- a/rlinf/scheduler/hardware/accelerators/nvidia_gpu.py
++++ b/rlinf/scheduler/hardware/accelerators/nvidia_gpu.py
+@@ -346,7 +346,9 @@
+     @staticmethod
+     def get_num_devices():
+         """Get the number of NVIDIA GPU devices on the node."""
+-        return NvidiaGPUAcceleratorManager.get_current_node_num_accelerators()
++        detected = NvidiaGPUAcceleratorManager.get_current_node_num_accelerators()
++        card_budget = os.environ.get("PSRL_RLINF_NODE_GPU_BUDGET")
++        return min(detected, int(card_budget)) if card_budget else detected
+ 
+     @staticmethod
+     def get_accelerator_type():
+--- a/rlinf/hybrid_engines/megatron/megatron_model_manager.py
++++ b/rlinf/hybrid_engines/megatron/megatron_model_manager.py
+@@ -1072,12 +1072,12 @@
+     def _get_pinned_buffer(self, tensor: torch.Tensor) -> torch.Tensor:
+         """
+         Get or create a pinned CPU buffer for the given tensor.
+-        Creates a pinned memory buffer on first call and caches it as `cpu_data` on `tensor`.
++        Caches a CPU buffer as `cpu_data` on `tensor`. Large buffers use pageable memory.
+         Subsequent calls return the cached buffer for efficient DMA transfers.
+         Args:
+             tensor: The GPU tensor to create a pinned buffer for.
+         Returns:
+-            A pinned CPU tensor with the same size, dtype, and layout as the input.
++            A CPU tensor with the same size, dtype, and layout as the input.
+         """
+ 
+         needed_size = tensor.untyped_storage().size()
+@@ -1092,12 +1092,15 @@
+                 return existing
+ 
+         # create new buffer (slightly larger to reuse)
++        pin_memory = needed_size <= 256 * 1024 * 1024
+         new_buffer = torch.empty(
+             tensor.shape,
+             dtype=tensor.dtype,
+-            pin_memory=True,
++            pin_memory=pin_memory,
+             device="cpu",
+         )
++        if not pin_memory:
++            self._logger.info(f"Offload buffer uses pageable CPU memory for {needed_size!r} bytes.")
+ 
+         setattr(tensor, "cpu_data", new_buffer)
+         return new_buffer
+@@ -1125,7 +1128,7 @@
+                     ):
+                         param_size = buffer.param_data.untyped_storage().size()
+                         cpu_data = self._get_pinned_buffer(buffer.param_data)
+-                        cpu_data.copy_(buffer.param_data, non_blocking=True)
++                        cpu_data.copy_(buffer.param_data, non_blocking=cpu_data.is_pinned())
+                         buffer.param_data_size = param_size
+                         buffer.param_data.untyped_storage().resize_(0)
+                         assert (
+@@ -1152,7 +1155,7 @@
+                         and param.data is not None
+                     ):
+                         cpu_data = self._get_pinned_buffer(param.data)
+-                        cpu_data.copy_(param.data, non_blocking=True)
++                        cpu_data.copy_(param.data, non_blocking=cpu_data.is_pinned())
+ 
+                     if (
+                         offload_grad
+@@ -1160,7 +1163,7 @@
+                         and param.grad is not None
+                     ):
+                         cpu_data = self._get_pinned_buffer(param.grad)
+-                        cpu_data.copy_(param.grad, non_blocking=True)
++                        cpu_data.copy_(param.grad, non_blocking=cpu_data.is_pinned())
+ 
+         clear_memory()
+ 
+@@ -1200,7 +1203,8 @@
+                             )
+                             # copy data from cpu to cuda
+                             buffer.param_data.copy_(
+-                                buffer.param_data.cpu_data, non_blocking=True
++                                buffer.param_data.cpu_data,
++                                non_blocking=buffer.param_data.cpu_data.is_pinned(),
+                             )
+ 
+             else:
+@@ -1234,7 +1238,7 @@
+         def offload_tensor_to_cpu(tensor):
+             if tensor is None:
+                 return
+-            tensor.data = tensor.data.to("cpu", non_blocking=True)
++            tensor.data = tensor.data.to("cpu", non_blocking=False)
+ 
+         def offload_group_to_cpu(group):
+             if group is None:
+@@ -1334,7 +1338,7 @@
+                     t = v[k]
+                     if torch.is_tensor(t) and t.is_cuda:
+                         cpu_data = self._get_pinned_buffer(t)
+-                        cpu_data.copy_(t.data, non_blocking=True)
++                        cpu_data.copy_(t.data, non_blocking=cpu_data.is_pinned())
+                         t.storage().resize_(0)
+         clear_memory()
+ 
+@@ -1360,7 +1364,7 @@
+                     t = v[k]
+                     has_cd = hasattr(t, "cpu_data")
+                     if has_cd:
+-                        t.data = t.cpu_data.to(dev, non_blocking=True)
++                        t.data = t.cpu_data.to(dev, non_blocking=t.cpu_data.is_pinned())
+                     elif not t.is_cuda:
+                         t.data = t.to(dev)
+         clear_memory()
+--- a/rlinf/hybrid_engines/vllm/vllm_0_8_5/worker.py
++++ b/rlinf/hybrid_engines/vllm/vllm_0_8_5/worker.py
+@@ -152,6 +152,11 @@
+ 
+         super().compile_or_warm_up_model()
+ 
++    def onload_kv_cudagraph(self) -> None:
++        """Check the combined wake-up performed by legacy weight synchronization."""
++        if self.is_weight_offloaded:
++            raise RuntimeError("Synchronize weights before checking rollout availability.")
++
+     def use_sharded_weights(self) -> None:
+         model = self.model_runner.model
+         for _, param in model.named_parameters():

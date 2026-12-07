@@ -14,7 +14,7 @@ from pathlib import Path
 
 # Load the policy without importing the Ray rollout coordinator.
 _policy_file = Path(find_spec("psrl.workers.gen").origin).parent / "rollout_coordination" / "env_partition.py"
-PartitionPolicy = runpy.run_path(str(_policy_file))["PartitionPolicy"]
+make_partition_policy = runpy.run_path(str(_policy_file))["make_partition_policy"]
 
 TICK_S = 1
 REQUEST_CAP = 16
@@ -63,6 +63,7 @@ class Trajectory:
     lease: int = -1
     setup_s: float = 0
     cleanup_s: float = 0
+    admission_wait_s: int = 0
 
 
 def trace_profiles(directory, dedicated_units=None):
@@ -102,10 +103,11 @@ def cifar_profiles(evidence):
 class Replay:
     """Replay a single batch with ordered requests and physical GPU roles."""
 
-    def __init__(self, scenario, durations, policy, *, session_times=None):
+    def __init__(self, scenario, durations, policy, *, session_times=None, decision_policy="full"):
         self.scenario = scenario
         self.command_mode = policy != "episode_static"
         self.dynamic = policy == "command_elastic"
+        self.resident_sharing = self.dynamic or policy == "command_sharing"
         self.jobs = [Trajectory(row) for row in durations]
         if session_times is not None:
             for job, (setup, cleanup) in zip(self.jobs, session_times, strict=True):
@@ -124,13 +126,15 @@ class Replay:
         self.env_cap = min(scenario.env_concurrency, POOL_MEMORY_GIB // scenario.env_memory_gib)
         spare = POOL_MEMORY_GIB - scenario.model_budget_gib - HEADROOM_GIB
         self.shared_cap = max(0, min(2, spare // scenario.env_memory_gib))
-        self.policy = PartitionPolicy(POLICY)
+        self.policy = make_partition_policy(dict(POLICY, decision_policy=decision_policy))
         self.transition = None
         self.role_events = []
+        self.transition_requests = []
         self.requests = []
         self.env_wait = []
         self.placements = {"dedicated": 0, "borrowed": 0, "shared": 0, "draining_shared": 0}
         self.finished = 0
+        self.last_finished_job = None
 
     def start(self, job, gpu, running):
         record = self.jobs[job]
@@ -152,7 +156,7 @@ class Replay:
                 break
             self.start(self.pending_model.popleft(), gpu, self.model_running)
 
-        if self.dynamic:
+        if self.resident_sharing:
             borrowed = [gpu for gpu in self.model_gpus if self.role[gpu] == "borrowed"]
             shared = [gpu for gpu in self.model_gpus if self.role[gpu] in ("resident", "draining_shared")]
             eligible = (
@@ -180,7 +184,9 @@ class Replay:
             if not self.command_mode:
                 record.lease = gpu
                 self.env_reservations[gpu] += 1
-            self.env_wait.append(now - record.queued_at)
+            wait = now - record.queued_at
+            self.env_wait.append(wait)
+            record.admission_wait_s += wait
             self.placements[kind] += 1
             if not self.command_mode and record.setup_s:
                 heapq.heappush(self.setting_up, (now + math.ceil(record.setup_s), job, gpu))
@@ -193,6 +199,7 @@ class Replay:
         if lease >= 0:
             self.env_reservations[lease] -= 1
         self.finished += 1
+        self.last_finished_job = job
 
     def change_roles(self, now):
         if not self.dynamic:
@@ -216,9 +223,11 @@ class Replay:
             return
         active = [gpu for gpu in self.model_gpus if self.role[gpu] == "resident"]
         borrowed = [gpu for gpu in self.model_gpus if self.role[gpu] == "borrowed"]
-        load = sum(len(self.model_running[gpu]) for gpu in active)
+        loads = tuple(len(self.model_running[gpu]) for gpu in active)
         pressure = bool(self.pending_env or any(self.env_running[gpu] for gpu in active))
-        action = self.policy.observe(now, len(active), len(borrowed), load, len(self.pending_model), pressure)
+        action = self.policy.observe(
+            now, len(active), len(borrowed), sum(loads), len(self.pending_model), pressure, replica_loads=loads
+        )
         if action == "borrow":
             gpu = min(active, key=lambda i: (len(self.model_running[i]), i))
             self.role[gpu] = "draining_shared"
@@ -227,6 +236,8 @@ class Replay:
             gpu = borrowed[0]
             self.role[gpu] = "restoring"
             self.transition = (action, gpu, None)
+        if action is not None:
+            self.transition_requests.append((now, gpu, action))
 
     def progress(self, now):
         while self.cleaning_up and self.cleaning_up[0][0] <= now:

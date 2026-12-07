@@ -145,6 +145,7 @@ def archive_incomplete(arm):
         "container-preflight.json",
         "final-resource-check.json",
         "arm-result.json",
+        "user-stop.json",
         "queue-driver.log",
     ]
     present = [name for name in names if (arm / name).exists()]
@@ -195,6 +196,7 @@ def main(config_path):
     lock.flush()
     save(state_path, state)
     child = None
+    initial_observation_complete = False
     try:
         for case in config["cases"]:
             case_root = root / case
@@ -209,6 +211,10 @@ def main(config_path):
                     state["skipped"].append(f"{case}/{name}")
                     continue
                 state.update(active_case=case, active_arm=name, status="waiting_for_idle")
+                stable_required = (
+                    config["stable_idle_s"] if initial_observation_complete
+                    else config.get("initial_stable_idle_s", config["stable_idle_s"])
+                )
                 stable_since = None
                 next_probe = 0
                 wait_started = time.monotonic()
@@ -232,11 +238,12 @@ def main(config_path):
                             heartbeat_at=now,
                         )
                         save(state_path, state)
-                        if stable_since is not None and now - stable_since >= config["stable_idle_s"]:
+                        if stable_since is not None and now - stable_since >= stable_required:
                             break
                         next_probe = now + config["poll_s"]
                     time.sleep(1)
                 wait_remaining -= time.monotonic() - wait_started
+                initial_observation_complete = True
                 verify_source(arm)
                 archive_incomplete(arm)
                 state.update(status="preparing", heartbeat_at=time.time())
