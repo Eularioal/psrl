@@ -1,0 +1,103 @@
+--- native-input/rlinf_science_rollout.py
++++ reconstruction/rlinf_science_rollout.py
+@@ -143,3 +143,6 @@
+                    "migration_boundaries": state.migrations, "finished_at": time.time()}
+             (path / f"{state.task['id']}.json").write_text(json.dumps(row, indent=2) + "\n")
+         return result
++
++from native_dynarl_runtime import instrument_rollout
++instrument_rollout(ScienceVLLMWorker)
+--- native-input/run_rlinf_science_dynamic.py
++++ reconstruction/run_rlinf_science_dynamic.py
+@@ -109,6 +109,8 @@
+     try:
+         context = ray.init(address="local", _node_ip_address=settings["node_ip"], _temp_dir=ray_dir,
+                            num_gpus=4, num_cpus=32, include_dashboard=False)
++        from native_owned_cleanup import restore_cleanup_signal
++        restore_cleanup_signal()
+         nodes = [n["NodeManagerAddress"] for n in ray.nodes() if n["Alive"]]
+         if nodes != [settings["node_ip"]]:
+             raise RuntimeError(f"Unexpected training Ray nodes {nodes!r}.")
+@@ -174,13 +176,8 @@
+             tool_log.close()
+         if model_log:
+             model_log.close()
+-        ids = []
+-        for label in ("external.rlinf.study", "external.psrl.study"):
+-            ids += subprocess.check_output(
+-                ["docker", "ps", "-aq", "--filter", f"label={label}={settings['tag']}"], text=True, timeout=10,
+-            ).split()
+-        if ids:
+-            subprocess.run(["docker", "rm", "-f", *ids], timeout=30, check=True, capture_output=True)
++        from native_owned_cleanup import cleanup_owned
++        status["container_cleanup"] = cleanup_owned(settings["tag"])
+         ray.shutdown()
+         final = None
+         for _ in range(30):
+@@ -193,7 +190,7 @@
+             time.sleep(1)
+         write(arm / "gpu-release.json", final)
+         status.update(finished_at=time.time(), physical_release=final["idle"])
+-        if status["status"] == "completed_workload" and final["idle"]:
++        if status["status"] == "completed_workload" and final["idle"] and status["container_cleanup"]["complete"]:
+             status["status"] = "complete"
+         write(status_file, status)
+     if status["status"] != "complete":
+--- native-input/audit_science_common_backend.py
++++ reconstruction/audit_science_common_backend.py
+@@ -41,7 +41,7 @@
+         row["first_policy_step_end_to_cleanup_s"] = status["finished_at"] - first_step
+         row["last_policy_step_end_to_cleanup_s"] = status["finished_at"] - last_step
+         row["tool_request_timestamp_origin"] = (
+-            "Client submission" if name == "rlinf_dynamic" else "Env service after lazy dependency setup"
++            "Client submission" if name in ("rlinf_dynamic", "rlinf_static", "dynarl_native") else "Env service after lazy dependency setup"
+         )
+         row["group_entry_to_first_tool_request_s"] = min(requested) - status["started_at"]
+         row["first_tool_request_to_cleanup_s"] = status["finished_at"] - min(requested)
+@@ -50,7 +50,7 @@
+         row["actual_gpu_commands"] = dict(Counter(
+             c["admission"]["unit_id"] for c in commands
+         ))
+-        if name != "rlinf_dynamic":
++        if name not in ("rlinf_dynamic", "rlinf_static", "dynarl_native"):
+             pool = json.loads((path / "pool-events.json").read_text())
+             row["containers_created"] = sum(e["event"] == "create" for e in pool["events"])
+             finished = [e["task"] for e in pool["events"] if e["event"] == "trajectory_finished"]
+@@ -85,7 +85,7 @@
+         else:
+             assignments = json.loads((path / "rlinf-tool-workers.json").read_text())["assignments"]
+             row["containers_created"] = len(assignments)
+-    result = {"status": "incomplete", "arms": arms, "scheduler_unchanged": True,
++    result = {"status": "incomplete", "arms": arms, "scheduler_unchanged": protocol["scheduler_unchanged"],
+               "scope": "Complete Env execution and scheduling versus full native RLinf on shared Megatron assets. "
+                        "The experiment uses a native engine bridge rather than production SMG and NIXL.",
+               "timing": "Arm entry through physical cleanup. Common daemon preparation excluded. "
+@@ -93,7 +93,9 @@
+                         "First tool timestamps have different collection sites and are diagnostic only.",
+               "repetitions": 1, "steps": protocol["steps"], "expected": protocol["expected"],
+               "comparison_conditions": protocol.get("comparison_conditions", {})}
+-    if all(row["status"] == "complete" for row in arms.values()):
++    if protocol.get("calibration") and all(row["status"] == "complete" for row in arms.values()):
++        result["status"] = "complete"
++    if "env_full" in arms and all(row["status"] == "complete" for row in arms.values()):
+         complete = arms["env_full"]["group_entry_to_cleanup_s"]
+         result.update(status="complete", env_full_vs={
+             name: {"saved_s": row["group_entry_to_cleanup_s"] - complete,
+--- native-input/rlinf-author/rlinf/workers/megatron_worker.py
++++ reconstruction/rlinf-author/rlinf/workers/megatron_worker.py
+@@ -1627,3 +1627,6 @@
+         )
+         values = broadcast_tensor_within_pp(torch.cat(rows) if rows else None)
+         return list(values.cpu().split(lengths.cpu().tolist()))
++
++from native_dynarl_runtime import instrument_compute
++instrument_compute(MegatronWorker)
+--- native-input/rlinf-author/rlinf/scheduler/dynamic_scheduler/manager.py
++++ reconstruction/rlinf-author/rlinf/scheduler/dynamic_scheduler/manager.py
+@@ -1072,3 +1072,6 @@
+                     await self._wait_for_finish()
+                 case _:
+                     raise ValueError(f"Unknown scheduler action: {request.action}")
++
++from native_dynarl_runtime import install_manager
++install_manager(globals())

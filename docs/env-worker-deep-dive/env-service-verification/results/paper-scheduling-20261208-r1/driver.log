@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/paper-scheduling-20261208-r1/source/probe_paper_priority.py", line 76, in <module>
+    asyncio.run(probe(parser.parse_args()))
+  File "/usr/lib64/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/paper-scheduling-20261208-r1/source/probe_paper_priority.py", line 21, in probe
+    engine = AsyncLLM.from_engine_args(AsyncEngineArgs(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/psrl-native-baselines-20261204/native311/lib64/python3.11/site-packages/vllm/v1/engine/async_llm.py", line 171, in from_engine_args
+    vllm_config = engine_args.create_engine_config(usage_context)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/psrl-native-baselines-20261204/native311/lib64/python3.11/site-packages/vllm/engine/arg_utils.py", line 1108, in create_engine_config
+    if try_v1 and self._is_v1_supported_oracle(model_config):
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/psrl-native-baselines-20261204/native311/lib64/python3.11/site-packages/vllm/engine/arg_utils.py", line 1352, in _is_v1_supported_oracle
+    and current_platform.get_device_capability()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/psrl-native-baselines-20261204/native311/lib64/python3.11/site-packages/vllm/platforms/cuda.py", line 61, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/psrl-native-baselines-20261204/native311/lib64/python3.11/site-packages/vllm/platforms/cuda.py", line 328, in get_device_capability
+    physical_device_id = device_id_to_physical_device_id(device_id)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/psrl-native-baselines-20261204/native311/lib64/python3.11/site-packages/vllm/platforms/cuda.py", line 50, in device_id_to_physical_device_id
+    return int(physical_device_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'GPU-0cf07dbb-f390-b5fa-a73d-55220ef7390d'

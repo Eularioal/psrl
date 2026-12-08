@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "started_at": 1796728271.2618682,
+  "pid": 2898472,
+  "completed": [
+    "rlinf_dynamic"
+  ],
+  "active_arm": "rlinf_dynamic",
+  "finished_at": 1796728944.95261
+}

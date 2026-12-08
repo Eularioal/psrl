@@ -1,0 +1,8 @@
+0, GPU-0cf07dbb-f390-b5fa-a73d-55220ef7390d, 0 MiB, 0 %
+1, GPU-c4e14036-ef7a-fd66-cff2-ffa0909a1baf, 0 MiB, 0 %
+2, GPU-6b7d7285-620b-3d4d-ca8d-ca0eb8b81821, 0 MiB, 0 %
+3, GPU-ad9c9c26-7433-51f1-ee2c-dcb3b92c91ec, 0 MiB, 0 %
+4, GPU-bef68a24-ec97-3643-00d2-c2a34165941c, 0 MiB, 0 %
+5, GPU-e11e1295-715d-815f-521e-1f0324c77620, 0 MiB, 0 %
+6, GPU-37bc34e4-5716-0726-dcb5-1760e5799ecb, 0 MiB, 0 %
+7, GPU-658ce9b5-ec0a-c277-f033-5426aafd0f11, 0 MiB, 0 %

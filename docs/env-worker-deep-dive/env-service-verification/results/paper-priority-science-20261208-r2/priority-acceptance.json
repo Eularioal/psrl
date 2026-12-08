@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "scope": "Science Algorithm 2 integration acceptance, not full DynaRL performance comparison",
+  "steps": 2,
+  "trajectories": 192,
+  "commands": 384,
+  "logical_model_requests": 576,
+  "optimizer_updates": 8,
+  "migrated_trajectories": 31,
+  "migration_boundaries": 31,
+  "queue_trace_records": 2147,
+  "completed_tool_counts": [
+    0,
+    1,
+    2
+  ],
+  "matched_cache_observed": true,
+  "full_job_s": 660.9499926567078,
+  "physical_release": true,
+  "source_unchanged": true
+}

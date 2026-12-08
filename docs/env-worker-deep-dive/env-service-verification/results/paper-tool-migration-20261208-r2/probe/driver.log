@@ -1,0 +1,63 @@
+{
+  "prepared_at": 1796729478.2579994,
+  "same_image": true,
+  "socket": "unix:///tmp/psrl-vision-docker-20261129/docker.sock"
+}
+2026-12-08 19:31:19,868	WARNING authentication_token_setup.py:88 -- Token authentication is enabled for this Ray cluster. Set RAY_AUTH_MODE=disabled to opt out. For more information, see https://docs.ray.io/en/latest/ray-security/token-auth.html
+2026-12-08 19:31:23,342	INFO worker.py:2038 -- Started a local Ray instance.
+[INFO 19:31:26 RLinf] RLinf Ray code sync is enabled (py_modules=('/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/paper-tool-migration-20261208-r2/source/rlinf-author/rlinf',)); workers receive only the rlinf package from the launch node. Disable with RLINF_CODE_WORKING_DIR=0.
+2026-12-08 19:31:26,302	INFO worker.py:1691 -- Using address 29.162.247.148:44863 set in the environment variable RAY_ADDRESS
+2026-12-08 19:31:26,308	INFO worker.py:1841 -- Connecting to existing Ray cluster at address: 29.162.247.148:44863...
+2026-12-08 19:31:26,325	INFO worker.py:2038 -- Connected to Ray cluster.
+2026-12-08 19:31:28,951	INFO packaging.py:785 -- Creating a file package for local module '/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/paper-tool-migration-20261208-r2/source/rlinf-author/rlinf'.
+2026-12-08 19:31:30,754	INFO packaging.py:456 -- Pushing file package 'gcs://_ray_pkg_924cfaa7f39b9497.zip' (10.89MiB) to Ray cluster...
+2026-12-08 19:31:30,781	INFO packaging.py:469 -- Successfully pushed file package 'gcs://_ray_pkg_924cfaa7f39b9497.zip'.
+[INFO 19:31:33 RLinf] RLinf is running on a cluster with 1 node and 8 accelerators. The nodes' details are: 
+node_labels: []
+node_rank: 0
+ray_id: 815d4e3a0c26a81a0c39e3ddccfe7839f494766b53e181b1e77de99e
+node_ip: 29.162.247.148
+num_cpus: 16
+python_interpreter_path: /tmp/psrl-native-baselines-20261204/native311/bin/python
+hardware_resources:
+- type: Accelerator
+  infos:
+  - type: Accelerator
+    model: NV_GPU:H20
+  - type: Accelerator
+    model: NV_GPU:H20
+  - type: Accelerator
+    model: NV_GPU:H20
+  - type: Accelerator
+    model: NV_GPU:H20
+  - type: Accelerator
+    model: NV_GPU:H20
+  - type: Accelerator
+    model: NV_GPU:H20
+  - type: Accelerator
+    model: NV_GPU:H20
+  - type: Accelerator
+    model: NV_GPU:H20
+profiler_backends:
+- nsight
+
+Node groups' details are: 
+label: cluster
+nodes: '0'
+hardware_type: Accelerator
+ignore_hardware: false
+env_configs: null
+
+label: node
+nodes: '0'
+hardware_type: null
+ignore_hardware: true
+env_configs: null
+
+[INFO 19:31:33 FlexiblePlacementStrategy] 
+[INFO 19:31:33 FlexiblePlacementStrategy] Using flexible placement with hardware ranks: [[4], [4]], node groups: ['cluster'].
+[INFO 19:31:33 FlexiblePlacementStrategy] Generated 2 placements: [Placement(rank=0, cluster_node_rank=0, placement_node_rank=0, local_accelerator_rank=4, accelerator_type='NV_GPU', local_rank=0, local_world_size=2, visible_accelerators=['4'], isolate_accelerator=True, local_hardware_ranks=[4], node_group_label='cluster'), Placement(rank=1, cluster_node_rank=0, placement_node_rank=0, local_accelerator_rank=4, accelerator_type='NV_GPU', local_rank=1, local_world_size=2, visible_accelerators=['4'], isolate_accelerator=True, local_hardware_ranks=[4], node_group_label='cluster')].
+[INFO 19:31:46 FlexiblePlacementStrategy] 
+[INFO 19:31:46 FlexiblePlacementStrategy] Using flexible placement with hardware ranks: [[5], [6]], node groups: ['cluster'].
+[INFO 19:31:46 FlexiblePlacementStrategy] Generated 2 placements: [Placement(rank=0, cluster_node_rank=0, placement_node_rank=0, local_accelerator_rank=5, accelerator_type='NV_GPU', local_rank=0, local_world_size=2, visible_accelerators=['5'], isolate_accelerator=True, local_hardware_ranks=[5], node_group_label='cluster'), Placement(rank=1, cluster_node_rank=0, placement_node_rank=0, local_accelerator_rank=6, accelerator_type='NV_GPU', local_rank=1, local_world_size=2, visible_accelerators=['6'], isolate_accelerator=True, local_hardware_ranks=[6], node_group_label='cluster')].
+0

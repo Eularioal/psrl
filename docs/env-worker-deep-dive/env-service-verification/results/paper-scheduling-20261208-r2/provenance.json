@@ -1,0 +1,16 @@
+{
+  "head": "683d38ebf2bd9c924e3fb9c1a8d99263069265f7",
+  "source_manifest": {
+    "paper_schedule_execution.py": "4dbbf98cb439ef1fa97e37dff26358c6dfcf1f5dff7608164119617d91eaa6f7",
+    "probe_paper_priority.py": "f7a33e3ea88e3f387f80d15f50f379ff4225d2ced4a873b847c842e86e897771",
+    "paper_request_context.py": "bf65a59ee6f63fcd18c3b70824a887cadfb2a211a52e812a1a41a5e1f89dc47e",
+    "native_dynarl_policy.py": "be15319103fb07a77aea01ed645c173ba485d5b9147f1b0cc0b98ade11d9d016",
+    "paper_vllm_priority.py": "9f04c91843265ecf202475d989a85f69940edc6da4765001ccc8e3425f288775",
+    "paper_rlinf_scheduler.py": "14f48109bfec5f0be7c0da673aea2f6384d0bad7f3362a09a1999bd36958ef14",
+    "paper_dynarl_scheduler.py": "caf022b809b32c0a0eee28680b35167638f1882eb70c66e0613cfa4f08946596"
+  },
+  "scope": "One GPU engine acceptance. No performance comparison or policy training.",
+  "gpu_uuid": "GPU-0cf07dbb-f390-b5fa-a73d-55220ef7390d",
+  "budget_s": 420,
+  "change_from_previous": "Resolve the requested UUID to its verified current index before importing pinned vLLM. The previous attempt failed before CUDA initialization."
+}

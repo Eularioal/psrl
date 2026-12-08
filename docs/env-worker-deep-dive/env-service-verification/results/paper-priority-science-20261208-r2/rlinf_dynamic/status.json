@@ -1,0 +1,22 @@
+{
+  "arm": "rlinf_dynamic",
+  "started_at": 1796728274.3940952,
+  "status": "complete",
+  "pid": 2898472,
+  "child_pid": 2901492,
+  "tools_pid": 2901491,
+  "ray_address": "29.162.247.148:44941",
+  "heartbeat_at": 1796728920.3456755,
+  "exit_code": 0,
+  "trajectories": 192,
+  "commands": 384,
+  "model_requests": 576,
+  "steps": 2,
+  "optimizer_updates": 8,
+  "container_cleanup": {
+    "complete": true,
+    "attempts": []
+  },
+  "finished_at": 1796728935.3440878,
+  "physical_release": true
+}

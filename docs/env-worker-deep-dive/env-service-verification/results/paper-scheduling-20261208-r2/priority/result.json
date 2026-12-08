@@ -1,0 +1,50 @@
+{
+  "status": "pass",
+  "mechanism": "request_priority_and_engine_prefix_match",
+  "kind": "real_gpu",
+  "started_at": 1796727557.07809,
+  "finished_at": 1796727575.1191592,
+  "outputs": {
+    "dynarl/0/warmup": {
+      "tokens": 1,
+      "finished_at": 1796727571.4331527
+    },
+    "dynarl/0/blocker": {
+      "tokens": 256,
+      "finished_at": 1796727573.7394664
+    },
+    "dynarl/2/late-warm": {
+      "tokens": 8,
+      "finished_at": 1796727573.8122408
+    },
+    "dynarl/2/late-cold": {
+      "tokens": 8,
+      "finished_at": 1796727573.8862598
+    },
+    "dynarl/0/early-warm": {
+      "tokens": 8,
+      "finished_at": 1796727573.9489484
+    }
+  },
+  "queue": [
+    {
+      "id": "dynarl/2/late-warm",
+      "completed_tools": 2,
+      "matched_tokens": 240
+    },
+    {
+      "id": "dynarl/2/late-cold",
+      "completed_tools": 2,
+      "matched_tokens": 0
+    },
+    {
+      "id": "dynarl/0/early-warm",
+      "completed_tools": 0,
+      "matched_tokens": 240
+    }
+  ],
+  "vllm_version": "0.8.5",
+  "model": "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/rlinf-original-dynamic-20261207/model",
+  "scheduler_sha256": "9f04c91843265ecf202475d989a85f69940edc6da4765001ccc8e3425f288775",
+  "scope": "One engine, four measured requests and one warmup, zero training steps."
+}

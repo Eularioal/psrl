@@ -1,0 +1,5 @@
+{
+  "first_failure": "Preparation without repository PYTHONPATH imported the shared PSRL checkout. Fixed shell import path before rerunning. No GPU work.",
+  "second_failure": "24 groups do not provide actor DP=4 in the author legality helper. This acceptance uses the previously verified 48-group configuration. No GPU work.",
+  "scope": "Single native Science acceptance with Algorithm 2. No performance comparison."
+}

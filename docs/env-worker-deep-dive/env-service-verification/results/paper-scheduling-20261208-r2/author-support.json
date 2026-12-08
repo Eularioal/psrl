@@ -1,0 +1,39 @@
+{
+  "fixed": {
+    "commit": "0488c53be432f76233f83d6429bd4bd65a732138",
+    "manager_sha256": "ff81b35cb58c4b45cff8cd173842bfa943740b3286891d8d6abe91105d705af0",
+    "methods": {
+      "create_component_manager": {
+        "line": 940,
+        "sha256": "e0dad0efa0036477318bbccf4c7426991ce266d40db8521db08ee42435253209",
+        "source": "def create_component_manager(\n    component_role: str, component_manager_kwargs\n) -> ComponentManager:\n    \"\"\"Create component manager.\"\"\"\n    if component_role == \"rollout\":\n        return RolloutManager(**component_manager_kwargs)\n    elif component_role == \"actor\":\n        return ActorManager(**component_manager_kwargs)\n    elif component_role == \"inference\":\n        return InferenceManager(**component_manager_kwargs)\n    raise ValueError(f\"can't find ComponentManager subclass for {component_role}\")"
+      },
+      "migrate_policy": {
+        "line": 630,
+        "sha256": "1829e1c22e7cb2abef486695aadf98ab1f1cb5af3ba1fb8159adf59987fa1671",
+        "source": "def migrate_policy(self, train_iter: int) -> int:\n        \"\"\"Return the max number of rollout instances could migrate out.\n\n        Args:\n            train_iter (int): current train iter.\n\n        Returns:\n            int: the max number of rollout instances could migrate out\n        \"\"\"\n        if self.current_instance_num <= 1:\n            return 0\n\n        min_instance_num_needed = math.ceil(\n            self.running_tasks / self.max_running_requests\n        )\n\n        released_instance_num_max = max(\n            0, self.current_instance_num - min_instance_num_needed\n        )\n        released_instance_num_needed = self.find_release_instance_num_needed(\n            released_instance_num_max\n        )\n        self._logger.info(\n            f\"[Release-Info] rollout migrate info: released_instance_num_max={released_instance_num_max}, released_instance_num_needed={released_instance_num_needed}\"\n        )\n        return released_instance_num_needed"
+      }
+    }
+  },
+  "dev_dynarl": {
+    "commit": "1b4bd69a0dfe0329c841a47c6bdb47d7dc033215",
+    "manager_sha256": "81f105b29d1486f9aa990910ac3ac76165548f87e640faa226c97165042bd77a",
+    "methods": {
+      "create_component_manager": {
+        "line": 1072,
+        "sha256": "e0dad0efa0036477318bbccf4c7426991ce266d40db8521db08ee42435253209",
+        "source": "def create_component_manager(\n    component_role: str, component_manager_kwargs\n) -> ComponentManager:\n    \"\"\"Create component manager.\"\"\"\n    if component_role == \"rollout\":\n        return RolloutManager(**component_manager_kwargs)\n    elif component_role == \"actor\":\n        return ActorManager(**component_manager_kwargs)\n    elif component_role == \"inference\":\n        return InferenceManager(**component_manager_kwargs)\n    raise ValueError(f\"can't find ComponentManager subclass for {component_role}\")"
+      },
+      "migrate_policy": {
+        "line": 757,
+        "sha256": "1829e1c22e7cb2abef486695aadf98ab1f1cb5af3ba1fb8159adf59987fa1671",
+        "source": "def migrate_policy(self, train_iter: int) -> int:\n        \"\"\"Return the max number of rollout instances could migrate out.\n\n        Args:\n            train_iter (int): current train iter.\n\n        Returns:\n            int: the max number of rollout instances could migrate out\n        \"\"\"\n        if self.current_instance_num <= 1:\n            return 0\n\n        min_instance_num_needed = math.ceil(\n            self.running_tasks / self.max_running_requests\n        )\n\n        released_instance_num_max = max(\n            0, self.current_instance_num - min_instance_num_needed\n        )\n        released_instance_num_needed = self.find_release_instance_num_needed(\n            released_instance_num_max\n        )\n        self._logger.info(\n            f\"[Release-Info] rollout migrate info: released_instance_num_max={released_instance_num_max}, released_instance_num_needed={released_instance_num_needed}\"\n        )\n        return released_instance_num_needed"
+      }
+    }
+  },
+  "assessment": {
+    "checked": "Pinned release and dev/dynarl manager dispatch plus rollout engine scheduling sources.",
+    "observed": "Both inspected migration policies use remaining request counts. Component-manager factory has rollout, actor and inference only.",
+    "not_claimed": "This does not establish that no other author branch or unreleased implementation exists."
+  }
+}

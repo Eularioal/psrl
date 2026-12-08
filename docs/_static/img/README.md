@@ -59,3 +59,7 @@
 - `science-warm-overlap.png/.svg`：模型准备与 CPU 容器预热的同起点教学时间线，由 [plot_science_warm_overlap.py](../../env-worker-deep-dive/env-service-verification/scripts/plot_science_warm_overlap.py) 生成，假设数字与当前实现状态在图内说明。
 
 `native-dynarl-boundary.png`／`.svg` 解释原生模型分卡和跨轨迹容器复用的独立边界，属于教学示意。由 [plot_native_dynarl_boundary.py](../../env-worker-deep-dive/env-service-verification/scripts/plot_native_dynarl_boundary.py) 生成，主文档为[原生 DynaRL 接入口径](../../env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。已按 800 像素显示宽度检查文字与资源布局。
+
+`paper-baseline-acceptance.png`／`.svg`：上半图为五卡工具瓶颈的教学分配，下半图为 DynaRL Algorithm 2 在单卡 vLLM 中的真实等待队列与缓存命中。生成脚本 [plot_paper_baseline_acceptance.py](../../env-worker-deep-dive/env-service-verification/scripts/plot_paper_baseline_acceptance.py)，数据与实现边界见[论文基线主文档](../../env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。
+
+`paper-native-tool-migration.png`／`.svg`：原生工具跨卡实测的设备和状态布局，固定两个容器槽位，GPU 4 训练后在 GPU 5 评分，共享 checkpoint 哈希一致。由 [plot_paper_baseline_acceptance.py](../../env-worker-deep-dive/env-service-verification/scripts/plot_paper_baseline_acceptance.py) 生成；证据与联合接线边界见[论文基线主文档](../../env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。

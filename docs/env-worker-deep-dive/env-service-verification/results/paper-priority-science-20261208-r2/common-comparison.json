@@ -1,0 +1,136 @@
+{
+  "status": "complete",
+  "arms": {
+    "rlinf_dynamic": {
+      "status": "complete",
+      "steps": 2,
+      "optimizer_updates": 8,
+      "trajectories": 192,
+      "gpu_commands": 384,
+      "logical_model_requests": 576,
+      "group_entry_to_cleanup_s": 660.9499926567078,
+      "group_entry_to_first_tool_request_s": 140.87724351882935,
+      "first_to_last_policy_step_end_s": 261.8695731163025,
+      "command_wait_mean_s": 86.68068405178686,
+      "command_compute_mean_s": 1.3947499369772534,
+      "command_preparation_mean_s": 6.94885868889772,
+      "command_wall_mean_s": 8.354160837691476,
+      "initialized_rollout_engines": [
+        "1",
+        "2",
+        "0"
+      ],
+      "model_tokens": 53580,
+      "score_mean": 0.14814652738959522,
+      "migrated_trajectories": 31,
+      "migration_boundaries": 31,
+      "actor_world_sizes": [
+        1,
+        3,
+        4,
+        1,
+        2,
+        1
+      ],
+      "grad_norm_range": [
+        0.32575983301839734,
+        1.1143464463577164
+      ],
+      "physical_release": true,
+      "tool_request_to_gpu_admission_mean_s": 86.68068405178686,
+      "entry_to_first_policy_step_end_s": 384.62345910072327,
+      "first_policy_step_end_to_cleanup_s": 276.3265335559845,
+      "last_policy_step_end_to_cleanup_s": 14.456960439682007,
+      "tool_request_timestamp_origin": "Client submission",
+      "first_tool_request_to_cleanup_s": 520.0727491378784,
+      "unique_containers_used": null,
+      "actual_gpu_commands": {
+        "gpu-7": 94,
+        "gpu-6": 98,
+        "gpu-5": 98,
+        "gpu-4": 94
+      },
+      "containers_created": 8
+    }
+  },
+  "scheduler_unchanged": false,
+  "scope": "Complete Env execution and scheduling versus full native RLinf on shared Megatron assets. The experiment uses a native engine bridge rather than production SMG and NIXL.",
+  "timing": "Arm entry through physical cleanup. Common daemon preparation excluded. Comparable phase split uses the identical first policy step audit callback. First tool timestamps have different collection sites and are diagnostic only.",
+  "repetitions": 1,
+  "steps": 2,
+  "expected": {
+    "trajectories": 192,
+    "commands": 384,
+    "logical_model_requests": 576
+  },
+  "comparison_conditions": {
+    "common": {
+      "model": "DeepSeek-R1-Distill-Qwen-1.5B",
+      "precision": "float16",
+      "benchmarks": [
+        "imageClassificationCifar10",
+        "imageCaptioningCOCO"
+      ],
+      "tool_epochs": 32,
+      "gpu_model": "H20",
+      "gpu_count": 8,
+      "dedicated_gpu_slots": 2,
+      "container_cpus": 2,
+      "container_memory_mib": 8192,
+      "max_sequence_tokens": 1024,
+      "max_tokens_per_model_request": 96,
+      "generation_max_running_per_replica": 8,
+      "mps": false,
+      "training_backend": "Author Megatron 0.11 and vLLM 0.8.5",
+      "timing": "Arm entry through physical cleanup. Common Docker daemon preparation excluded."
+    },
+    "episode_static": {
+      "gpu_holding": "trajectory",
+      "container_lifecycle": "one per trajectory",
+      "max_containers": 8,
+      "formal_env_cleanup": true,
+      "shared_gpu": false,
+      "whole_gpu_borrow": false,
+      "native_dynamic_policy": false
+    },
+    "command_static": {
+      "gpu_holding": "command",
+      "container_lifecycle": "reset and reuse",
+      "max_containers": 16,
+      "formal_env_cleanup": true,
+      "shared_gpu": false,
+      "whole_gpu_borrow": false,
+      "native_dynamic_policy": false
+    },
+    "env_full": {
+      "gpu_holding": "command",
+      "container_lifecycle": "reset and reuse",
+      "max_containers": 16,
+      "formal_env_cleanup": true,
+      "shared_gpu": true,
+      "whole_gpu_borrow": true,
+      "native_dynamic_policy": false
+    },
+    "rlinf_dynamic": {
+      "gpu_holding": "fixed tool worker",
+      "container_lifecycle": "resident per worker",
+      "max_containers": 8,
+      "formal_env_cleanup": false,
+      "shared_gpu": false,
+      "whole_gpu_borrow": false,
+      "native_dynamic_policy": true
+    },
+    "interpretation": "Command versus full isolates sharing and borrowing with the same container pool. Episode versus Command combines GPU holding granularity and cross-trajectory reuse. Native dynamic preserves author request migration and actor resizing. Container count and host resource caps are method differences, recorded explicitly.",
+    "optimization_scope": "Container reuse retained. New warmup, CPU prepared execution and Env generation migration disabled. Native RLinf generation migration and actor resizing retained.",
+    "dynarl_native": {
+      "gpu_holding": "fixed tool worker",
+      "container_lifecycle": "resident per worker",
+      "max_containers": 8,
+      "formal_env_cleanup": false,
+      "shared_gpu": false,
+      "whole_gpu_borrow": false,
+      "native_dynamic_policy": true,
+      "decision": "Paper Algorithm 1 reconstruction with calibrated throughput and sustained KV utilization"
+    }
+  }
+}

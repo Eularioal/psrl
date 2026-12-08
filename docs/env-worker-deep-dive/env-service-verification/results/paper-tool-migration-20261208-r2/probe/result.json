@@ -1,0 +1,212 @@
+{
+  "status": "pass",
+  "started_at": 1796729485.9765627,
+  "train": {
+    "result": {
+      "cuda": 1,
+      "optimizer_updates": 8,
+      "checkpoint_bytes": 24509,
+      "cuda_readback": 528,
+      "timing_schema": 2,
+      "task_wall_s": 6.818100333097391,
+      "phases": [
+        {
+          "phase": "arguments",
+          "started_s": 8.167908526957035e-05,
+          "status": "complete",
+          "finished_s": 0.0006220981013029814,
+          "elapsed_s": 0.000540419016033411
+        },
+        {
+          "phase": "torch_import",
+          "started_s": 0.0006439570570364594,
+          "status": "complete",
+          "finished_s": 3.5179303920594975,
+          "elapsed_s": 3.517286435002461
+        },
+        {
+          "phase": "module_import",
+          "started_s": 3.51797773106955,
+          "status": "complete",
+          "finished_s": 3.523115646094084,
+          "elapsed_s": 0.005137915024533868
+        },
+        {
+          "phase": "cuda_probe",
+          "started_s": 3.5231395860901102,
+          "status": "complete",
+          "finished_s": 3.917496721027419,
+          "elapsed_s": 0.39435713493730873
+        },
+        {
+          "phase": "dependency_import",
+          "started_s": 3.917549730045721,
+          "status": "complete",
+          "finished_s": 3.9257332830457017,
+          "elapsed_s": 0.008183552999980748
+        },
+        {
+          "phase": "data_read",
+          "started_s": 3.925754392053932,
+          "status": "complete",
+          "finished_s": 3.936453873058781,
+          "elapsed_s": 0.010699481004849076
+        },
+        {
+          "phase": "model_setup",
+          "started_s": 3.9364769430831075,
+          "status": "complete",
+          "finished_s": 3.941643867059611,
+          "elapsed_s": 0.005166923976503313
+        },
+        {
+          "phase": "train_prepare",
+          "started_s": 3.94166713708546,
+          "status": "complete",
+          "finished_s": 6.445254147052765,
+          "elapsed_s": 2.5035870099673048
+        },
+        {
+          "phase": "train_compute",
+          "started_s": 6.445294196018949,
+          "status": "complete",
+          "finished_s": 6.804721707012504,
+          "elapsed_s": 0.3594275109935552
+        },
+        {
+          "phase": "checkpoint_save",
+          "started_s": 6.804771856055595,
+          "status": "complete",
+          "finished_s": 6.817440557060763,
+          "elapsed_s": 0.01266870100516826
+        }
+      ],
+      "preparation_s": 6.445294196018949,
+      "compute_s": 0.3594275109935552,
+      "prepared_monotonic_s": 983324.858890201,
+      "finished_monotonic_s": 983325.218317712,
+      "peak_mb": 69.91015625,
+      "updates": 8
+    },
+    "gpu_uuid": "GPU-bef68a24-ec97-3643-00d2-c2a34165941c",
+    "started_at": 1796729497.7142582,
+    "finished_at": 1796729505.6722662,
+    "task_id": "6036ebc503444480aba46b668bfd058e",
+    "mode": "train"
+  },
+  "verify": {
+    "result": {
+      "reward": 0.125,
+      "accuracy": 0.125,
+      "eval_valid": 1,
+      "local_evaluation": 1,
+      "cuda": 1,
+      "test_rows": 16,
+      "checkpoint_bytes": 24509,
+      "cuda_readback": 528,
+      "timing_schema": 2,
+      "task_wall_s": 4.640953928930685,
+      "phases": [
+        {
+          "phase": "arguments",
+          "started_s": 7.737800478935242e-05,
+          "status": "complete",
+          "finished_s": 0.0006161669734865427,
+          "elapsed_s": 0.0005387889686971903
+        },
+        {
+          "phase": "torch_import",
+          "started_s": 0.0006387269822880626,
+          "status": "complete",
+          "finished_s": 3.8954035429051146,
+          "elapsed_s": 3.8947648159228265
+        },
+        {
+          "phase": "module_import",
+          "started_s": 3.895459891995415,
+          "status": "complete",
+          "finished_s": 3.899229525006376,
+          "elapsed_s": 0.0037696330109611154
+        },
+        {
+          "phase": "cuda_probe",
+          "started_s": 3.899251993978396,
+          "status": "complete",
+          "finished_s": 4.313440203899518,
+          "elapsed_s": 0.4141882099211216
+        },
+        {
+          "phase": "dependency_import",
+          "started_s": 4.313498642994091,
+          "status": "complete",
+          "finished_s": 4.376336835906841,
+          "elapsed_s": 0.06283819291274995
+        },
+        {
+          "phase": "data_read",
+          "started_s": 4.376375275896862,
+          "status": "complete",
+          "finished_s": 4.384072487941012,
+          "elapsed_s": 0.007697212044149637
+        },
+        {
+          "phase": "model_setup",
+          "started_s": 4.384096616995521,
+          "status": "complete",
+          "finished_s": 4.389357159961946,
+          "elapsed_s": 0.005260542966425419
+        },
+        {
+          "phase": "checkpoint_load",
+          "started_s": 4.389381818939,
+          "status": "complete",
+          "finished_s": 4.399080200935714,
+          "elapsed_s": 0.009698381996713579
+        },
+        {
+          "phase": "verify_prepare",
+          "started_s": 4.39910391997546,
+          "status": "complete",
+          "finished_s": 4.406454799929634,
+          "elapsed_s": 0.007350879954174161
+        },
+        {
+          "phase": "verify_compute",
+          "started_s": 4.406482688966207,
+          "status": "complete",
+          "finished_s": 4.640780911897309,
+          "elapsed_s": 0.23429822293110192
+        }
+      ],
+      "preparation_s": 4.406482688966207,
+      "compute_s": 0.23429822293110192,
+      "prepared_monotonic_s": 983334.808098066,
+      "finished_monotonic_s": 983335.042396289,
+      "peak_mb": 33.212890625,
+      "metric_name": "accuracy"
+    },
+    "gpu_uuid": "GPU-e11e1295-715d-815f-521e-1f0324c77620",
+    "started_at": 1796729509.6552649,
+    "finished_at": 1796729515.2309391,
+    "task_id": "6036ebc503444480aba46b668bfd058e",
+    "mode": "verify"
+  },
+  "old_released": [
+    "GPU-bef68a24-ec97-3643-00d2-c2a34165941c"
+  ],
+  "new_released": [
+    "GPU-37bc34e4-5716-0726-dcb5-1760e5799ecb",
+    "GPU-e11e1295-715d-815f-521e-1f0324c77620"
+  ],
+  "checkpoint_sha256": "57245dbf779e10161a30241906de9608f32cf3c422ae47e32077b4dcb6d30185",
+  "kind": "real_gpu",
+  "mechanism": "native_tool_pool_migration",
+  "slots_before": 2,
+  "slots_after": 2,
+  "scope": "One Science train command and one verify command. Zero policy training steps.",
+  "cleanup": {
+    "complete": true,
+    "attempts": []
+  },
+  "finished_at": 1796729516.1734598
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "CPU algorithms and failure regressions; GPU evidence has separate frozen manifests",
+  "tests_passed": 36,
+  "ruff": "pass",
+  "local_links": "pass",
+  "files": {
+    "docs/env-worker-deep-dive/env-service-verification/scripts/paper_schedule_execution.py": "1468280ada1c4a78e09eb553c704c5b8052468fb39b8ee449858f85d6aea2dcf",
+    "docs/env-worker-deep-dive/env-service-verification/scripts/paper_native_tool_pool.py": "5f8d85f451127ed269a8479ff91e4ad932dc9622eb801996454309e5756ef0ae",
+    "docs/env-worker-deep-dive/env-service-verification/scripts/paper_science_tool_worker.py": "8f512ee50e189cc7852788d2c8202977f4a9b83da250d6cabe0a0217e652088d",
+    "docs/env-worker-deep-dive/env-service-verification/scripts/paper_request_context.py": "bf65a59ee6f63fcd18c3b70824a887cadfb2a211a52e812a1a41a5e1f89dc47e",
+    "docs/env-worker-deep-dive/env-service-verification/scripts/paper_vllm_priority.py": "53501c34e7a2d79ffd76b37cc20bf559b26b60214e7e8b1097be9b9cde42ff3e",
+    "docs/env-worker-deep-dive/env-service-verification/scripts/paper_rlinf_scheduler.py": "f3ea5385509355443cf20fb84043ef9600611d84073c2853c7b5466c40c91529",
+    "docs/env-worker-deep-dive/env-service-verification/scripts/paper_profile_coverage.py": "356c4c560f72a0453d86104fe4673bbcdc8eeef999962e1574ce4a3dcbb6af9c",
+    "docs/env-worker-deep-dive/env-service-verification/scripts/paper_dynarl_scheduler.py": "95ea06d09dfbcdf174d37afa484546b035c1fb8edd6b7a7bc7f109d9f1fea7e5",
+    "docs/env-worker-deep-dive/env-service-verification/scripts/prepare_paper_priority_training.py": "7a7732e8788ac99c68b8508549f8a17477a090f2a2821d2ad7e6b791e940f6f4",
+    "docs/env-worker-deep-dive/env-service-verification/scripts/prepare_paper_tool_probe.py": "29688b85115a5e0c316eb2c0e3aff75c11c996bfe020f6844f72151a81b16383",
+    "docs/env-worker-deep-dive/env-service-verification/scripts/probe_paper_priority.py": "fc75c584b73d615dfb3949829daa1b6ccfcadc136658f1a28c9e6298033b6f96",
+    "docs/env-worker-deep-dive/env-service-verification/scripts/probe_paper_tool_migration.py": "e65900480e1a0100b034830a3876aad6938bae5290fde9dd6991acfb1fed75ca",
+    "docs/env-worker-deep-dive/env-service-verification/scripts/plot_paper_baseline_acceptance.py": "bdc59685be461c2fa69cdf05c2e5a9d44d5ad0ee9fa83f20999ef639a8d3056b",
+    "tests/env_service/test_paper_scheduling.py": "052e79fa4ff49d0cc4a3ac07840c7a942c0011a4b4e1cc66d484717e56bc3a51"
+  }
+}

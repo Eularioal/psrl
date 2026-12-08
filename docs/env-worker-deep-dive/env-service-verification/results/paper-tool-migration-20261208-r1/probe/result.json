@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "started_at": 1796729207.7039278,
+  "error": "RuntimeError('You have initialized Ray before creating the Cluster instance. This may be due to calling ray.init or creating certain Ray objects like Ray Queue before instantiating the Cluster class. Please ensure that the Cluster class is instantiated before Ray is initialized because it will interfere with our Ray namespace and logging settings.')",
+  "cleanup": {
+    "complete": true,
+    "attempts": []
+  },
+  "finished_at": 1796729214.449305
+}

@@ -1,0 +1,28 @@
+{
+  "prepared_at": 1796729204.8803074,
+  "same_image": true,
+  "socket": "unix:///tmp/psrl-vision-docker-20261129/docker.sock"
+}
+2026-12-08 19:26:48,032	WARNING authentication_token_setup.py:88 -- Token authentication is enabled for this Ray cluster. Set RAY_AUTH_MODE=disabled to opt out. For more information, see https://docs.ray.io/en/latest/ray-security/token-auth.html
+2026-12-08 19:26:51,326	INFO worker.py:2038 -- Started a local Ray instance.
+Traceback (most recent call last):
+  File "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/paper-tool-migration-20261208-r1/source/probe_paper_tool_migration.py", line 122, in <module>
+    asyncio.run(probe(parser.parse_args()))
+  File "/usr/lib64/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/paper-tool-migration-20261208-r1/source/probe_paper_tool_migration.py", line 62, in probe
+    cluster = Cluster(num_nodes=1)
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/paper-tool-migration-20261208-r1/source/rlinf-author/rlinf/scheduler/cluster/cluster.py", line 204, in __init__
+    self._init_and_launch_managers(
+  File "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/paper-tool-migration-20261208-r1/source/rlinf-author/rlinf/scheduler/cluster/cluster.py", line 298, in _init_and_launch_managers
+    raise RuntimeError(
+RuntimeError: You have initialized Ray before creating the Cluster instance. This may be due to calling ray.init or creating certain Ray objects like Ray Queue before instantiating the Cluster class. Please ensure that the Cluster class is instantiated before Ray is initialized because it will interfere with our Ray namespace and logging settings.
+0

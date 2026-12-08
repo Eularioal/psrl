@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /apdcephfs_zwfy10_303541817/share_303541817/lw/psrl
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.14.2, hydra-core-1.3.4
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 36 items
+
+tests/env_service/test_paper_scheduling.py .......................       [ 63%]
+tests/env_service/test_native_dynarl_policy.py ..........                [ 91%]
+tests/env_service/test_native_owned_cleanup.py ...                       [100%]
+
+============================== slowest durations ===============================
+0.30s call     tests/env_service/test_native_owned_cleanup.py::test_post_ray_signal_restore_runs_finally_in_a_real_process
+
+(107 durations < 0.005s hidden.  Use -vv to show these durations.)
+============================== 36 passed in 1.24s ==============================

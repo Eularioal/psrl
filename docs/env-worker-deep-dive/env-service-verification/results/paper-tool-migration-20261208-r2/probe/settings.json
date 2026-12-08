@@ -1,0 +1,30 @@
+{
+  "source": "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/paper-tool-migration-20261208-r2/source",
+  "output": "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/paper-tool-migration-20261208-r2/probe/episodes",
+  "data": "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/paper-tool-migration-20261208-r2/datasets",
+  "bootstrap": "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/paper-tool-migration-20261208-r2/source/bootstrap",
+  "tag": "paper-tool-migration-20261208-r2",
+  "socket": "/tmp/science-native-de52a030.sock",
+  "node_ip": "29.162.247.148",
+  "python": "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/bin/python",
+  "author_commit": "0488c53be432f76233f83d6429bd4bd65a732138",
+  "gpus": [
+    4,
+    5,
+    6
+  ],
+  "slots_per_gpu": 2,
+  "image": "psrl-vision-runtime:20261129",
+  "container_memory_mb": 8192,
+  "benchmarks": [
+    "imageClassificationCifar10",
+    "imageCaptioningCOCO"
+  ],
+  "wait_timeout_s": 1200,
+  "command_timeout_s": 285,
+  "versions": {
+    "model": "science-checkpoint-v1",
+    "code": "fed7cea91dd51a5442008ef10570b457efda56332c31f35a29dff887e46616d8",
+    "data": "a8f623521d1adca2585be0a0520c349b2f8824ea960b629e520ebf1cdfe65c4f"
+  }
+}
