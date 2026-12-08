@@ -185,7 +185,7 @@
 <!-- /paper-figure:paper-dynarl-fig09 -->
 
 
-论文全名是 **DynaRL: Flexible and Dynamic Scheduling of Large-Scale Reinforcement Learning Training**。[官方出版页](https://www.usenix.org/conference/osdi26/presentation/wang-yuanqing)与[正式全文](https://www.usenix.org/system/files/osdi26-wang-yuanqing.pdf)提供依据，机制集中在 §4 至 §6。
+论文全名是 **DynaRL: Flexible and Dynamic Scheduling of Large-Scale Reinforcement Learning Training**。同名系统构建在 RLinf 训练框架上，借用后者的组件部署与通信，再加入动态分卡、迁移与请求排序。RLinf 本身也有一篇介绍框架的论文。DynaRL 第 7 节把 RLinf 的固定分配作为性能参照，第 6 节用同一框架实现动态方案。 [DynaRL 正式全文](https://www.usenix.org/system/files/osdi26-wang-yuanqing.pdf) · [RLinf 论文](https://arxiv.org/abs/2509.15965) · [作者发布入口](https://rlinf.readthedocs.io/en/release-v0.4/rst_source/resources/publications/dynarl.html)
 
 DynaRL先把“谁依赖谁、各自在哪张卡、哪些请求有缓存”记在一张可更新的关系图里，再寻找资源分配不均的地方。调整时，由训练或推理组件按自己的协议迁移；请求去向和优先级也一起更新。下文把这三步分别展开。
 
@@ -288,7 +288,7 @@ DynaRL先把“谁依赖谁、各自在哪张卡、哪些请求有缓存”记�
 
 最关键的研究边界是：论文已经把工具调用、上下文亲和和组件状态纳入系统。不能把它简化成“只调训练、不管 Agent”，再以此制造自己工作的差异。真正需要比较的是具体状态、可中断条件和目标函数。
 
-**PSRL 中的策略复现范围。** 现有 RLinf 原生链路使用作者公开的动态调度实现。使用相同 SMG 和环境后端的对照则按 Algorithm 1 单独实现了低利用率判定和多候选吞吐计划，以 GPU 工具池接收推理侧可借设备。原图 9 仍用于理解论文的迁移边界。现在也可查看本地策略的分卡算例、画像和验证范围。 [Algorithm 1 策略适配](../milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)
+既有 Science 的 **RLinf 原生动态**组运行作者公开的调度器和迁移流程。**RLinf 请求数策略适配**提取前文的生成容量规则，在 PSRL 中把可借 GPU 交给工具池。**DynaRL Algorithm 1 策略适配**使用同样的 PSRL 执行链，按论文重新实现持续低利用检测与多分卡候选比较。图 9 展示的是论文运行时的迁移动作，PSRL 的策略实验使用既有的 GPU 借还流程。 [三种对照与共同算例](../milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)
 
 ## 9. 两篇论文真正的区别
 
