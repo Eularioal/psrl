@@ -66,6 +66,52 @@ def main():
     fig.savefig(output.with_suffix(".svg"))
     plt.close(fig)
     tool_migration(root, font)
+    placement_gap(root, font)
+
+
+def placement_gap(root, font):
+    """Show why a counted release is insufficient for a cross-component handoff."""
+    fig, ax = plt.subplots(figsize=(8, 5.2), dpi=130)
+    fig.patch.set_facecolor("#f4f7fb")
+    ax.set(xlim=(0, 8), ylim=(0, 5.2))
+    ax.axis("off")
+    colors = {"训练": "#d8c9ec", "生成": "#bddbf6", "前向": "#bfdedb", "工具": "#ffd4a3"}
+
+    def text(x, y, value, size=12, **kwargs):
+        ax.text(x, y, value, fontproperties=font, fontsize=size, va="center", **kwargs)
+
+    def box(x, y, w, h, color, edge="none", style="solid"):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=.03", fc=color, ec=edge, ls=style))
+
+    text(0.2, 4.94, "为什么分卡算法写好后，还需要执行接线？", 16)
+    text(0.2, 4.53, "沿用当前八卡起步布局；把 GPU 1 交给工具是教学假设。", 11)
+    text(0.3, 4.12, "当前：模型管理器记录 GPU 0—3", 12, color="#31598c")
+    text(4.27, 4.12, "独立工具池记录 GPU 4—7", 12, color="#a65400")
+    for y, roles in (
+        (3.35, ["训练", "生成", "生成", "前向", "工具", "工具", "工具", "工具"]),
+        (1.98, ["训练", "工具", "生成", "前向", "工具", "工具", "工具", "工具"]),
+    ):
+        for index, role in enumerate(roles):
+            x = 0.3 + index * 0.93
+            box(x, y, 0.79, 0.58, colors[role], "#a65400" if y == 1.98 and index == 1 else "none")
+            text(x + 0.395, y + 0.41, str(index), 10, ha="center")
+            text(x + 0.395, y + 0.16, role, 12, ha="center")
+    ax.plot([4.0, 4.0], [3.26, 4.03], color="#6c8195", linestyle="--")
+    text(2.35, 3.00, "目标：GPU 1 从生成转给工具", 12)
+    text(2.35, 2.70, "训练仍只持有 GPU 0", 11)
+    ax.annotate("", xy=(1.63, 2.62), xytext=(1.63, 3.31), arrowprops={"arrowstyle": "->", "lw": 2})
+    box(0.3, 0.85, 3.48, 0.78, "#f7ded9")
+    text(0.47, 1.36, "只报告“释放了 1 张”", 12, color="#923f30")
+    text(0.47, 1.04, "旧训练管理器可能再申请 GPU 1", 11)
+    box(4.08, 0.85, 3.48, 0.78, "#d4eee1")
+    text(4.25, 1.36, "完整交接：卡号、归属、状态一致", 12, color="#24634b")
+    text(4.25, 1.04, "确认生成释放，工具加载后再接命令", 11)
+    text(0.3, 0.45, "工具独立换卡已验；这条跨模型／工具的联合控制路径尚未接通。", 11)
+    text(0.3, 0.15, "红框是直接拼接旧接口的风险示例，并非已发生的抢卡实验。", 10)
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
+    for suffix in ("png", "svg"):
+        fig.savefig(root / f"_static/img/paper-placement-integration-gap.{suffix}")
+    plt.close(fig)
 
 
 def tool_migration(root, font):
