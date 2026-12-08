@@ -163,3 +163,39 @@ def tool_migration(root, font):
 
 if __name__ == "__main__":
     main()
+
+
+def rollout_ownership():
+    """Explain the measured device handoff while retaining the fixed training workflow."""
+    root = Path(__file__).resolve().parents[3]
+    font = FontProperties(fname="/usr/share/fonts/google-droid/DroidSansFallback.ttf")
+    fig, ax = plt.subplots(figsize=(8, 5.3), dpi=130)
+    fig.patch.set_facecolor("#f4f7fb")
+    ax.set(xlim=(0, 8), ylim=(0, 5.3))
+    ax.axis("off")
+
+    def label(x, y, value, size=12, **kwargs):
+        ax.text(x, y, value, fontproperties=font, fontsize=size, va="center", **kwargs)
+
+    colors = {"训练": "#d5c3ee", "推理": "#acd6f6", "环境": "#ffd19e", "前向": "#d2d9df"}
+    label(.2, 5, "固定训练流程，只改变 GPU 的持有与交接", 16)
+    label(.2, 4.6, "原生八卡验收：GPU 3 固定做前向，其余卡记录唯一归属。", 11)
+    rows = [(3.75, "① 同步权重后", ["训练", "推理", "推理", "前向", "环境", "环境", "环境", "环境"]),
+            (2.65, "② Rollout 借卡", ["环境", "环境", "推理", "前向", "环境", "环境", "环境", "环境"]),
+            (1.55, "③ 首批数据到达", ["训练", "环境", "推理", "前向", "环境", "环境", "环境", "环境"])]
+    for y, title, roles in rows:
+        label(.2, y + .55, title, 12)
+        for gpu, role in enumerate(roles):
+            x = .25 + gpu * .95
+            ax.add_patch(FancyBboxPatch((x, y - .2), .84, .5, boxstyle="round,pad=.02",
+                                       facecolor=colors[role], edgecolor="white"))
+            label(x + .42, y + .05, f"{gpu} {role}", 12, ha="center")
+    label(2.05, 3.20, "训练确认释放＋推理排空休眠 → 环境才能进入", 11, color="#914e09")
+    label(2.05, 2.10, "停止准入 → 等命令释放 → 训练恢复原卡", 11, color="#654392")
+    label(.2, .85, "批次、更新顺序、训练卡数不变；首批 CPU 数据只接收一次。", 12)
+    label(.2, .45, "成本计入归还等待和恢复；训练卡有 CUDA 残留，按保留预算核验。", 11)
+    label(.2, .10, "图示接线边界：原生单训练卡；两种策略的性能须独立校准后比较。", 10)
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
+    for suffix in ("png", "svg"):
+        fig.savefig(root / f"_static/img/rollout-resource-ownership.{suffix}")
+    plt.close(fig)

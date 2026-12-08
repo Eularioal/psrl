@@ -15,9 +15,11 @@ class Component:
     sizes: tuple[int, ...]
     dynamic: bool
     work_per_trajectory: float
+    allow_idle_zero: bool = False
 
     def __post_init__(self):
-        if not self.name or not self.sizes or any(size < 1 for size in self.sizes):
+        minimum = 0 if self.allow_idle_zero else 1
+        if not self.name or not self.sizes or any(type(size) is not int or size < minimum for size in self.sizes):
             raise ValueError("A component requires a name and positive feasible GPU sizes.")
         if len(set(self.sizes)) != len(self.sizes) or not math.isfinite(self.work_per_trajectory):
             raise ValueError("Component sizes must be unique and work must be finite.")
@@ -60,7 +62,10 @@ class DynamicPlanner:
     def observe(self, row):
         self.models[row["component"]].observe(row)
 
-    def choose(self, now, allocation, metrics, total_resources):
+    def choose(self, now, allocation, metrics, total_resources, *, inactive=(), allowed_allocations=None):
+        inactive = frozenset(inactive)
+        if not inactive <= allocation.keys() or inactive == allocation.keys():
+            raise ValueError("Inactive components must leave at least one active component.")
         if set(allocation) != set(metrics) or not set(allocation) <= self.components.keys():
             raise ValueError("Allocation and metrics must describe the same active components.")
         if sum(allocation.values()) > total_resources:
@@ -68,12 +73,15 @@ class DynamicPlanner:
         for name, count in allocation.items():
             if count not in self.components[name].sizes:
                 raise ValueError(f"Illegal current allocation for {name!r}.")
+            if count == 0 and name not in inactive:
+                raise ValueError("Only an explicitly inactive component may have zero GPUs.")
 
         def score(candidate):
             rates = {
                 name: self.models[name].predict(count, metrics[name]["queue"], metrics[name]["length"])
                 / self.components[name].work_per_trajectory
                 for name, count in candidate.items()
+                if name not in inactive
             }
             return min(rates.values()), rates
 
@@ -84,9 +92,10 @@ class DynamicPlanner:
             predicted_rate=current_rate,
             rates=current_rates,
             donor=None,
-            reason="no_strict_improvement",
+            reason="no_feasible_reduction",
             candidates=[],
         )
+        best_rate = -math.inf
         for donor in self.components:
             if donor not in allocation or donor not in self.monitors:
                 continue
@@ -111,6 +120,10 @@ class DynamicPlanner:
                     if sum(size - allocation[name] for name, size in zip(recipients, sizes)) != freed:
                         continue
                     candidate = dict(zip(recipients, sizes), **{donor: reduced})
+                    if any(count == 0 and name not in inactive for name, count in candidate.items()):
+                        continue
+                    if allowed_allocations is not None and candidate not in allowed_allocations:
+                        continue
                     row = dict(allocation=candidate, donor=donor)
                     try:
                         rate, rates = score(candidate)
@@ -120,13 +133,14 @@ class DynamicPlanner:
                         continue
                     row["predicted_rate"] = rate
                     result["candidates"].append(row)
-                    if rate > result["predicted_rate"]:
+                    if rate > best_rate:
+                        best_rate = rate
                         result.update(
                             allocation=candidate,
                             predicted_rate=rate,
                             rates=rates,
                             donor=donor,
-                            reason="strict_improvement",
+                            reason="best_feasible_reduction",
                         )
             # Algorithm 1 returns the first dynamic component meeting its donor predicate.
             break

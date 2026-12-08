@@ -57,10 +57,16 @@ class GpuCommandScheduler:
         async with self._lock(unit_id):
             self.partition_states[unit_id] = state
 
-    def partition_snapshot(self):
+    def partition_snapshot(self, include_dedicated=False):
         """Expose pressure in each pool without changing host lease ownership."""
         result = {}
-        for unit_id in self.shared_servers:
+        units = self.shared_servers
+        if include_dedicated:
+            units = {
+                unit.unit_id for unit in self.ledger._units.values()
+                if unit.gpu_indices and unit.gpu_reservation == "command"
+            }
+        for unit_id in units:
             lock = self._lock(unit_id)
             peers = [r for r in self.requests.values() if self._lock(r.unit_id) is lock]
             result[unit_id] = {

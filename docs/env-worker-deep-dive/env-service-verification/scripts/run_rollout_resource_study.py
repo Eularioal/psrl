@@ -1,0 +1,162 @@
+"""Continue bounded calibration, real policy acceptance and paired comparisons offline."""
+
+import argparse
+import json
+import os
+import shlex
+import signal
+import subprocess
+import time
+from pathlib import Path
+from types import SimpleNamespace
+
+from collect_rollout_resource_profiles import collect
+from prepare_rollout_resource_comparison import main as prepare
+
+
+def write(path, value):
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(value, indent=2) + "\n")
+    temporary.replace(path)
+
+
+def stop_remote(node, destination):
+    """Signal only this queue's validated timeout supervisor; its runner owns cleanup."""
+    script = (
+        "import os,signal; from pathlib import Path; "
+        f"root=Path({str(destination)!r}); "
+        "pid=int((root/'remote-supervisor.pid').read_text()); "
+        "command=Path('/proc/%s/cmdline'%pid).read_bytes().split(bytes([0])); "
+        "assert str(root/'launch.sh').encode() in command, 'Supervisor identity mismatch'; "
+        "os.kill(pid,signal.SIGTERM)"
+    )
+    return subprocess.run(
+        ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", node, shlex.join(["python3", "-c", script])],
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+
+
+def main(args):
+    root = args.output.resolve()
+    root.mkdir(exist_ok=False)
+    started = time.time()
+    state = {
+        "status": "waiting_for_calibration",
+        "started_at": started,
+        "pid": os.getpid(),
+        "node": args.node,
+        "completed": [],
+        "retry_budget": 0,
+        "deadline": started + 48000,
+    }
+    write(root / "status.json", state)
+
+    def check():
+        if (root / "STOP").exists() or time.time() > state["deadline"]:
+            raise RuntimeError("The study was stopped or exhausted its complete time budget.")
+        state["heartbeat_at"] = time.time()
+        write(root / "status.json", state)
+
+    child = None
+    destination = None
+
+    def terminate(signum, frame):
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, terminate)
+    try:
+        calibration_deadline = time.time() + 5100
+        while True:
+            check()
+            queue = json.loads((args.calibration / "queue.json").read_text())
+            if queue["status"] == "complete":
+                break
+            if queue["status"] == "failed" or time.time() > calibration_deadline:
+                raise RuntimeError("Independent calibration failed or exceeded its bounded waiting budget.")
+            time.sleep(15)
+        profile = root / "measured-profile.json"
+        collect(args.calibration, profile)
+        state["completed"].append("calibration")
+        acceptance = None
+        for stage, steps in (("policy_acceptance", 1), ("comparison", 2), ("comparison", 10)):
+            check()
+            destination = root / f"{stage}-{steps}"
+            state.update(status="preparing", active_case=destination.name)
+            write(root / "status.json", state)
+            prepare(
+                SimpleNamespace(
+                    output=destination,
+                    author_repo=args.author_repo,
+                    node=args.node,
+                    stage=stage,
+                    steps=steps,
+                    groups=args.groups,
+                    profile=profile,
+                    acceptance=acceptance,
+                )
+            )
+            limit = json.loads((destination / "protocol.json").read_text())["max_queue_s"] + 180
+            remote = shlex.join(
+                [
+                    "sh",
+                    "-c",
+                    "echo $$ > "
+                    + shlex.quote(str(destination / "remote-supervisor.pid"))
+                    + "; exec "
+                    + shlex.join(["timeout", "-k", "60", str(limit), "bash", str(destination / "launch.sh")]),
+                ]
+            )
+            with (destination / "supervisor.log").open("w") as log:
+                child = subprocess.Popen(
+                    ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", args.node, remote],
+                    stdin=subprocess.DEVNULL,
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                    start_new_session=True,
+                )
+                state.update(status="running", ssh_pid=child.pid, stage_deadline=time.time() + limit + 90)
+                while child.poll() is None:
+                    check()
+                    if time.time() > state["stage_deadline"]:
+                        raise TimeoutError("The remote queue exceeded its complete stage budget.")
+                    time.sleep(15)
+                if child.returncode:
+                    raise RuntimeError(f"The {stage!r} queue exited with code {child.returncode!r}.")
+            receipt = destination / "resource-acceptance.json"
+            if not json.loads(receipt.read_text())["accepted"]:
+                raise RuntimeError("The real execution audit did not accept this stage.")
+            if stage == "policy_acceptance":
+                acceptance = receipt
+            state["completed"].append(destination.name)
+        state["status"] = "complete"
+    except BaseException as error:
+        state.update(status="failed", error=repr(error))
+        raise
+    finally:
+        if child is not None and child.poll() is None:
+            try:
+                stopped = stop_remote(args.node, destination)
+                state["remote_stop"] = {"exit_code": stopped.returncode, "stderr": stopped.stderr}
+            except Exception as error:
+                state["remote_stop"] = {"error": repr(error)}
+            os.killpg(child.pid, signal.SIGTERM)
+            try:
+                child.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                os.killpg(child.pid, signal.SIGKILL)
+            state["remote_cleanup_boundary"] = "The remote timeout and per-arm ownership cleanup remain bounded."
+        state["finished_at"] = time.time()
+        write(root / "status.json", state)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--calibration", type=Path, required=True)
+    parser.add_argument("--author-repo", type=Path, default=Path("/tmp/psrl-native-baselines-20261204/rlinf"))
+    parser.add_argument("--node", required=True)
+    parser.add_argument("--groups", type=int, default=16)
+    main(parser.parse_args())

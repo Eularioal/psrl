@@ -250,9 +250,9 @@ class EnvRouterCore:
         """Close admissions before a model transition and reopen after acknowledgement."""
         await self._gpu_commands.set_partition_state(unit_id, state)
 
-    def partition_snapshot(self):
+    def partition_snapshot(self, include_dedicated=False):
         """Return command pressure for the rollout partition controller."""
-        return self._gpu_commands.partition_snapshot()
+        return self._gpu_commands.partition_snapshot(include_dedicated=include_dedicated)
 
     async def verify_partition_sleep(self, unit_id, maximum_used_mb):
         """Require physical memory release before declaring a model card borrowed."""

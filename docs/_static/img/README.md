@@ -65,3 +65,5 @@
 `paper-native-tool-migration.png`／`.svg`：原生工具跨卡实测的设备和状态布局，固定两个容器槽位，GPU 4 训练后在 GPU 5 评分，共享 checkpoint 哈希一致。由 [plot_paper_baseline_acceptance.py](../../env-worker-deep-dive/env-service-verification/scripts/plot_paper_baseline_acceptance.py) 生成；证据与联合接线边界见[论文基线主文档](../../env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。
 
 `paper-placement-integration-gap.png`／`.svg`：用八卡分区说明“生成释放 GPU 1 给工具”必须同步更新训练与工具归属；红框是未完整接线的风险示例，非实测故障。由 [plot_paper_baseline_acceptance.py](../../env-worker-deep-dive/env-service-verification/scripts/plot_paper_baseline_acceptance.py) 生成，配套[完整调度接入解释](../../env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。
+
+- `rollout-resource-ownership.png/.svg`：原生八卡训练／推理／环境借还布局，训练工作流固定。调用 `plot_paper_baseline_acceptance.rollout_ownership()` 生成，正文见[资源策略接入](../../env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。
