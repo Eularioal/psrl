@@ -1,0 +1,11 @@
+Historical PSRL commit 0eeead861ffafed6bf31c962d259fd847775dcf9, mlgym_env.py
+    async def close(self) -> None:
+        """Force-remove any container still labelled with this episode id."""
+        if self._episode_id is None:
+            return
+        from psrl.utils.common.docker_utils import force_remove_containers_by_label
+
+        await asyncio.to_thread(force_remove_containers_by_label, "psrl.airs_episode_id", self._episode_id)
+
+    @property
+    def state(self) -> Any:

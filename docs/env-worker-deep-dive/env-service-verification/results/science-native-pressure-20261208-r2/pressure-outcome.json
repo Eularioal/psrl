@@ -1,0 +1,58 @@
+{
+  "status": "incomplete",
+  "rlinf_dynamic": {
+    "status": "complete",
+    "steps": 2,
+    "optimizer_updates": 8,
+    "trajectories": 192,
+    "gpu_commands": 384,
+    "logical_model_requests": 576,
+    "group_entry_to_cleanup_s": 649.054771900177,
+    "group_entry_to_first_tool_request_s": 140.60879635810852,
+    "first_to_last_policy_step_end_s": 252.98052763938904,
+    "command_wait_mean_s": 84.12082424635689,
+    "command_compute_mean_s": 1.408698657158311,
+    "command_preparation_mean_s": 6.7060603983915525,
+    "command_wall_mean_s": 8.122926060105177,
+    "initialized_rollout_engines": [
+      "2",
+      "0",
+      "1"
+    ],
+    "model_tokens": 54326,
+    "score_mean": 0.15337310200161441,
+    "migrated_trajectories": 31,
+    "migration_boundaries": 31,
+    "actor_world_sizes": [
+      1,
+      3,
+      4,
+      1,
+      3,
+      4,
+      1
+    ],
+    "grad_norm_range": [
+      0.5009493755377424,
+      1.6236301663929102
+    ],
+    "physical_release": true
+  },
+  "env_full": {
+    "completed_policy_steps": 1,
+    "failed_during_step": 2,
+    "first_error": "Cannot verify sleeping replica with ambiguous environment ownership.",
+    "secondary_errors": [
+      "Ray dashboard actor lookup failed",
+      "Container removal raised and prevented final arm status persistence"
+    ],
+    "root_cause": "The precise attribution error was not included in the thrown exception. Do not infer an external GPU occupant from this message alone."
+  },
+  "not_run": [
+    "command_static 2 steps",
+    "episode_static 2 steps",
+    "all 10-step groups"
+  ],
+  "speedup": "Not computed because the full method did not finish the matched workload.",
+  "physical_release_observation": "Eight GPU indices idle before subsequent native calibration. Container deletion audit incomplete."
+}

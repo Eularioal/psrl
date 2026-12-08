@@ -1,0 +1,13 @@
+{
+  "status": "failed",
+  "started_at": 1796719233.907486,
+  "pid": 2818615,
+  "completed": [
+    "calibration"
+  ],
+  "active_case": "calibration",
+  "child_pid": 2818680,
+  "heartbeat_at": 1796719599.1482546,
+  "error": "ValueError(\"Independent profiling has insufficient resource coverage: {'rollout': {'count': 19, 'resources': [2, 3], 'adequate': False}, 'actor': {'count': 8, 'resources': [1, 2], 'adequate': False}, 'inference': {'count': 32, 'resources': [1], 'adequate': True}}.\")",
+  "finished_at": 1796719616.5154388
+}

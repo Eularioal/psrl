@@ -57,3 +57,5 @@
 - `science-reward-contract.png/.svg` 与 `science-runtime-and-scaling.png/.svg`：奖励张量与工具反馈掩码、Ray 生命周期归属及 FP16 缩放教学图，见 [图源](../../env-worker-deep-dive/env-service-verification/scripts/plot_science_integration_failures.py) 和[故障复盘](../../env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#science-接入故障复盘接口进程归属与训练数值)。
 
 - `science-warm-overlap.png/.svg`：模型准备与 CPU 容器预热的同起点教学时间线，由 [plot_science_warm_overlap.py](../../env-worker-deep-dive/env-service-verification/scripts/plot_science_warm_overlap.py) 生成，假设数字与当前实现状态在图内说明。
+
+`native-dynarl-boundary.png`／`.svg` 解释原生模型分卡和跨轨迹容器复用的独立边界，属于教学示意。由 [plot_native_dynarl_boundary.py](../../env-worker-deep-dive/env-service-verification/scripts/plot_native_dynarl_boundary.py) 生成，主文档为[原生 DynaRL 接入口径](../../env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。已按 800 像素显示宽度检查文字与资源布局。

@@ -1,0 +1,32 @@
+{
+  "same_source": true,
+  "checks": [
+    {
+      "case": "calibration",
+      "expected": {
+        "trajectories": 64,
+        "commands": 128,
+        "logical_model_requests": 192
+      },
+      "changes_from_r2": [
+        "native_owned_cleanup.py",
+        "run_rlinf_science_dynamic.py"
+      ]
+    },
+    {
+      "case": "evaluation",
+      "expected": {
+        "trajectories": 192,
+        "commands": 384,
+        "logical_model_requests": 576
+      },
+      "changes_from_r2": [
+        "native_owned_cleanup.py",
+        "run_rlinf_science_dynamic.py"
+      ]
+    }
+  ],
+  "bounded_total_s": 14400,
+  "attempts_per_stage": 1,
+  "repair_scope": "Restore cleanup SIGTERM handler after Ray initialization. No scheduling change from r2."
+}

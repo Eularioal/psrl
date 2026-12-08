@@ -563,3 +563,5 @@ python "$study/scripts/probe_firepool_native_pool.py" --output /tmp/firepool-doc
 `plot_distributed_checkpoint.py --font <中文字体> --output <图文件前缀>` 生成两卡保存、四卡恢复的状态布局教学图，输出 PNG／SVG。图解正文见[分布式检查点与在线扩容](../../../psrl/推理与训练/03-训推协作_异步流水线与版本协调.md#megatron-分布式检查点与在线扩容怎样区分)。
 
 `plot_science_warm_overlap.py` 绘制 CPU 容器预热与模型启动重叠的教学时间线，示例秒数属于假设。已有短档证据与后续候选设计见[RLinf 借鉴与瓶颈复盘](../../milestones/05-调度研究_研究全景与证据详解.md#从早期慢于-rlinf-的结果继续借鉴什么)。
+
+原生论文策略接入由 [prepare_native_dynarl.py](prepare_native_dynarl.py) 冻结作者代码和显式补丁，[native_dynarl_policy.py](native_dynarl_policy.py) 与 [native_dynarl_runtime.py](native_dynarl_runtime.py) 提供受限 Algorithm 1 重建和真实采样，[native_trajectory_lifecycle.py](native_trajectory_lifecycle.py) 管理不跨轨迹复用的容器接口，[native_owned_cleanup.py](native_owned_cleanup.py) 核验本实验残留。[run_native_dynarl_study.py](run_native_dynarl_study.py) 先验收校准覆盖再启动原生三组，并在结束时保存汇总，[summarize_native_dynarl.py](summarize_native_dynarl.py) 可独立等待结束并生成完成量、耗时和限制的中文效果报告。完整条件与故障原理见[研究主文档](../../milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。解释图使用 [plot_native_dynarl_boundary.py](plot_native_dynarl_boundary.py) 生成。

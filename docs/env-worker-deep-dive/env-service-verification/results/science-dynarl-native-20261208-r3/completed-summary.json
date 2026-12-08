@@ -1,0 +1,80 @@
+{
+  "status": "failed",
+  "arms": {
+    "rlinf_static": {
+      "status": "not_started"
+    },
+    "rlinf_dynamic": {
+      "status": "not_started"
+    },
+    "dynarl_native": {
+      "status": "not_started"
+    }
+  },
+  "error": "ValueError(\"Independent profiling has insufficient resource coverage: {'rollout': {'count': 19, 'resources': [2, 3], 'adequate': False}, 'actor': {'count': 8, 'resources': [1, 2], 'adequate': False}, 'inference': {'count': 32, 'resources': [1], 'adequate': True}}.\")",
+  "identity": "Native RLinf controls and paper Algorithm 1 reconstruction. Fresh trajectory containers.",
+  "limits": "Single GPU model replicas, fixed GPU tools, author migration boundaries. Algorithm 2 excluded.",
+  "calibration": {
+    "status": "complete",
+    "steps": 2,
+    "optimizer_updates": 8,
+    "trajectories": 64,
+    "gpu_commands": 128,
+    "logical_model_requests": 192,
+    "group_entry_to_cleanup_s": 361.3531618118286,
+    "group_entry_to_first_tool_request_s": 136.63007926940918,
+    "first_to_last_policy_step_end_s": 106.40749859809875,
+    "command_wait_mean_s": 17.081706499680877,
+    "command_compute_mean_s": 1.3362554076875313,
+    "command_preparation_mean_s": 7.038940828797422,
+    "command_wall_mean_s": 8.3841992526568,
+    "initialized_rollout_engines": [
+      "1",
+      "2",
+      "0"
+    ],
+    "model_tokens": 18284,
+    "score_mean": 0.1757221342204955,
+    "migrated_trajectories": 23,
+    "migration_boundaries": 24,
+    "actor_world_sizes": [
+      1,
+      2,
+      1,
+      2,
+      1
+    ],
+    "grad_norm_range": [
+      0.4655745395737806,
+      1.8767627694958406
+    ],
+    "physical_release": true,
+    "fresh_containers": 64,
+    "all_removed": true
+  },
+  "profile_coverage": {
+    "rollout": {
+      "count": 19,
+      "resources": [
+        2,
+        3
+      ],
+      "adequate": false
+    },
+    "actor": {
+      "count": 8,
+      "resources": [
+        1,
+        2
+      ],
+      "adequate": false
+    },
+    "inference": {
+      "count": 32,
+      "resources": [
+        1
+      ],
+      "adequate": true
+    }
+  }
+}
