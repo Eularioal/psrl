@@ -5,6 +5,8 @@ import json
 import sys
 from pathlib import Path
 
+from audit_science_native_dynamic import audit_arm
+
 
 def audit(root):
     protocol = json.loads((root / "protocol.json").read_text())
@@ -19,6 +21,8 @@ def audit(root):
         status = json.loads((arm / "status.json").read_text())
         if status["status"] != "complete" or not status["physical_release"]:
             raise ValueError(f"Arm {name!r} has no complete workload and physical cleanup.")
+        workload = audit_arm(arm)
+        training = json.loads((arm / "training-audit.json").read_text())
         control = json.loads((arm / "env-control.json").read_text())
         if control["error"]:
             raise ValueError(f"Resource controller failed for {name!r}.")
@@ -37,7 +41,22 @@ def audit(root):
         offered = {e["training_released"] for e in events if "training_released" in e}
         if offered != returned or offered != set(range(1, protocol["steps"] + 1)):
             raise ValueError("Each training epoch needs a matched physical recall.")
-        commands = [e for e in json.loads((arm / "pool-events.json").read_text())["events"] if e["event"] == "command"]
+        pool = json.loads((arm / "pool-events.json").read_text())
+        commands = [e for e in pool["events"] if e["event"] == "command"]
+        finished = [e["task"] for e in pool["events"] if e["event"] == "trajectory_finished"]
+        if (
+            len(finished) != protocol["expected"]["trajectories"]
+            or len(set(finished)) != len(finished)
+            or pool["pool"]
+        ):
+            raise ValueError("The fixed trajectory workload has not completely released its container pool.")
+        holding = "episode" if name == "episode_static" else "command"
+        if any(e["admission"]["reservation_mode"] != holding for e in commands):
+            raise ValueError("Observed GPU holding differs from the named comparison arm.")
+        if holding == "command" and any(not e["admission"]["capacity_released"] for e in commands):
+            raise ValueError("A command has no confirmed physical resource return.")
+        if [e["barrier_version"] for e in events if "barrier_version" in e] != list(range(1, protocol["steps"] + 1)):
+            raise ValueError("Training weight versions have incomplete rollout barriers.")
         used = {gpu for e in commands for gpu in e["admission"].get("gpu_indices", [])}
         if len(commands) != protocol["expected"]["commands"]:
             raise ValueError("The tool command count differs from the fixed protocol.")
@@ -60,6 +79,11 @@ def audit(root):
                 "policy_decisions": len(decisions),
                 "training_epochs_recalled": sorted(returned),
                 "total_s": status["finished_at"] - status["started_at"],
+                "workload": workload,
+                "step_rollout_ready_to_update_s": [
+                    record["at"] - next(e["at"] for e in events if e.get("rollout_ready") == record["step"])
+                    for record in training["records"]
+                ],
             }
         )
     result = {
@@ -71,7 +95,21 @@ def audit(root):
         "rows": rows,
         "evidence": str(root),
         "paper_system_reproduction": False,
+        "steps": protocol["steps"],
+        "repetitions": 1,
+        "expected": protocol["expected"],
+        "comparison_conditions": protocol["comparison_conditions"],
+        "timing": "total_s covers arm entry through physical cleanup, excluding shared daemon preparation. "
+        "Per-step durations start at engines ready and end at the original policy update audit; "
+        "they exclude initial model setup and are not isolated backward-pass timings.",
     }
+    if protocol["stage"] == "comparison":
+        complete = next(row["total_s"] for row in rows if row["arm"] == "env_full")
+        result["env_full_vs"] = {
+            row["arm"]: {"saved_s": row["total_s"] - complete, "saved_pct": 100 * (1 - complete / row["total_s"])}
+            for row in rows
+            if row["arm"] != "env_full"
+        }
     (root / "resource-acceptance.json").write_text(json.dumps(result, indent=2) + "\n")
     return result
 
