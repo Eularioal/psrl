@@ -1,0 +1,172 @@
+{
+  "checked_at": "2026-12-08T11:20:34",
+  "snapshot_at": 1796700032.7349167,
+  "decision_policy": "dynarl_algorithm1",
+  "profile_sha256": "6d2312c84f94ae0c675ff9029691eb35a3b3497d28d8278ac172d412f17c8945",
+  "scope": "First bounded GPU bring-up in the g20-2 Science arm. Partial runtime evidence.",
+  "first_decision": {
+    "at": 1796699933.8693955,
+    "load": 0,
+    "replica_loads": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+    },
+    "poll_s": 0.004008248099125922,
+    "sample_gap_s": 2.0035034540342167,
+    "low_window_s": null,
+    "backlog": 0,
+    "active": 3,
+    "borrowed": 0,
+    "env_pressure": true,
+    "action": "borrow",
+    "capacity_estimate": {
+      "kv_window_averages": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "low_worker_indices": [
+        0,
+        1,
+        2
+      ],
+      "window_ready": true,
+      "candidates": [
+        {
+          "inference_replicas": 3,
+          "environment_gpus": 3,
+          "inference_trajectories_per_s": 0.3665315063716372,
+          "environment_trajectories_per_s": 0.28459113922731477,
+          "bottleneck_trajectories_per_s": 0.28459113922731477
+        },
+        {
+          "inference_replicas": 2,
+          "environment_gpus": 4,
+          "inference_trajectories_per_s": 0.36897301350491024,
+          "environment_trajectories_per_s": 0.31214614501885507,
+          "bottleneck_trajectories_per_s": 0.31214614501885507
+        },
+        {
+          "inference_replicas": 1,
+          "environment_gpus": 5,
+          "inference_trajectories_per_s": 0.3439958507199858,
+          "environment_trajectories_per_s": 0.31288503305825405,
+          "bottleneck_trajectories_per_s": 0.31288503305825405
+        }
+      ],
+      "target_inference_replicas": 1
+    }
+  },
+  "first_sleep_verified": {
+    "at": 1796699948.8992639,
+    "replica": "0",
+    "phase": "sleep_verified",
+    "non_environment_mb": 648.125,
+    "owned_environment_mb": 744.0,
+    "device_used_mb": 1392.125
+  },
+  "first_borrowed": {
+    "at": 1796699949.3518682,
+    "replica": "0",
+    "state": "borrowed"
+  },
+  "first_handoff_s": 15.482472658157349,
+  "returned_commands_on_first_borrowed_gpu": [
+    {
+      "mode": "train",
+      "unit": "gpu-2",
+      "admitted_at": 1796699949.5020866,
+      "command_finished_at": 1796699970.5855632,
+      "released_at": 1796699970.7165658,
+      "request_id": "e9ec4f11eb4d4eed9e38cc498d8296db"
+    },
+    {
+      "mode": "train",
+      "unit": "gpu-2",
+      "admitted_at": 1796699993.0832849,
+      "command_finished_at": 1796700017.4226995,
+      "released_at": 1796700021.4381702,
+      "request_id": "299a63c130bf4ce686843be0777a669e"
+    },
+    {
+      "mode": "train",
+      "unit": "gpu-2",
+      "admitted_at": 1796699961.8634188,
+      "command_finished_at": 1796699983.2316866,
+      "released_at": 1796699983.287175,
+      "request_id": "34ef59f1f3344b648febca85ccc0f814"
+    },
+    {
+      "mode": "train",
+      "unit": "gpu-2",
+      "admitted_at": 1796699984.020257,
+      "command_finished_at": 1796700001.6108363,
+      "released_at": 1796700003.6504521,
+      "request_id": "c428478048d5483fafbe9b168c80c2f9"
+    },
+    {
+      "mode": "train",
+      "unit": "gpu-2",
+      "admitted_at": 1796699971.0915968,
+      "command_finished_at": 1796699991.7568712,
+      "released_at": 1796699992.3028033,
+      "request_id": "5f4ea1986fdb4db28263b33b94000c3a"
+    },
+    {
+      "mode": "verify",
+      "unit": "gpu-2",
+      "admitted_at": 1796700007.3820472,
+      "command_finished_at": 1796700022.3974352,
+      "released_at": 1796700022.4618986,
+      "request_id": "2f110868202841fa8f606de312f9ddcb"
+    },
+    {
+      "mode": "train",
+      "unit": "gpu-2",
+      "admitted_at": 1796699992.8727927,
+      "command_finished_at": 1796700017.4179833,
+      "released_at": 1796700021.435432,
+      "request_id": "45e34d963b7a4d9783f614c70a723c93"
+    },
+    {
+      "mode": "train",
+      "unit": "gpu-2",
+      "admitted_at": 1796699962.6234517,
+      "command_finished_at": 1796699988.396761,
+      "released_at": 1796699992.1718383,
+      "request_id": "638e0a5f46514628bbcf8ed402d216cb"
+    },
+    {
+      "mode": "train",
+      "unit": "gpu-2",
+      "admitted_at": 1796699971.011315,
+      "command_finished_at": 1796699991.903095,
+      "released_at": 1796699993.0824716,
+      "request_id": "04d7aed0d6b64937b8ea7995ee2a436b"
+    },
+    {
+      "mode": "train",
+      "unit": "gpu-2",
+      "admitted_at": 1796699950.343422,
+      "command_finished_at": 1796699970.6978319,
+      "released_at": 1796699970.7179613,
+      "request_id": "9efdf9cd6a5944efa2ba16af95a96d93"
+    },
+    {
+      "mode": "train",
+      "unit": "gpu-2",
+      "admitted_at": 1796699993.1825302,
+      "command_finished_at": 1796700017.0734746,
+      "released_at": 1796700021.4361858,
+      "request_id": "22995d6ce80746e4b01ec7dc09831b9a"
+    }
+  ],
+  "queue_state": "running",
+  "completed_arms_at_snapshot": [],
+  "states_at_snapshot": {
+    "0": "borrowed",
+    "1": "borrowed",
+    "2": "resident"
+  }
+}
