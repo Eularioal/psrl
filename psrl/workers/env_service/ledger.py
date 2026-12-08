@@ -159,7 +159,9 @@ class EnvUnitLedger:
             if node_ip is not None and unit.node_ip != node_ip:
                 continue
             if unit.command_gpu_pool and demand.needs_gpu and self._rules.overlaps_train_rollout(unit):
-                continue
+                # A command lease owns host resources. The bound control gate admits GPU work separately.
+                if unit.shared_rollout_replica_rank is None or self._reservation(unit, demand).mode != "command":
+                    continue
             tier = self._rules.tier(unit, demand)
             if tier is not None and self._demand_matches_kind(unit, demand):
                 eligible.append((tier, unit))
@@ -178,6 +180,7 @@ class EnvUnitLedger:
                 key=lambda item: (
                     not self._gpu_fits_now(item[1], demand, now),
                     item[0],
+                    demand.needs_gpu and item[1].shared_rollout_replica_rank is not None,
                     item[1].has_gpu and not demand.needs_gpu,
                     self._load(item[1], demand, now),
                     item[1].unit_id,

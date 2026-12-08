@@ -1,6 +1,10 @@
 """Read actual scheduler utilization without changing request order or model kernels."""
 
+import asyncio
+import hashlib
+import json
 import time
+import uuid
 
 from science_env_bridge import NativeEngineBridge
 
@@ -16,7 +20,10 @@ class MeasuredEngineBridge(NativeEngineBridge):
         result = await super().dispatch(request)
         if request["method"] == "generate":
             result.update(
-                service_started_at=started, service_finished_at=time.time(), service_input_tokens=len(request["ids"])
+                service_started_at=started,
+                service_finished_at=time.time(),
+                service_input_tokens=len(request["ids"]),
+                input_sha256=hashlib.sha256(json.dumps(request["ids"]).encode()).hexdigest(),
             )
         if request["method"] == "status":
             if self.worker._async_engine is None:
@@ -33,3 +40,52 @@ class MeasuredEngineBridge(NativeEngineBridge):
                 kv = None
             result.update(kv=kv, running=stat.num_running_reqs, waiting=stat.num_waiting_reqs, measured_at=time.time())
         return result
+
+    async def generate_stream(self, request, params, version):
+        """Preserve request progress through real engine abort and cross-device continuation."""
+        from vllm.sampling_params import RequestOutputKind
+
+        params.output_kind = RequestOutputKind.CUMULATIVE
+        if request.get("probe_min_tokens"):
+            params.min_tokens = params.max_tokens
+        identity = f"dynarl/{request['completed_tools']}/{uuid.uuid4().hex}"
+        record = dict(
+            started=time.monotonic(),
+            prompt_tokens=len(request["ids"]),
+            max_tokens=request["remaining"],
+            generated_tokens=0,
+            migrating=False,
+        )
+        latest = None
+
+        async def consume():
+            nonlocal latest
+            async for output in self.worker._async_engine.generate(
+                prompt={"prompt_token_ids": request["ids"]}, sampling_params=params, request_id=identity
+            ):
+                latest = output.outputs[0]
+                record["generated_tokens"] = len(latest.token_ids)
+
+        task = asyncio.create_task(consume())
+        record["task"] = task
+        self.streams[identity] = record
+        try:
+            try:
+                await task
+            except asyncio.CancelledError:
+                if not record["migrating"]:
+                    raise
+            if self.version != version:
+                raise RuntimeError("Weights changed during a migrated generation request.")
+            return dict(
+                tokens=list(latest.token_ids) if latest else [],
+                finished=latest is not None and latest.finish_reason not in (None, "abort"),
+                version=version,
+                rank=self.worker._rank,
+                migrated=record["migrating"],
+            )
+        finally:
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+            await self.worker._async_engine.abort(identity)
+            self.streams.pop(identity, None)

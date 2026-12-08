@@ -6,6 +6,58 @@ import sys
 from pathlib import Path
 
 from audit_science_native_dynamic import audit_arm
+from rollout_resource_topology import ResourceTopology
+
+
+def audit_policy_events(name, events, stage, steps):
+    """Reject nominal policy wiring without its measurable execution effects."""
+    generations = [e for e in events if e.get("component_service") == "rollout"]
+    used = sorted({e["gpu"] for e in generations})
+    updates = [e for e in events if "online_observation" in e]
+    probes = [e["migration_probe"] for e in events if "migration_probe" in e]
+    if stage == "integration":
+        if not any(p["accepted"] and p["source_physically_released"] for p in probes):
+            raise ValueError("Integration requires real partial request continuation across devices.")
+        if not set(used) & {4, 5, 6, 7}:
+            raise ValueError("Integration requires generation on an initially environmental device.")
+    if stage == "policy_acceptance":
+        if steps != 2:
+            raise ValueError("Policy acceptance requires a real model version transition.")
+        if name == "dynarl_rollout":
+            changed = {
+                e["online_observation"]["component"]
+                for e in updates
+                if e["prediction_before"] != e["prediction_after"]
+            }
+            if changed != {"rollout", "tool"}:
+                raise ValueError("Both component throughput models require actual online updates.")
+        if name == "rlinf_fixed_workflow" and not set(used) & {4, 5, 6, 7}:
+            raise ValueError("The balanced RLinf cycle placement never expanded real generation.")
+    for event in events:
+        if event.get("policy") != name or "decision" not in event:
+            continue
+        decision = event["decision"]
+        if name == "dynarl_rollout" and decision["allocation"] != event["observed_allocation"]:
+            if decision["predicted_rate"] <= decision["current_rate"]:
+                raise ValueError("DynaRL committed a change without predicted strict improvement.")
+        if name == "rlinf_fixed_workflow":
+            allocation = decision["allocation"]
+            if allocation != ResourceTopology().balanced_cycle(not allocation["training"]):
+                raise ValueError("The RLinf cycle allocation differs from the paper balanced rule.")
+    return dict(used_generation_gpus=used, online_updates=len(updates), migration_probes=probes)
+
+
+def audit_priority(arm):
+    rows = [json.loads(line) for path in arm.glob("priority-trace.*.jsonl") for line in path.read_text().splitlines()]
+    progress = set()
+    for row in rows:
+        keys = [(-r["completed_tools"], -r["matched_tokens"]) for r in row["requests"]]
+        if keys != sorted(keys):
+            raise ValueError("Actual vLLM admission differs from DynaRL Algorithm 2.")
+        progress.update(r["completed_tools"] for r in row["requests"])
+    if progress != {0, 1, 2}:
+        raise ValueError("Actual engine priority evidence must cover all three Science request stages.")
+    return dict(scheduling_events=len(rows), completed_tool_counts=sorted(progress))
 
 
 def audit(root):
@@ -27,6 +79,9 @@ def audit(root):
         if control["error"]:
             raise ValueError(f"Resource controller failed for {name!r}.")
         events = control["events"]
+        policy_evidence = audit_policy_events(name, events, protocol["stage"], protocol["steps"])
+        if name == "dynarl_rollout":
+            policy_evidence["priority"] = audit_priority(arm)
         handoffs = [e for e in events if "actual" in e]
         decisions = [e for e in events if e.get("policy") == name and "decision" in e]
         if protocol["stage"] == "policy_acceptance" and not decisions:
@@ -72,6 +127,7 @@ def audit(root):
         rows.append(
             {
                 "arm": name,
+                **policy_evidence,
                 "complete": True,
                 "commands": len(commands),
                 "used_tool_gpus": sorted(used),

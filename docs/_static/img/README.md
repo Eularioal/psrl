@@ -66,4 +66,5 @@
 
 `paper-placement-integration-gap.png`／`.svg`：用八卡分区说明“生成释放 GPU 1 给工具”必须同步更新训练与工具归属；红框是未完整接线的风险示例，非实测故障。由 [plot_paper_baseline_acceptance.py](../../env-worker-deep-dive/env-service-verification/scripts/plot_paper_baseline_acceptance.py) 生成，配套[完整调度接入解释](../../env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。
 
-- `rollout-resource-ownership.png/.svg`：原生八卡训练／推理／环境借还布局，训练工作流固定。调用 `plot_paper_baseline_acceptance.rollout_ownership()` 生成，正文见[资源策略接入](../../env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。
+- `rollout-resource-ownership.png/.svg`：八卡布局示意，展示环境转生成、RLinf均分及六生成上界下的训练召回。图中上界为可执行候选，尚非策略实测。调用 `plot_paper_baseline_acceptance.rollout_ownership()` 生成。
+- `rollout-shared-host-admission.png/.svg`：用同一个容器A的CPU核心、主存及下一条GPU命令说明全共享池宿主准入修复。调用 `plot_paper_baseline_acceptance.shared_host_admission()` 生成。两图的状态和证据见[资源策略接入主文档](../../env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。

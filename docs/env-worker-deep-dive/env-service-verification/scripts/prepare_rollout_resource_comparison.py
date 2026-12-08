@@ -9,17 +9,22 @@ from pathlib import Path
 
 import yaml
 from experiment_source import manifest
+from prepare_paper_priority_training import install_priority
 from prepare_rlinf_science_dynamic import COMMIT, REPO, SCRIPTS, write
 from prepare_science_common_backend import main as prepare_common
 from prepare_vision_fleet import replace_once
-from rollout_resource_policies import RolloutResourcePolicy, legal_allocations
+from rollout_resource_policies import RolloutResourcePolicy
+from rollout_resource_topology import ResourceTopology
 
 MODULES = (
     "rollout_resource_policies.py",
+    "rollout_resource_topology.py",
+    "rollout_service_metrics.py",
     "rollout_resource_service.py",
     "rollout_training_adapter.py",
     "rollout_training_gate.py",
     "rollout_engine_adapter.py",
+    "probe_rollout_resource_migration.py",
     "paper_dynarl_scheduler.py",
     "paper_rlinf_scheduler.py",
     "native_dynarl_policy.py",
@@ -81,24 +86,57 @@ def freeze_profile(path, root, fingerprint):
     """Bind decisions to completed calibration evidence and an immutable local copy."""
     content = path.read_bytes()
     profile = json.loads(content)
-    calibration = Path(profile["calibration_root"])
-    protocol = json.loads((calibration / "protocol.json").read_text())
-    receipt = json.loads((calibration / "resource-acceptance.json").read_text())
-    if (
-        protocol["stage"] != "calibration"
-        or not receipt["accepted"]
-        or json.loads((calibration / "queue.json").read_text())["status"] != "complete"
-        or profile["calibration_task_hash"] != protocol["tasks_sha256"]
-        or profile["calibration_source_manifest"] != protocol["source_manifest"]
-        or fingerprints(protocol["source_manifest"])[0] != fingerprint
-        or profile["runtime_fingerprint"] != fingerprint
-    ):
-        raise ValueError("Measured profiles require completed calibration on this backend.")
-    if manifest(calibration / "source") != protocol["source_manifest"]:
-        raise ValueError("Calibration source changed after its real GPU execution.")
+    for calibration in map(Path, profile["calibration_roots"]):
+        protocol = json.loads((calibration / "protocol.json").read_text())
+        receipt = json.loads((calibration / "resource-acceptance.json").read_text())
+        if (
+            protocol["stage"] != "calibration"
+            or not receipt["accepted"]
+            or json.loads((calibration / "queue.json").read_text())["status"] != "complete"
+            or profile["calibration_task_hash"] != protocol["tasks_sha256"]
+            or profile["calibration_source_manifest"] != protocol["source_manifest"]
+            or fingerprints(protocol["source_manifest"])[0] != fingerprint
+            or profile["runtime_fingerprint"] != fingerprint
+        ):
+            raise ValueError("Measured profiles require completed calibration on this backend.")
+        if manifest(calibration / "source") != protocol["source_manifest"]:
+            raise ValueError("Calibration source changed after its real GPU execution.")
     destination = root / "resource-profile.json"
     destination.write_bytes(content)
     return destination, hashlib.sha256(content).hexdigest()
+
+
+def retain_round_source(calibration, source, root):
+    """Keep later arms on the same measured round while recording concurrent worktree changes."""
+    protocol = json.loads((calibration / "protocol.json").read_text())
+    receipt = json.loads((calibration / "resource-acceptance.json").read_text())
+    frozen = manifest(calibration / "source")
+    if protocol["stage"] != "calibration" or not receipt["accepted"] or frozen != protocol["source_manifest"]:
+        raise ValueError("Round reuse requires unchanged, accepted calibration source.")
+    current = manifest(source)
+    write(
+        root / "round-source-audit.json",
+        {
+            "frozen_from": str(calibration),
+            "purpose": "Continue the same calibrated comparison round",
+            "current_preparation_manifest": current,
+            "execution_manifest": frozen,
+            "working_tree_drift": sorted(k for k in current.keys() | frozen.keys() if current.get(k) != frozen.get(k)),
+        },
+    )
+    shutil.rmtree(source)
+    shutil.copytree(calibration / "source", source, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    return calibration / protocol["arms"][0] / "config.yaml"
+
+
+def workload_config(config):
+    """Remove only output locations and stage controls from the calibration configuration contract."""
+    result = json.loads(json.dumps(config))
+    for key in ("max_steps", "output_dir", "experiment_name"):
+        result["runner"].pop(key, None)
+    result["data"].pop("train_data_paths", None)
+    result.pop("science", None)
+    return result
 
 
 def install_backend(source):
@@ -115,7 +153,34 @@ def install_backend(source):
         "            from science_env_bridge import NativeEngineBridge\n",
         "            from rollout_engine_adapter import MeasuredEngineBridge as NativeEngineBridge\n",
     )
+    install_priority(source)
+    replace_once(
+        worker,
+        '                result = await rpc(self._cfg.science.socket, "generate", ids=ids, remaining=remaining)\n',
+        "                from paper_request_context import ACTIVE_TRAJECTORY\n"
+        "                current = ACTIVE_TRAJECTORY.get()\n"
+        '                result = await rpc(self._cfg.science.socket, "generate", ids=ids, remaining=remaining,\n'
+        '                                   session_id=current.task["id"], completed_tools=len(current.tools))\n',
+    )
+    native_worker = source / "rlinf-author/rlinf/workers/rollout/vllm/vllm_worker.py"
+    replace_once(
+        native_worker,
+        '            engine_kwargs["scheduler_cls"] = "paper_vllm_priority.DynaRLScheduler"\n',
+        "            import os\n"
+        '            os.environ["DYNA_RL_PRIORITY_TRACE"] = str(self._cfg.science.output) + "/priority-trace"\n'
+        '            engine_kwargs["scheduler_cls"] = "paper_vllm_priority.DynaRLScheduler"\n',
+    )
     runner = source / "run_rlinf_science_dynamic.py"
+    replace_once(
+        runner,
+        '    os.environ["PSRL_RLINF_NODE_GPU_BUDGET"] = "4"\n',
+        '    os.environ["PSRL_RLINF_NODE_GPU_BUDGET"] = "8"\n',
+    )
+    replace_once(
+        runner,
+        "                           num_gpus=4, num_cpus=32, include_dashboard=False)",
+        "                           num_gpus=8, num_cpus=32, include_dashboard=False)",
+    )
     replace_once(
         runner, 'str(root / "source/science_env_service.py")', 'str(root / "source/rollout_resource_service.py")'
     )
@@ -161,10 +226,12 @@ def validate_native_config(config):
     placement = cluster["component_placement"]
     if {key: str(placement[key]) for key in ("actor", "rollout", "inference")} != {
         "actor": "0",
-        "rollout": "1-2",
+        "rollout": "1-2,4-7",
         "inference": "3",
     }:
-        raise ValueError("This native adapter supports one trainer, two generators and one fixed forward GPU.")
+        raise ValueError(
+            "This native adapter supports one trainer, six generator endpoints and one fixed forward GPU."
+        )
     if config["runner"]["enable_dynamic_batch_size"]:
         raise ValueError("The comparison must preserve fixed batch boundaries.")
     if not all(config["actor"][key] for key in ("offload_weight", "offload_grad", "offload_optimizer")):
@@ -176,8 +243,10 @@ def main(args):
         raise ValueError("Formal comparisons require two or ten policy steps.")
     if args.stage == "comparison" and (args.profile is None or args.acceptance is None):
         raise ValueError("Formal comparison requires measured calibration and GPU integration acceptance.")
-    if args.stage == "policy_acceptance" and (args.profile is None or args.steps != 1):
-        raise ValueError("Policy acceptance requires measured calibration and exactly one bounded step.")
+    if args.stage == "policy_acceptance" and (args.profile is None or args.steps != 2):
+        raise ValueError(
+            "Policy acceptance requires measured calibration and two bounded steps with a weight version transition."
+        )
     if args.stage == "integration" and args.steps != 1:
         raise ValueError("The bounded integration probe uses one step.")
     prepare_common(args)
@@ -187,6 +256,11 @@ def main(args):
     for name in MODULES:
         shutil.copy2(SCRIPTS / name, source / name)
     install_backend(source)
+    round_config = None
+    if getattr(args, "frozen_round", None) is not None:
+        if args.stage not in ("policy_acceptance", "comparison"):
+            raise ValueError("A new calibration or integration attempt must use the latest working tree.")
+        round_config = retain_round_source(args.frozen_round, source, root)
     frozen_manifest = manifest(source)
     fingerprint, policy_fingerprint = fingerprints(frozen_manifest)
     profile_path, profile_hash = (None, None)
@@ -212,7 +286,9 @@ def main(args):
     elif args.stage == "integration":
         arms = ["integration"]
     else:
-        arms = [f"calibration-{index}" for index in range(4)]
+        selected = getattr(args, "calibration_indices", None)
+        selected = list(range(len(ResourceTopology().calibration_allocations()))) if selected is None else selected
+        arms = [f"calibration-{index}" for index in selected]
     dataset = root / "tasks.jsonl"
     rows = [json.loads(line) for line in dataset.read_text().splitlines()]
     expanded = []
@@ -227,7 +303,7 @@ def main(args):
             sort_keys=True,
         ).encode()
     ).hexdigest()
-    targets = legal_allocations(True)
+    targets = ResourceTopology().calibration_allocations()
     conditions = {}
     for index, name in enumerate(arms):
         arm = root / name
@@ -235,13 +311,22 @@ def main(args):
             shutil.copytree(base, arm)
         config = yaml.safe_load((arm / "config.yaml").read_text())
         config["cluster"].update(auto_scheduler=False, use_pre_process_policy=False)
+        config["cluster"]["component_placement"]["rollout"] = "1-2,4-7"
         config["data"]["rollout_batch_size"] = args.groups
         config["rollout"]["vllm"]["enable_prefix_caching"] = True
         config["runner"].update(output_dir=str(arm), experiment_name=name)
         tag = "resource-" + hashlib.sha256(str(arm).encode()).hexdigest()[:12]
         socket = "/tmp/" + tag + ".sock"
-        config["science"].update(output=str(arm), socket=socket, env_backend=True, node_ip=args.node)
+        config["science"].update(
+            output=str(arm),
+            socket=socket,
+            env_backend=True,
+            node_ip=args.node,
+            paper_priority=name == "dynarl_rollout",
+        )
         validate_native_config(config)
+        if round_config and workload_config(config) != workload_config(yaml.safe_load(round_config.read_text())):
+            raise ValueError("Training configuration drifted from this round's calibrated workload.")
         (arm / "config.yaml").write_text(yaml.safe_dump(config, sort_keys=False))
         settings = json.loads((arm / "tools.json").read_text())
         settings.update(
@@ -255,6 +340,8 @@ def main(args):
             pool_slots=8,
             slots_per_gpu=1,
             groups=args.groups,
+            generation_devices=list(ResourceTopology().generation_devices),
+            integration_probe=args.stage == "integration",
             runtime_fingerprint=fingerprint,
             test_task_hash=task_hash,
             reservation="episode" if name == "episode_static" else "command",
@@ -263,7 +350,9 @@ def main(args):
             migration={"enabled": False},
         )
         if args.stage in ("integration", "calibration"):
-            settings["calibration_allocation"] = targets[-1] if args.stage == "integration" else targets[index]
+            settings["calibration_allocation"] = (
+                targets[-1] if args.stage == "integration" else targets[int(name.split("-")[-1])]
+            )
         if profile_path:
             settings["resource_profile"] = str(profile_path)
         write(arm / "tools.json", settings)
@@ -275,6 +364,9 @@ def main(args):
             "training_offload": "common",
             "calibration_allocation": settings.get("calibration_allocation"),
             "container_reuse": name != "episode_static",
+            "paper_priority": name == "dynarl_rollout",
+            "request_affinity": name == "dynarl_rollout",
+            "partial_request_migration": name == "dynarl_rollout",
         }
     protocol = json.loads((root / "protocol.json").read_text())
     protocol.update(
@@ -289,6 +381,8 @@ def main(args):
         dataset_selections=selections,
         dataset_manifest=manifest(root / "datasets"),
         source_commit=COMMIT,
+        generation_devices=list(ResourceTopology().generation_devices),
+        feasible_allocations=ResourceTopology().allocations(True),
         max_arm_s=1200 if args.steps <= 2 else 6000,
         max_queue_s=len(arms) * (1200 if args.steps <= 2 else 6000) + 300,
         expected={
@@ -299,7 +393,8 @@ def main(args):
         comparison_conditions=conditions,
         scope="Fixed workflow GPU ownership policy adaptation. Training rank and batch order fixed. "
         "Forward GPU 3 remains protected. Single training rank can lend only after offload. "
-        "At most two precreated generation replicas. No training or generation scale-out. "
+        "Six precreated generation endpoints, one to six active, and one to six environment devices. "
+        "The entire feasible count space is available. Trainer and forward topology remain fixed. "
         "Eight containers, two CPUs and 8 GiB each. One command per GPU. "
         "Episode container lifecycle remains a separately disclosed difference.",
     )
@@ -349,6 +444,8 @@ if __name__ == "__main__":
     )
     parser.add_argument("--steps", type=int, default=1)
     parser.add_argument("--groups", type=int, default=16)
+    parser.add_argument("--calibration-indices", nargs="+", type=int)
     parser.add_argument("--profile", type=Path)
     parser.add_argument("--acceptance", type=Path)
+    parser.add_argument("--frozen-round", type=Path)
     main(parser.parse_args())

@@ -30,6 +30,19 @@ class Component:
 class CalibratedThroughput(ThroughputModel):
     """Require each proposed allocation to have actual profiling evidence."""
 
+    def __init__(self, observations):
+        self.calibration = None
+        super().__init__(observations)
+        self.calibration = tuple(self.rows)
+        self.online = []
+
+    def observe(self, row):
+        super().observe(row)
+        if self.calibration is not None:
+            # Retain calibration coverage when a long run revisits an infrequent allocation.
+            self.online = [*self.online, dict(row)][-256:]
+            self.rows = [*self.calibration, *self.online]
+
     def predict(self, resources, queue, length):
         if resources not in {row["resources"] for row in self.rows}:
             raise ValueError(f"GPU count {resources!r} has no measured profile.")

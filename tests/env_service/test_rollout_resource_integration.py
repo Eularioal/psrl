@@ -14,13 +14,15 @@ SCRIPTS = Path(__file__).resolve().parents[2] / "docs/env-worker-deep-dive/env-s
 sys.path.insert(0, str(SCRIPTS))
 from rollout_resource_policies import RolloutResourcePolicy, legal_allocations
 from rollout_resource_service import ResourceEnvService, router_config
+from rollout_resource_topology import ResourceTopology
+from rollout_service_metrics import ServiceWindows
 from rollout_training_adapter import RecallChannel
 from rollout_training_gate import ReleasedTrainingGate
 
 
 def profile_data():
     observations = []
-    for role, counts, speed in (("rollout", (1, 2), 100), ("tool", (4, 5, 6), 1)):
+    for role, counts, speed in (("rollout", range(1, 7), 100), ("tool", range(1, 7), 1)):
         for count in counts:
             for queue in (8, 16):
                 for length in (16, 32):
@@ -34,7 +36,8 @@ def profile_data():
                         }
                     )
     return {
-        "schema": 1,
+        "schema": 2,
+        "generation_devices": list(ResourceTopology().generation_devices),
         "groups": 16,
         "calibration_task_hash": "cpu-fixture-calibration",
         "runtime_fingerprint": "cpu-fixture",
@@ -65,11 +68,15 @@ def make_policy(tmp_path, name):
 def test_rlinf_fixed_plan_uses_actual_joint_measurements_and_preserves_batch(tmp_path):
     policy = make_policy(tmp_path, "rlinf_fixed_workflow")
     first = policy.choose(0, legal_allocations(False)[0], {}, {}, training_available=True, phase=1)
-    assert first["allocation"] == {"training": 0, "rollout": 1, "tool": 6}, "Measured winner must be applied."
+    assert first["allocation"] == {"training": 0, "rollout": 4, "tool": 3}, (
+        "The paper balanced cycle placement must be applied."
+    )
     assert first["chunk"] == 16, "The original whole rollout batch must be preserved."
     assert first["mode"] == "cycle", "The generation and tool loop must retain its measured joint cost."
     second = policy.choose(1, legal_allocations(False)[0], {}, {}, training_available=False, phase=1)
-    assert second["allocation"] == {"training": 1, "rollout": 1, "tool": 5}, "Recall must exclude the trainer."
+    assert second["allocation"] == {"training": 1, "rollout": 3, "tool": 3}, (
+        "Recall must rebalance the remaining six devices."
+    )
 
 
 def test_dynarl_can_donate_idle_training_then_generation_to_tools(tmp_path):
@@ -96,9 +103,11 @@ def test_dynarl_can_donate_idle_training_then_generation_to_tools(tmp_path):
 def test_missing_allocation_profiles_fail_before_execution(tmp_path):
     path = tmp_path / "profile.json"
     data = profile_data()
-    data["joint_profiles"].pop()
+    data["joint_profiles"] = [
+        r for r in data["joint_profiles"] if r["allocation"] != ResourceTopology().balanced_cycle(True)
+    ]
     path.write_text(json.dumps(data))
-    with pytest.raises(ValueError, match="Every legal"):
+    with pytest.raises(ValueError, match="Both balanced"):
         RolloutResourcePolicy("rlinf_fixed_workflow", path, groups=16)
 
 
@@ -145,8 +154,12 @@ class Remote:
 
 def bare_service():
     service = ResourceEnvService.__new__(ResourceEnvService)
-    service.states = {0: "resident", 1: "resident"}
-    service.loads = {0: 0, 1: 0}
+    service.topology = ResourceTopology()
+    service.states = {rank: "resident" if rank < 2 else "borrowed" for rank in range(6)}
+    service.loads = {rank: 0 for rank in range(6)}
+    service.revision = 0
+    service.transitioning = False
+    service.windows = ServiceWindows()
     service.training = ReleasedTrainingGate()
     service.resource_policy = None
     service.events = []
@@ -196,6 +209,7 @@ def test_training_control_slot_cannot_host_a_baseline_episode():
 
     settings = {
         "gpus": [4, 5, 6, 7],
+        "generation_devices": list(ResourceTopology().generation_devices),
         "elastic": False,
         "node_ip": "127.0.0.1",
         "slots_per_gpu": 2,
@@ -347,3 +361,189 @@ def test_profile_fingerprints_keep_backend_changes_distinct_from_policy_changes(
     assert fingerprints(dict(initial, **{"paper_dynarl_scheduler.py": "d"}))[1] != policy
     assert fingerprints(dict(initial, **{"rollout_training_adapter.py": "d"}))[0] != backend
     assert fingerprints(dict(initial, **{"audit_rollout_resources.py": "d"})) == (backend, policy)
+
+
+def test_resource_space_includes_all_feasible_generation_environment_splits():
+    topology = ResourceTopology()
+    assert len(topology.allocations(False)) == 5
+    assert len(topology.allocations(True)) == 11
+    assert {a["rollout"] for a in topology.allocations(True)} == set(range(1, 7))
+    assert {a["tool"] for a in topology.allocations(True)} == set(range(1, 7))
+    assert all(sum(a.values()) == 7 and min(a["rollout"], a["tool"]) > 0 for a in topology.allocations(True))
+    assert topology.balanced_cycle(True) == dict(training=0, rollout=4, tool=3)
+
+
+def test_environment_donor_can_expand_generation_to_six_replicas(tmp_path):
+    policy = make_policy(tmp_path, "dynarl_rollout")
+    policy.dynamic.models["rollout"] = SimpleNamespace(predict=lambda count, queue, length: 10 * count)
+    policy.dynamic.models["tool"] = SimpleNamespace(predict=lambda count, queue, length: 100 * count)
+    allocation = dict(training=0, rollout=1, tool=6)
+    usage = {"training": {}, "rollout": {"generation": 1}, "tool": {str(g): 0 for g in range(6)}}
+    metrics = {role: dict(queue=16, length=32) for role in allocation}
+    for now in (0, 1, 2):
+        result = policy.choose(now, allocation, metrics, usage, training_available=True, phase=1)
+    assert result["allocation"] == dict(training=0, rollout=6, tool=1)
+    assert result["donor"] == "tool"
+    assert result["predicted_rate"] > result["current_rate"]
+
+
+def test_recall_retains_environment_capacity_after_generation_expands():
+    async def scenario():
+        service = bare_service()
+        await service.training.offer(1)
+        await service.apply_allocation(dict(training=0, rollout=6, tool=1), "test expansion")
+        assert service.events[-1]["devices"]["rollout"] == [1, 2, 4, 5, 6, 7]
+        await service.training_return(final=True)
+        assert service.allocation() == dict(training=1, rollout=5, tool=1)
+        assert not service.training.borrowed
+
+    asyncio.run(scenario())
+
+
+def test_alternating_service_bursts_update_without_simultaneous_queue_pressure():
+    windows = ServiceWindows(window_s=4, minimum_samples=4)
+    result = None
+    for index, start in enumerate((0, 0.2, 20, 20.2)):
+        result = windows.observe(
+            "rollout",
+            2,
+            dict(identity=str(index), started_at=start, finished_at=start + 0.1, queue=8, length=128),
+            epoch=1,
+        )
+    assert result["completed_units"] == 4
+    assert result["service_s"] == pytest.approx(0.4)
+    assert result["rate"] == pytest.approx(10)
+    assert result["component"] == "rollout"
+    with pytest.raises(ValueError, match="twice"):
+        windows.observe("rollout", 2, dict(identity="3", started_at=30, finished_at=31, queue=8, length=128), epoch=1)
+
+
+def test_uneven_fast_cycle_profile_cannot_override_rlinf_paper_rule(tmp_path):
+    values = profile_data()
+    for row in values["joint_profiles"]:
+        row["rollout_s"] = 1000 if row["allocation"] == ResourceTopology().balanced_cycle(True) else 1
+    path = tmp_path / "cycle.json"
+    path.write_text(json.dumps(values))
+    policy = RolloutResourcePolicy("rlinf_fixed_workflow", path, groups=16)
+    result = policy.choose(0, ResourceTopology().initial, {}, {}, training_available=True, phase=1)
+    assert result["allocation"] == dict(training=0, rollout=4, tool=3)
+    assert result["seconds"] >= 1000
+
+
+def test_acceptance_rejects_nominal_policy_without_online_effects():
+    from audit_rollout_resources import audit_policy_events
+
+    with pytest.raises(ValueError, match="actual online"):
+        audit_policy_events("dynarl_rollout", [], "policy_acceptance", 2)
+    with pytest.raises(ValueError, match="partial request"):
+        audit_policy_events("integration", [], "integration", 1)
+    events = [
+        dict(online_observation=dict(component=role), prediction_before=1, prediction_after=2)
+        for role in ("rollout", "tool")
+    ]
+    result = audit_policy_events("dynarl_rollout", events, "policy_acceptance", 2)
+    assert result["online_updates"] == 2, "Each component requires a real updated prediction."
+
+
+def test_migration_probe_preserves_actual_prefix_and_original_budget():
+    import hashlib
+
+    from probe_rollout_resource_migration import verify_migration
+
+    async def scenario():
+        service = bare_service()
+        service.version = 1
+        running, migrated = asyncio.Event(), asyncio.Event()
+        requests = []
+
+        async def role(rank, state):
+            service.states[rank] = state
+
+        async def engine(rank, method, **request):
+            if method == "status":
+                await running.wait()
+                return dict(requests=[dict(generated_tokens=4)])
+            if method == "migrate":
+                migrated.set()
+                return dict(requested=1, version=1)
+            assert method == "generate", "Only actual generation calls belong in this probe."
+            requests.append((rank, request))
+            if rank == 0:
+                running.set()
+                await migrated.wait()
+                return dict(tokens=[50, 51, 52, 53], migrated=True, finished=False, version=1)
+            return dict(
+                tokens=[54] * request["remaining"],
+                finished=True,
+                version=1,
+                input_sha256=hashlib.sha256(json.dumps(request["ids"]).encode()).hexdigest(),
+            )
+
+        service.engine, service.role = engine, role
+        await verify_migration(service)
+        assert requests[1][1]["ids"] == [42] * 128 + [50, 51, 52, 53], "Continuation must include generated tokens."
+        assert requests[1][1]["remaining"] == 252, "Migration must preserve the original total token budget."
+        assert service.allocation() == service.topology.initial, "Validation must restore the initial partition."
+
+    asyncio.run(scenario())
+
+
+def test_online_updates_preserve_infrequent_allocation_calibration():
+    from paper_dynarl_scheduler import CalibratedThroughput
+
+    seed = [dict(resources=count, queue=8, length=32, rate=count * 10) for count in range(1, 7)]
+    model = CalibratedThroughput(seed)
+    for _ in range(300):
+        model.observe(dict(resources=1, queue=8, length=32, rate=11))
+    assert len(model.rows) == len(seed) + 256, "Online history must stay bounded while preserving calibration."
+    assert model.predict(6, 8, 32) > 0, "An infrequent allocation must remain available after a long stable phase."
+
+
+def test_all_shared_command_pool_admits_host_only_after_binding():
+    from psrl.workers.env_service.ledger import EnvUnitLedger
+    from psrl.workers.env_service.node_policy import NodeRules
+    from psrl.workers.env_service.types import EnvDemand, EnvUnit
+
+    unit = EnvUnit(
+        "shared",
+        "node",
+        2,
+        8192,
+        (4,),
+        1,
+        90000,
+        gpu_reservation="command",
+        command_gpu_pool="pool",
+        shared_rollout_replica_rank=0,
+        model_headroom_mb=8192,
+    )
+    ledger = EnvUnitLedger([unit], NodeRules.build(policy="any"))
+    demand = EnvDemand(2, 8192, True, 4096)
+    assert ledger.try_admit("A", demand, "node").status == "wait", "Unbound endpoints must remain fenced."
+    ledger._blocked_units.discard("shared")
+    admitted = ledger.try_admit("A", demand, "node")
+    assert admitted.status == "granted", "All shared GPU pools still need independent host leases."
+    assert not admitted.lease.gpu_active, "Host admission must not grant GPU access."
+    assert admitted.lease.gpu_candidate_unit_ids == ("shared",), "Command selection must retain its control gate."
+    assert ledger.try_admit("B", demand, "node").status == "wait", "Host CPU and memory limits still apply."
+    ledger.block_gpu_cleanup(admitted.lease.lease_id, "shared")
+    ledger.release(admitted.lease.lease_id)
+    assert ledger.try_admit("C", demand, "node").status == "wait", "Unconfirmed cleanup must keep admission closed."
+
+
+def test_calibration_contract_ignores_locations_but_rejects_model_drift():
+    from prepare_rollout_resource_comparison import workload_config
+
+    base = dict(
+        runner=dict(max_steps=1, output_dir="cal", experiment_name="cal", seq_length=1024),
+        data=dict(train_data_paths=["cal.jsonl"], rollout_batch_size=16),
+        science=dict(paper_priority=False),
+        actor=dict(precision="fp16"),
+    )
+    other = json.loads(json.dumps(base))
+    other["runner"].update(max_steps=10, output_dir="test", experiment_name="test")
+    other["data"]["train_data_paths"] = ["test.jsonl"]
+    other["science"]["paper_priority"] = True
+    assert workload_config(base) == workload_config(other), "Only stage controls and locations may differ."
+    other["actor"]["precision"] = "bf16"
+    assert workload_config(base) != workload_config(other), "Precision changes invalidate measured calibration."

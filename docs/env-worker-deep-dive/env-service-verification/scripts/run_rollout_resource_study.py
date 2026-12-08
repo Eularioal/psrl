@@ -21,7 +21,7 @@ def write(path, value):
 
 
 def stop_remote(node, destination):
-    """Signal only this queue's validated timeout supervisor; its runner owns cleanup."""
+    """Signal this queue's validated timeout supervisor and let its runner clean up."""
     script = (
         "import os,signal; from pathlib import Path; "
         f"root=Path({str(destination)!r}); "
@@ -68,20 +68,20 @@ def main(args):
 
     signal.signal(signal.SIGTERM, terminate)
     try:
-        calibration_deadline = time.time() + 5100
+        calibration_deadline = time.time() + 9000
         while True:
             check()
-            queue = json.loads((args.calibration / "queue.json").read_text())
-            if queue["status"] == "complete":
+            queues = [json.loads((root / "queue.json").read_text()) for root in args.calibration]
+            if all(queue["status"] == "complete" for queue in queues):
                 break
-            if queue["status"] == "failed" or time.time() > calibration_deadline:
+            if any(queue["status"] == "failed" for queue in queues) or time.time() > calibration_deadline:
                 raise RuntimeError("Independent calibration failed or exceeded its bounded waiting budget.")
             time.sleep(15)
         profile = root / "measured-profile.json"
         collect(args.calibration, profile)
         state["completed"].append("calibration")
         acceptance = None
-        for stage, steps in (("policy_acceptance", 1), ("comparison", 2), ("comparison", 10)):
+        for stage, steps in (("policy_acceptance", 2), ("comparison", 2), ("comparison", 10)):
             check()
             destination = root / f"{stage}-{steps}"
             state.update(status="preparing", active_case=destination.name)
@@ -96,6 +96,7 @@ def main(args):
                     groups=args.groups,
                     profile=profile,
                     acceptance=acceptance,
+                    frozen_round=args.calibration[0],
                 )
             )
             limit = json.loads((destination / "protocol.json").read_text())["max_queue_s"] + 180
@@ -155,7 +156,7 @@ def main(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--calibration", type=Path, required=True)
+    parser.add_argument("--calibration", nargs="+", type=Path, required=True)
     parser.add_argument("--author-repo", type=Path, default=Path("/tmp/psrl-native-baselines-20261204/rlinf"))
     parser.add_argument("--node", required=True)
     parser.add_argument("--groups", type=int, default=16)

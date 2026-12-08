@@ -166,36 +166,84 @@ if __name__ == "__main__":
 
 
 def rollout_ownership():
-    """Explain the measured device handoff while retaining the fixed training workflow."""
+    """Show feasible resource reversal and the independent lifetime of host leases."""
     root = Path(__file__).resolve().parents[3]
     font = FontProperties(fname="/usr/share/fonts/google-droid/DroidSansFallback.ttf")
-    fig, ax = plt.subplots(figsize=(8, 5.3), dpi=130)
+    fig, ax = plt.subplots(figsize=(8, 5.8), dpi=100)
     fig.patch.set_facecolor("#f4f7fb")
-    ax.set(xlim=(0, 8), ylim=(0, 5.3))
+    ax.set(xlim=(0, 8), ylim=(0, 5.8))
     ax.axis("off")
 
     def label(x, y, value, size=12, **kwargs):
         ax.text(x, y, value, fontproperties=font, fontsize=size, va="center", **kwargs)
 
-    colors = {"训练": "#d5c3ee", "推理": "#acd6f6", "环境": "#ffd19e", "前向": "#d2d9df"}
-    label(.2, 5, "固定训练流程，只改变 GPU 的持有与交接", 16)
-    label(.2, 4.6, "原生八卡验收：GPU 3 固定做前向，其余卡记录唯一归属。", 11)
-    rows = [(3.75, "① 同步权重后", ["训练", "推理", "推理", "前向", "环境", "环境", "环境", "环境"]),
-            (2.65, "② Rollout 借卡", ["环境", "环境", "推理", "前向", "环境", "环境", "环境", "环境"]),
-            (1.55, "③ 首批数据到达", ["训练", "环境", "推理", "前向", "环境", "环境", "环境", "环境"])]
+    colors = {"训练": "#d5c3ee", "生成": "#acd6f6", "环境": "#ffd19e", "前向": "#d2d9df"}
+    label(.2, 5.53, "同一八卡池：环境卡也能转为生成卡", 16)
+    label(.2, 5.12, "实现布局示意：固定训练并行配置，GPU 3 始终做前向。", 12)
+    rows = [
+        (4.25, "① 初始分区：2 生成、4 环境", ["训练", "生成", "生成", "前向", "环境", "环境", "环境", "环境"]),
+        (3.20, "② 训练已释放：RLinf 循环均分为 4 生成、3 环境",
+         ["环境", "生成", "生成", "前向", "生成", "生成", "环境", "环境"]),
+        (2.15, "③ DynaRL 可选上界：6 生成、1 环境（非实测决策）",
+         ["环境", "生成", "生成", "前向", "生成", "生成", "生成", "生成"]),
+        (1.10, "④ 训练召回 0：先把 7 交还环境，保留任务进展空间",
+         ["训练", "生成", "生成", "前向", "生成", "生成", "生成", "环境"]),
+    ]
     for y, title, roles in rows:
-        label(.2, y + .55, title, 12)
+        label(.2, y + .51, title, 12)
         for gpu, role in enumerate(roles):
             x = .25 + gpu * .95
-            ax.add_patch(FancyBboxPatch((x, y - .2), .84, .5, boxstyle="round,pad=.02",
+            ax.add_patch(FancyBboxPatch((x, y - .12), .84, .45, boxstyle="round,pad=.02",
                                        facecolor=colors[role], edgecolor="white"))
-            label(x + .42, y + .05, f"{gpu} {role}", 12, ha="center")
-    label(2.05, 3.20, "训练确认释放＋推理排空休眠 → 环境才能进入", 11, color="#914e09")
-    label(2.05, 2.10, "停止准入 → 等命令释放 → 训练恢复原卡", 11, color="#654392")
-    label(.2, .85, "批次、更新顺序、训练卡数不变；首批 CPU 数据只接收一次。", 12)
-    label(.2, .45, "成本计入归还等待和恢复；训练卡有 CUDA 残留，按保留预算核验。", 11)
-    label(.2, .10, "图示接线边界：原生单训练卡；两种策略的性能须独立校准后比较。", 10)
+            label(x + .42, y + .10, f"{gpu} {role}", 12, ha="center")
+    label(.2, .50, "每次转卡：关闭新准入 → 结束或迁移旧请求 → 核实释放 → 开放。", 12)
+    label(.2, .16, "6 个生成端点预先创建；休眠端点保留 CPU 状态和少量 CUDA 上下文。", 11)
     fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
     for suffix in ("png", "svg"):
         fig.savefig(root / f"_static/img/rollout-resource-ownership.{suffix}")
+    plt.close(fig)
+
+
+def shared_host_admission():
+    """Explain why all model controlled pools still need independently charged CPU hosts."""
+    root = Path(__file__).resolve().parents[3]
+    font = FontProperties(fname="/usr/share/fonts/google-droid/DroidSansFallback.ttf")
+    fig, ax = plt.subplots(figsize=(8, 5.5), dpi=100)
+    fig.patch.set_facecolor("#f4f7fb")
+    ax.set(xlim=(0, 8), ylim=(0, 5.5))
+    ax.axis("off")
+
+    def label(x, y, value, size=12, **kwargs):
+        ax.text(x, y, value, fontproperties=font, fontsize=size, va="center", **kwargs)
+
+    def box(x, y, w, h, color):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=.035", facecolor=color, edgecolor="none"))
+
+    label(.2, 5.2, "容器有地方住，与命令有 GPU 可用，是两次准入", 16)
+    label(.2, 4.76, "场景：所有 GPU 均受模型控制门管理，环境请求 A 需要 2 CPU、8 GiB。", 11)
+    box(.2, 3.75, 7.55, .65, "#f9d4d2")
+    label(.35, 4.10, "旧筛选：看到共享 GPU 标签就排除宿主 → A 连容器都建不了。", 12)
+    label(.25, 3.40, "① A 的容器留在同一节点，宿主资源持续记账", 12)
+    box(.25, 2.34, 2.0, .77, "#c9ead9")
+    label(1.25, 2.74, "容器 A / checkpoint", 11, ha="center")
+    for index in range(2):
+        box(2.65 + index * .68, 2.34, .55, .77, "#8bcdb0")
+        label(2.93 + index * .68, 2.74, "CPU", 10, ha="center")
+    for index in range(8):
+        box(4.35 + index * .40, 2.34, .34, .77, "#b4dfc9")
+    label(5.95, 2.74, "A 的 8 GiB 主存", 11, ha="center")
+    label(.25, 1.95, "② GPU 访问逐条获准；换卡只移动设备预算", 12)
+    box(.25, .93, 2.0, .67, "#acd6f6")
+    label(1.25, 1.27, "GPU 4：模型恢复", 11, ha="center")
+    box(2.65, .93, 2.15, .67, "#c9ead9")
+    label(3.73, 1.27, "A 的下一条命令", 11, ha="center")
+    box(5.45, .93, 2.25, .67, "#ffd19e")
+    label(6.58, 1.27, "GPU 0：已借给环境", 11, ha="center")
+    ax.annotate("", xy=(5.38, 1.27), xytext=(4.85, 1.27),
+                arrowprops=dict(arrowstyle="->", lw=2, color="#ba762b"))
+    label(.2, .56, "修复保留独立宿主优先；控制门未绑定或清理未确认时仍等待。", 12)
+    label(.2, .20, "CPU 回归：旧版拒绝；新版绑定后通过且 gpu_active=false。实机另验。", 11)
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
+    for suffix in ("png", "svg"):
+        fig.savefig(root / f"_static/img/rollout-shared-host-admission.{suffix}")
     plt.close(fig)
