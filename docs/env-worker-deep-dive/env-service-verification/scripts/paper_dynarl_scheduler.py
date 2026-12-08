@@ -144,6 +144,21 @@ class DynamicPlanner:
                         )
             # Algorithm 1 returns the first dynamic component meeting its donor predicate.
             break
+        # Section 5.1.2 adds the commit condition omitted from Algorithm 1's pseudocode:
+        # enact the best feasible candidate only when it strictly improves current throughput.
+        if result["donor"] is not None and result["predicted_rate"] <= current_rate:
+            result["uncommitted_proposal"] = {
+                "allocation": result["allocation"],
+                "predicted_rate": result["predicted_rate"],
+                "donor": result["donor"],
+            }
+            result.update(
+                allocation=dict(allocation),
+                predicted_rate=current_rate,
+                rates=current_rates,
+                donor=None,
+                reason="no_strict_improvement",
+            )
         return result
 
 

@@ -286,27 +286,30 @@ def test_closed_engine_reports_absence_without_inventing_zero_utilization():
     asyncio.run(scenario())
 
 
-def test_dynarl_original_algorithm_selects_best_legal_reduction_without_extra_gain_gate():
+@pytest.mark.parametrize("rollout_rate", [30, 100])
+def test_dynarl_selects_best_candidate_but_commits_only_strict_improvement(rollout_rate):
     from paper_dynarl_scheduler import Component, DynamicPlanner
 
     planner = DynamicPlanner(
         [Component("rollout", (1, 2), True, 1), Component("tool", (1, 2), False, 1)],
-        [
-            dict(component=name, resources=count, queue=queue, length=32, rate=rate * count)
-            for name, rate in (("rollout", 30), ("tool", 100))
-            for count in (1, 2)
-            for queue in (8, 16)
-        ],
+        [],
         window_s=2,
     )
+    # Exact predictors isolate the commit rule from regression approximation error.
+    planner.models = {
+        "rollout": SimpleNamespace(predict=lambda resources, queue, length: rollout_rate * resources),
+        "tool": SimpleNamespace(predict=lambda resources, queue, length: 100 * resources),
+    }
     for now in (0, 1, 2):
         planner.sample("rollout", now, {"gpu1": 0, "gpu2": 0})
     result = planner.choose(
         2, dict(rollout=2, tool=1), {name: dict(queue=8, length=32) for name in planner.components}, 3
     )
-    assert result["allocation"] == dict(rollout=1, tool=2)
-    assert result["predicted_rate"] < result["current_rate"]
-    assert result["reason"] == "best_feasible_reduction"
+    assert result["allocation"] == dict(rollout=2, tool=1)
+    assert result["uncommitted_proposal"]["allocation"] == dict(rollout=1, tool=2)
+    assert result["uncommitted_proposal"]["predicted_rate"] <= result["current_rate"]
+    assert result["predicted_rate"] == result["current_rate"]
+    assert result["reason"] == "no_strict_improvement"
 
 
 def test_calibration_and_evaluation_split_keeps_labels_and_images_aligned(tmp_path):
