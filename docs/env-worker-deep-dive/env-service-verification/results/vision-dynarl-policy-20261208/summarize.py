@@ -49,7 +49,7 @@ def main():
                 "nonzero_gradient_steps": sum(v.get("actor/grad_norm", 0) != 0 for v in data["steps"].values()),
                 "analysis_sha256": hashlib.sha256((folder / "analysis.json").read_bytes()).hexdigest(),
             })
-    output = {"scope": "Existing completed single sequential run per arm. Real GPU scheduling workload with zero policy gradients.", "source_commit": read(ROOT / "plan.json")["commit"], "same_source_manifest_verified": True, "all_eight_physical_releases_verified": True, "rows": rows}
+    output = {"scope": "Existing completed single sequential run per arm. Real GPU scheduling workload. Command static and both dynamic arms have zero policy gradients.", "source_commit": read(ROOT / "plan.json")["commit"], "same_source_manifest_verified": True, "all_eight_physical_releases_verified": True, "rows": rows}
     (ROOT / "completed-comparison.json").write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n")
     font = "/usr/share/fonts/google-droid/DroidSansFallback.ttf"
     font_manager.fontManager.addfont(font)
@@ -70,11 +70,13 @@ def main():
         ax.spines[["top", "right"]].set_visible(False)
     fig.suptitle("真实 GPU 对照 · 两种动态策略的完整时间接近", fontsize=16)
     fig.text(.18, .92, "彩色为策略 step 累计，灰色为初始化、清理及其他间隔", fontsize=12)
-    fig.text(.02, .025, "Qwen3-8B · CIFAR-10 / COCO 各半 · 8 × H20 · 初始训练 2 / 推理 3 / 环境 3\n每组顺序单次运行；策略梯度为零，结果用于执行和调度性能比较。", fontsize=11)
+    fig.text(.02, .025, "Qwen3-8B · CIFAR-10 / COCO 各半 · 8 × H20 · 初始训练 2 / 推理 3 / 环境 3\n每组顺序单次运行；两动态组策略梯度为零，比较执行和调度性能。", fontsize=11)
     fig.tight_layout(rect=(0, .09, 1, .95))
     target = ROOT.parents[2] / "experiments/dynarl-policy-results"
     fig.savefig(target.with_suffix(".png"), dpi=100)
     fig.savefig(target.with_suffix(".svg"))
+    svg = target.with_suffix(".svg")
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
     print(json.dumps(output, ensure_ascii=False, indent=2))
 
 

@@ -1,5 +1,5 @@
 {
-  "scope": "Existing completed single sequential run per arm. Real GPU scheduling workload with zero policy gradients.",
+  "scope": "Existing completed single sequential run per arm. Real GPU scheduling workload. Command static and both dynamic arms have zero policy gradients.",
   "source_commit": "19180e68acceafa7bbd8725dbb94e257dcee3a07",
   "same_source_manifest_verified": true,
   "all_eight_physical_releases_verified": true,
