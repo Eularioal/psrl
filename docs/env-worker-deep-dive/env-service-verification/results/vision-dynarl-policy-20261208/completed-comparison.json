@@ -1,0 +1,168 @@
+{
+  "scope": "Existing completed single sequential run per arm. Real GPU scheduling workload with zero policy gradients.",
+  "source_commit": "19180e68acceafa7bbd8725dbb94e257dcee3a07",
+  "same_source_manifest_verified": true,
+  "all_eight_physical_releases_verified": true,
+  "rows": [
+    {
+      "steps": 2,
+      "arm": "episode_static",
+      "total_s": 951.2414290904999,
+      "initialization_s": 325.378568649292,
+      "training_steps_s": 594.6498375519877,
+      "environment_wait_mean_s": 0.08986966907978058,
+      "model_request_p95_s": 13.975077390670776,
+      "borrow_transitions": 0,
+      "restorations": 0,
+      "work": {
+        "steps": 2,
+        "trajectories": 80,
+        "commands": 160,
+        "requests": 240,
+        "environment_updates": 10240
+      },
+      "nonzero_gradient_steps": 0,
+      "analysis_sha256": "180ef21288e08c48af0ede860dfba2ac731ad5eb77588dce4d6936a01744328d"
+    },
+    {
+      "steps": 2,
+      "arm": "command_static",
+      "total_s": 736.5456101894379,
+      "initialization_s": 331.87989687919617,
+      "training_steps_s": 374.3189311530441,
+      "environment_wait_mean_s": 42.0471308901906,
+      "model_request_p95_s": 13.633058071136475,
+      "borrow_transitions": 0,
+      "restorations": 0,
+      "work": {
+        "steps": 2,
+        "trajectories": 80,
+        "commands": 160,
+        "requests": 240,
+        "environment_updates": 10240
+      },
+      "nonzero_gradient_steps": 0,
+      "analysis_sha256": "750bb84259b7292efb543ce97036dcc1a3114bb343e78331750f6f7b17f7682f"
+    },
+    {
+      "steps": 2,
+      "arm": "dynarl_algorithm1",
+      "total_s": 725.7048561573029,
+      "initialization_s": 347.1287763118744,
+      "training_steps_s": 337.028752389946,
+      "environment_wait_mean_s": 18.16437256038189,
+      "model_request_p95_s": 13.518492221832275,
+      "borrow_transitions": 2,
+      "restorations": 0,
+      "work": {
+        "steps": 2,
+        "trajectories": 80,
+        "commands": 160,
+        "requests": 240,
+        "environment_updates": 10240
+      },
+      "nonzero_gradient_steps": 0,
+      "analysis_sha256": "e5d3697af03692c1b59d4f78d66d10fc7b559afcea54bd0687b57f7644e77c11"
+    },
+    {
+      "steps": 2,
+      "arm": "command_elastic",
+      "total_s": 705.4083020687103,
+      "initialization_s": 325.9588613510132,
+      "training_steps_s": 345.3724327200325,
+      "environment_wait_mean_s": 25.03361949324608,
+      "model_request_p95_s": 13.725199460983276,
+      "borrow_transitions": 2,
+      "restorations": 0,
+      "work": {
+        "steps": 2,
+        "trajectories": 80,
+        "commands": 160,
+        "requests": 240,
+        "environment_updates": 10240
+      },
+      "nonzero_gradient_steps": 0,
+      "analysis_sha256": "820dfe8feb4afb47a6520e147d76c73f15f7acc557b919df530112dcbc596c46"
+    },
+    {
+      "steps": 10,
+      "arm": "episode_static",
+      "total_s": 3234.8563446998596,
+      "initialization_s": 325.2512354850769,
+      "training_steps_s": 2879.3888193450402,
+      "environment_wait_mean_s": 0.11451074987649917,
+      "model_request_p95_s": 8.936346292495728,
+      "borrow_transitions": 0,
+      "restorations": 0,
+      "work": {
+        "steps": 10,
+        "trajectories": 400,
+        "commands": 800,
+        "requests": 1200,
+        "environment_updates": 51200
+      },
+      "nonzero_gradient_steps": 1,
+      "analysis_sha256": "8b5821f5652d5db43c39c65675bcc931afc95f8e026c9fcc51bed73c2bccaaae"
+    },
+    {
+      "steps": 10,
+      "arm": "command_static",
+      "total_s": 1913.2638885974884,
+      "initialization_s": 327.34427213668823,
+      "training_steps_s": 1559.7387677010847,
+      "environment_wait_mean_s": 45.08213522553444,
+      "model_request_p95_s": 10.528530836105347,
+      "borrow_transitions": 0,
+      "restorations": 0,
+      "work": {
+        "steps": 10,
+        "trajectories": 400,
+        "commands": 800,
+        "requests": 1200,
+        "environment_updates": 51200
+      },
+      "nonzero_gradient_steps": 0,
+      "analysis_sha256": "1bf754997a10cd34989cb5a977f09337136ffa523dcf4b78571c8f6b67d4e11e"
+    },
+    {
+      "steps": 10,
+      "arm": "dynarl_algorithm1",
+      "total_s": 1769.2401933670044,
+      "initialization_s": 326.3277282714844,
+      "training_steps_s": 1405.3872673219303,
+      "environment_wait_mean_s": 20.661126105189325,
+      "model_request_p95_s": 19.499669075012207,
+      "borrow_transitions": 10,
+      "restorations": 8,
+      "work": {
+        "steps": 10,
+        "trajectories": 400,
+        "commands": 800,
+        "requests": 1200,
+        "environment_updates": 51200
+      },
+      "nonzero_gradient_steps": 0,
+      "analysis_sha256": "bd09da4a5eeab8448d38cbb4d2889bc5a7a8836d38b87a61dcb13896e2735da2"
+    },
+    {
+      "steps": 10,
+      "arm": "command_elastic",
+      "total_s": 1764.500937461853,
+      "initialization_s": 335.3183214664459,
+      "training_steps_s": 1394.7485042120097,
+      "environment_wait_mean_s": 20.8934125956893,
+      "model_request_p95_s": 17.499549627304077,
+      "borrow_transitions": 7,
+      "restorations": 5,
+      "work": {
+        "steps": 10,
+        "trajectories": 400,
+        "commands": 800,
+        "requests": 1200,
+        "environment_updates": 51200
+      },
+      "nonzero_gradient_steps": 0,
+      "analysis_sha256": "74b59098aa337eec7fce080b91947d0e5fbeb57c03c5cd5a0784ce6299764059"
+    }
+  ]
+}

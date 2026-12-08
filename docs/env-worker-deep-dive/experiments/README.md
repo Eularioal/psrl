@@ -1,5 +1,7 @@
 # Env 实验与验证入口
 
+DynaRL Algorithm 1 与完整方案的两步、十步 GPU 对照已完成，结果与初始化拆分见[同后端策略比较](../milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。结果图由本轮 [summarize.py](../env-service-verification/results/vision-dynarl-policy-20261208/summarize.py) 从八组原始 JSON 生成，同时保留 PNG 与 SVG。
+
 > **核心结论**：想了解结论，先读[实验结论简报](01-实验总览_调度收益与证据范围.md)；想选GPU研究题，读[任务与实验导览](gpu-benchmarks/README.md)。每份报告注明版本、工作量和计时范围，历史故障与原始证据在专门目录保留。
 
 ## 当前统一基线与完整训练
