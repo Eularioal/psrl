@@ -1,0 +1,38 @@
+{
+  "source": "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/paper-runnable-gpu-20261208-r1/g48-10/source",
+  "output": "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/paper-runnable-gpu-20261208-r1/g48-10/env_full",
+  "data": "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/paper-runnable-gpu-20261208-r1/g48-10/datasets",
+  "bootstrap": "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/paper-runnable-gpu-20261208-r1/g48-10/source/bootstrap",
+  "tag": "env-common-env_full-e1f5c3e2",
+  "socket": "/tmp/env-common-env_full-e1f5c3e2.sock",
+  "node_ip": "29.162.247.148",
+  "python": "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/bin/python",
+  "author_commit": "0488c53be432f76233f83d6429bd4bd65a732138",
+  "gpus": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "slots_per_gpu": 2,
+  "image": "psrl-vision-runtime:20261129",
+  "container_memory_mb": 8192,
+  "benchmarks": [
+    "imageClassificationCifar10",
+    "imageCaptioningCOCO"
+  ],
+  "wait_timeout_s": 1200,
+  "command_timeout_s": 285,
+  "router_name": "env-common-env_full-e1f5c3e2",
+  "backend": "env",
+  "reservation": "command",
+  "pool_slots": 8,
+  "env_gpu_memory_mb": 4096,
+  "gpu_wait_timeout_s": 1200,
+  "elastic": true,
+  "warm_size": 0,
+  "cpu_prepare": false,
+  "migration": {
+    "enabled": false
+  }
+}

@@ -12,11 +12,8 @@ from prepare_rlinf_science_dynamic import SCRIPTS, write
 from prepare_vision_fleet import replace_once
 
 
-def main(args):
-    args.profile = args.output / "unused-profile.json"
-    prepare(args)
-    root = args.output.resolve()
-    source = root / "source"
+def install_priority(source):
+    """Install the same request metadata and engine adapter in a fresh snapshot."""
     for filename in ("paper_request_context.py", "paper_vllm_priority.py"):
         shutil.copy2(SCRIPTS / filename, source / filename)
     state = source / "science_multiturn_state.py"
@@ -41,6 +38,14 @@ def main(args):
         '            engine_kwargs["scheduler_cls"] = "paper_vllm_priority.DynaRLScheduler"\n'
         "        engine_args: EngineArgs = EngineArgs(**engine_kwargs)\n",
     )
+
+
+def main(args):
+    args.profile = args.output / "unused-profile.json"
+    prepare(args)
+    root = args.output.resolve()
+    source = root / "source"
+    install_priority(source)
     config_path = root / "rlinf_dynamic/config.yaml"
     config = yaml.safe_load(config_path.read_text())
     config["science"]["paper_priority"] = True

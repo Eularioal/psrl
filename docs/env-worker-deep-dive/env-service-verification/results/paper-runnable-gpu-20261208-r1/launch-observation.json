@@ -1,0 +1,26 @@
+{
+  "observed_at": 1796733500.3882282,
+  "supervisor": {
+    "status": "running",
+    "started_at": 1796733257.6750062,
+    "pid": 2945118,
+    "completed": [],
+    "active_case": "g48-2",
+    "child_pid": 2945119,
+    "heartbeat_at": 1796733499.8454187
+  },
+  "first_arm": {
+    "arm": "rlinf_dynamic",
+    "started_at": 1796733274.4024594,
+    "status": "running",
+    "pid": 2945119,
+    "child_pid": 2948169,
+    "tools_pid": 2948168,
+    "ray_address": "29.162.247.148:44175",
+    "heartbeat_at": 1796733487.8974786
+  },
+  "completed_train_commands_at_observation": 56,
+  "paired_source_manifests_equal": true,
+  "cpu_budget_regressions_passed": 3,
+  "formal_paper_comparison": false
+}

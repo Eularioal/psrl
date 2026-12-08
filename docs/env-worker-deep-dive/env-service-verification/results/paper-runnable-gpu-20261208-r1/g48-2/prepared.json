@@ -1,0 +1,11 @@
+{
+  "arms": [
+    "rlinf_dynamic",
+    "rlinf_priority",
+    "command_static",
+    "env_full",
+    "episode_static"
+  ],
+  "complete": true,
+  "formal_paper_comparison": false
+}
