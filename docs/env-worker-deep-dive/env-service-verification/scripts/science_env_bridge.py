@@ -4,6 +4,7 @@ import asyncio
 import copy
 import json
 import time
+import uuid
 from pathlib import Path
 
 from psrl.workers.gen.gpu_handoff import GpuControlGate, GpuHandoffMixin
@@ -60,6 +61,8 @@ class NativeEngineBridge(GpuHandoffMixin):
         self.version = 0
         self.engine = self
         self.requests = 0
+        self.streams = {}
+        self.migration_requested = False
 
     async def is_sleeping(self):
         return self.sleeping
@@ -71,8 +74,13 @@ class NativeEngineBridge(GpuHandoffMixin):
         method = request["method"]
         if method == "status":
             return {"ready": self.ready, "version": self.version, "sleeping": self.sleeping,
-                    "load": self.requests, **self.env_control_status()}
+                    "load": self.requests, "requests": [
+                        {k: v for k, v in row.items() if k not in ("task", "started")}
+                        | {"elapsed_s": time.monotonic() - row["started"]} for row in self.streams.values()
+                    ], **self.env_control_status()}
         if method == "state":
+            if request["state"] == "resident":
+                self.migration_requested = False
             await self.set_env_partition_state(request["state"])
             return {"ok": True}
         if method == "sleep":
@@ -88,23 +96,77 @@ class NativeEngineBridge(GpuHandoffMixin):
                 await self.worker._async_engine.reset_prefix_cache()
                 self.sleeping = False
             return {"ok": True, "version": self.version}
+        if method == "migrate":
+            if self._gpu_control.partition_state != "draining_shared":
+                raise RuntimeError("Migration requires closed central generation admission.")
+            self.migration_requested = True
+            count = len(self.streams)
+            for row in tuple(self.streams.values()):
+                row["migrating"] = True
+                row["task"].cancel()
+            return {"requested": count, "version": self.version}
         if method == "generate":
             if (not self.ready or self.sleeping
                     or self._gpu_control.partition_state not in ("resident", "draining_shared")):
                 raise RuntimeError("Generation reached an unavailable engine.")
+            version = self.version
+            if request.get("expected_version", version) != version:
+                raise RuntimeError("Generation requested a different policy version before admission.")
+            if self.migration_requested:
+                return {"tokens": [], "finished": False, "version": version, "rank": self.worker._rank}
             self.requests += 1
             try:
                 params = copy.deepcopy(self.worker._sampling_params)
                 params.max_tokens = request["remaining"]
+                params.min_tokens = min(getattr(params, "min_tokens", 0), params.max_tokens)
+                if request.get("migration_enabled", False):
+                    return await self.generate_stream(request, params, version)
                 result = (await self.worker.generate(input_ids=request["ids"], sampling_params=params))[0]
                 if result is None:
-                    return {"tokens": [], "finished": False}
+                    return {"tokens": [], "finished": False, "version": version, "rank": self.worker._rank}
                 item = result.outputs[0]
                 return {"tokens": list(item.token_ids), "finished": item.finish_reason not in (None, "abort"),
-                        "version": self.version, "rank": self.worker._rank}
+                        "version": version, "rank": self.worker._rank}
             finally:
                 self.requests -= 1
         raise ValueError(f"Unknown engine bridge method {method!r}.")
+
+    async def generate_stream(self, request, params, version):
+        from vllm.sampling_params import RequestOutputKind
+
+        params.output_kind = RequestOutputKind.CUMULATIVE
+        identity = "env-" + uuid.uuid4().hex
+        record = {"started": time.monotonic(), "prompt_tokens": len(request["ids"]),
+                  "max_tokens": request["remaining"], "generated_tokens": 0, "migrating": False}
+        latest = None
+
+        async def consume():
+            nonlocal latest
+            async for output in self.worker._async_engine.generate(
+                prompt={"prompt_token_ids": request["ids"]}, sampling_params=params, request_id=identity,
+            ):
+                latest = output.outputs[0]
+                record["generated_tokens"] = len(latest.token_ids)
+
+        task = asyncio.create_task(consume())
+        record["task"] = task
+        self.streams[identity] = record
+        try:
+            try:
+                await task
+            except asyncio.CancelledError:
+                if not record["migrating"]:
+                    raise
+            if self.version != version:
+                raise RuntimeError("Weights changed during an admitted generation.")
+            return {"tokens": list(latest.token_ids) if latest else [],
+                    "finished": latest is not None and latest.finish_reason not in (None, "abort"),
+                    "version": version, "rank": self.worker._rank, "migrated": record["migrating"]}
+        finally:
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+            await self.worker._async_engine.abort(identity)
+            self.streams.pop(identity, None)
 
     async def start(self):
         from psrl.workers.env_service.control_rpc import start_control_service
