@@ -1,0 +1,20 @@
+{
+  "cases": [
+    "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/science-native-pressure-20261208-r1/g40-2",
+    "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/science-native-pressure-20261208-r1/g40-10"
+  ],
+  "node": "29.162.247.148",
+  "groups_per_step": 40,
+  "max_total_s": 37200,
+  "wait_budget_s": 1800,
+  "attempts_per_arm": 1,
+  "arms": [
+    "rlinf_dynamic",
+    "env_full",
+    "command_static",
+    "episode_static"
+  ],
+  "source": "Current worktree frozen separately for each step count before launch",
+  "scope": "Original public scheduler versus Env, same native Megatron and vLLM execution assets",
+  "paper_algorithm1": "Not included. Existing Algorithm 1 plus PSRL result is a policy ablation."
+}

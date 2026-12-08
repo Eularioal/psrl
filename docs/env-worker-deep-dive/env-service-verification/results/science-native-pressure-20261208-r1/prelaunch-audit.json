@@ -1,0 +1,25 @@
+{
+  "same_application_inputs": true,
+  "checks": [
+    {
+      "steps": 2,
+      "scheduler_unchanged": true,
+      "native_env_backend": false,
+      "expected": {
+        "trajectories": 160,
+        "commands": 320,
+        "logical_model_requests": 480
+      }
+    },
+    {
+      "steps": 10,
+      "scheduler_unchanged": true,
+      "native_env_backend": false,
+      "expected": {
+        "trajectories": 800,
+        "commands": 1600,
+        "logical_model_requests": 2400
+      }
+    }
+  ]
+}
