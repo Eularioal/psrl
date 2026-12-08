@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-08T16:16:15.683311</dc:date>
+    <dc:date>2026-12-08T17:36:41.587970</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -35,7 +35,7 @@ L 139.48416 109.42272
 L 139.48416 77.10912
 L 86.4 77.10912
 z
-" clip-path="url(#p90149b48bf)" style="fill: #f8b95c; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #f8b95c; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 145.56672 109.42272
@@ -43,7 +43,7 @@ L 198.65088 109.42272
 L 198.65088 77.10912
 L 145.56672 77.10912
 z
-" clip-path="url(#p90149b48bf)" style="fill: #80b2ec; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #80b2ec; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 204.73344 109.42272
@@ -51,7 +51,7 @@ L 257.8176 109.42272
 L 257.8176 77.10912
 L 204.73344 77.10912
 z
-" clip-path="url(#p90149b48bf)" style="fill: #80b2ec; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #80b2ec; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 263.90016 109.42272
@@ -59,7 +59,7 @@ L 316.98432 109.42272
 L 316.98432 77.10912
 L 263.90016 77.10912
 z
-" clip-path="url(#p90149b48bf)" style="fill: #ba9de0; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #ba9de0; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 323.06688 109.42272
@@ -67,7 +67,7 @@ L 376.15104 109.42272
 L 376.15104 77.10912
 L 323.06688 77.10912
 z
-" clip-path="url(#p90149b48bf)" style="fill: #8ad1b0; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #8ad1b0; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 382.2336 109.42272
@@ -75,7 +75,7 @@ L 435.31776 109.42272
 L 435.31776 77.10912
 L 382.2336 77.10912
 z
-" clip-path="url(#p90149b48bf)" style="fill: #8ad1b0; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #8ad1b0; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 441.40032 109.42272
@@ -83,7 +83,7 @@ L 494.48448 109.42272
 L 494.48448 77.10912
 L 441.40032 77.10912
 z
-" clip-path="url(#p90149b48bf)" style="fill: #8ad1b0; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #8ad1b0; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 500.56704 109.42272
@@ -91,7 +91,7 @@ L 553.6512 109.42272
 L 553.6512 77.10912
 L 500.56704 77.10912
 z
-" clip-path="url(#p90149b48bf)" style="fill: #8ad1b0; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #8ad1b0; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
     <path d="M 86.4 155.04192
@@ -99,7 +99,7 @@ L 139.48416 155.04192
 L 139.48416 122.72832
 L 86.4 122.72832
 z
-" clip-path="url(#p90149b48bf)" style="fill: #f8b95c; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #f8b95c; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
     <path d="M 145.56672 155.04192
@@ -107,7 +107,7 @@ L 198.65088 155.04192
 L 198.65088 122.72832
 L 145.56672 122.72832
 z
-" clip-path="url(#p90149b48bf)" style="fill: #f8b95c; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #f8b95c; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_12">
     <path d="M 204.73344 155.04192
@@ -115,7 +115,7 @@ L 257.8176 155.04192
 L 257.8176 122.72832
 L 204.73344 122.72832
 z
-" clip-path="url(#p90149b48bf)" style="fill: #80b2ec; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #80b2ec; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_13">
     <path d="M 263.90016 155.04192
@@ -123,7 +123,7 @@ L 316.98432 155.04192
 L 316.98432 122.72832
 L 263.90016 122.72832
 z
-" clip-path="url(#p90149b48bf)" style="fill: #ba9de0; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #ba9de0; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_14">
     <path d="M 323.06688 155.04192
@@ -131,7 +131,7 @@ L 376.15104 155.04192
 L 376.15104 122.72832
 L 323.06688 122.72832
 z
-" clip-path="url(#p90149b48bf)" style="fill: #8ad1b0; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #8ad1b0; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_15">
     <path d="M 382.2336 155.04192
@@ -139,7 +139,7 @@ L 435.31776 155.04192
 L 435.31776 122.72832
 L 382.2336 122.72832
 z
-" clip-path="url(#p90149b48bf)" style="fill: #8ad1b0; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #8ad1b0; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_16">
     <path d="M 441.40032 155.04192
@@ -147,7 +147,7 @@ L 494.48448 155.04192
 L 494.48448 122.72832
 L 441.40032 122.72832
 z
-" clip-path="url(#p90149b48bf)" style="fill: #8ad1b0; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #8ad1b0; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_17">
     <path d="M 500.56704 155.04192
@@ -155,7 +155,7 @@ L 553.6512 155.04192
 L 553.6512 122.72832
 L 500.56704 122.72832
 z
-" clip-path="url(#p90149b48bf)" style="fill: #8ad1b0; stroke: #ffffff; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #8ad1b0; stroke: #ffffff; stroke-linejoin: miter"/>
    </g>
    <g id="patch_18">
     <path d="M 108.5184 266.4288
@@ -163,7 +163,7 @@ L 307.584 266.4288
 L 307.584 228.4128
 L 108.5184 228.4128
 z
-" clip-path="url(#p90149b48bf)" style="fill: #8ad1b0; stroke: #334155; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #8ad1b0; stroke: #334155; stroke-linejoin: miter"/>
    </g>
    <g id="patch_19">
     <path d="M 337.9968 266.4288
@@ -171,7 +171,7 @@ L 537.0624 266.4288
 L 537.0624 228.4128
 L 337.9968 228.4128
 z
-" clip-path="url(#p90149b48bf)" style="fill: #80b2ec; stroke: #334155; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #80b2ec; stroke: #334155; stroke-linejoin: miter"/>
    </g>
    <g id="patch_20">
     <path d="M 108.5184 325.3536
@@ -179,7 +179,7 @@ L 537.0624 325.3536
 L 537.0624 285.4368
 L 108.5184 285.4368
 z
-" clip-path="url(#p90149b48bf)" style="fill: #fff3d7; stroke: #ba7c19; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#pebbf09346a)" style="fill: #fff3d7; stroke: #ba7c19; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="22.8096" y="25.8506" transform="rotate(-0 22.8096 25.8506)">原生分卡与容器复用：两项能力分开比较</text>
@@ -305,8 +305,8 @@ L 170.1088 112.211273
     <text style="font-size: 13px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="22.8096" y="207.485603" transform="rotate(-0 22.8096 207.485603)">② 顺序执行轨迹 A、B：只比较容器寿命</text>
    </g>
    <g id="text_39">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(20.0448 240.632872)">原生对照</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(20.0448 252.878966)">本轮接口</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(20.0448 240.611388)">r3 校准</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(20.0448 252.943419)">关闭复用</text>
    </g>
    <g id="text_40">
     <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="208.0512" y="243.757608" transform="rotate(-0 208.0512 243.757608)">新容器 A</text>
@@ -321,28 +321,28 @@ L 170.1088 112.211273
     <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="437.5296" y="257.895094" transform="rotate(-0 437.5296 257.895094)">训练 → 验证 → 最终回复 → 删除</text>
    </g>
    <g id="text_44">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(20.0448 301.479956)">我们的</text>
-    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(20.0448 313.72605)">复用消融</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(20.0448 301.544409)">此前 RLinf</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(20.0448 313.747534)">Science 接入</text>
    </g>
    <g id="text_45">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="199.7568" y="308.384807" transform="rotate(-0 199.7568 308.384807)">容器 C 执行 A</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="188.6976" y="308.384807" transform="rotate(-0 188.6976 308.384807)">容器 C 执行 A</text>
    </g>
    <g id="text_46">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="315.8784" y="308.255901" transform="rotate(-0 315.8784 308.255901)">重置</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="315.8784" y="308.095745" transform="rotate(-0 315.8784 308.095745)">任务目录切换</text>
    </g>
    <g id="text_47">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="437.5296" y="308.384807" transform="rotate(-0 437.5296 308.384807)">容器 C 执行 B</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="448.5888" y="308.384807" transform="rotate(-0 448.5888 308.384807)">容器 C 执行 B</text>
    </g>
    <g id="text_48">
     <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="22.8096" y="357.066772" transform="rotate(-0 22.8096 357.066772)">保留轨迹内文件状态；跨轨迹复用单列收益。GPU 持有另行统计。</text>
    </g>
    <g id="text_49">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="22.8096" y="380.345676" transform="rotate(-0 22.8096 380.345676)">教学示意。按轨迹建删是 Science 接口约定，论文没有规定 Docker 生命周期。</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="22.8096" y="380.345676" transform="rotate(-0 22.8096 380.345676)">教学示意。驻留工具池由本地 Science 适配提供，作者接口未规定逐轨迹建删。</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p90149b48bf">
+  <clipPath id="pebbf09346a">
    <rect x="17.28" y="7.92" width="552.96" height="380.16"/>
   </clipPath>
  </defs>
