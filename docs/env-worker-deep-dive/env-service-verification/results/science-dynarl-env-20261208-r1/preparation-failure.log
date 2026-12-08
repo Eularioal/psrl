@@ -1,0 +1,15 @@
+fatal: not a git repository (or any of the parent directories): .git
+Traceback (most recent call last):
+  File "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/scripts/prepare_native_dynarl_study.py", line 83, in <module>
+    main(parser.parse_args())
+  File "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/scripts/prepare_native_dynarl_study.py", line 24, in main
+    prepare(SimpleNamespace(output=case, steps=steps, groups=48, node=args.node,
+  File "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/scripts/prepare_native_dynarl.py", line 23, in prepare
+    prepare_common(args)
+  File "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/scripts/prepare_science_common_backend.py", line 18, in main
+    prepare_native(args)
+  File "/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/scripts/prepare_rlinf_science_dynamic.py", line 41, in main
+    subprocess.run(["git", "-C", str(args.author_repo), "archive", "-o", str(archive_path), COMMIT],
+  File "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-C', '/tmp/psrl-native-baselines-20261204/rlinf', 'archive', '-o', '/apdcephfs_zwfy10_303541817/share_303541817/lw/psrl/docs/env-worker-deep-dive/env-service-verification/results/science-dynarl-env-20261208-r1/calibration/author.tar', '0488c53be432f76233f83d6429bd4bd65a732138']' returned non-zero exit status 128.

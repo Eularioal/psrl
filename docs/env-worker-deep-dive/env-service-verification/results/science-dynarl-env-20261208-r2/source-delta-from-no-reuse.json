@@ -1,0 +1,24 @@
+{
+  "added": [
+    "audit_science_common_backend.py",
+    "audit_science_native_dynamic.py",
+    "compare_science_environment_pool.py",
+    "experiment_source.py",
+    "partition_prepared_worker.py",
+    "science_command_service.py",
+    "science_env_bridge.py",
+    "science_env_service.py",
+    "science_episode_owners.py",
+    "science_migration_policy.py"
+  ],
+  "removed": [
+    "native_trajectory_lifecycle.py"
+  ],
+  "modified": [
+    "rlinf-author/rlinf/hybrid_engines/vllm/vllm_0_8_5/worker.py",
+    "rlinf_science_rollout.py",
+    "rlinf_science_tool_worker.py",
+    "rlinf_vision_pool.py"
+  ],
+  "impact": "Resident native tools restored. Env formal arms included on common source. Calibration group count supports DP=3. No change to the Algorithm 1 predictor. Container and tool admission costs differ from the prior no-reuse integration."
+}

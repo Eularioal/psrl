@@ -1,99 +1,58 @@
-"""Write the native comparison's final explanation after its bounded background run."""
+"""Report completed native DynaRL and complete Env comparisons without extrapolating failures."""
 
 import argparse
 import json
-import time
 from pathlib import Path
 
 
 def summarize(root):
     result = json.loads((root / "completed-summary.json").read_text())
-    names = {"rlinf_static": "RLinf 固定分区", "rlinf_dynamic": "RLinf 作者动态", "dynarl_native": "DynaRL 原生框架策略重建"}
-    text = ["# 原生框架对照：完成量与效果", "",
-            "三组使用相同 Science 接口，每轨迹新建容器，最终回复后删除，跨轨迹复用关闭。",
-            "DynaRL 组是论文 Algorithm 1 的本地重建，保留作者迁移和扩容，覆盖范围见主报告。", "",
-            "共同条件：DeepSeek-R1-Distill-Qwen-1.5B、FP16、八张 H20、原生 Megatron 0.11／vLLM 0.8.5。",
-            "CIFAR-10／COCO 各半，每条工具训练命令 32 epoch。初始训练／生成／前向／环境为 1／2／1／4 卡。",
-            "八个工具槽，最多八容器，每容器 2 CPU、8 GiB 主存。每组两步，每步 48 题组、每组两条轨迹。",
-            "每组累计 192 条轨迹、384 条 GPU 命令、576 次模型请求。各组一次尝试。", "",
-            "| 方法 | 完成状态 | 完整用时（秒） | 轨迹数 | 新建容器数 |",
-            "|---|---|---:|---:|---:|"]
-    complete = []
-    for name, title in names.items():
-        row = result["arms"].get(name, {"status": "not_started"})
-        elapsed = row.get("group_entry_to_cleanup_s")
-        elapsed_text = f"{elapsed:.2f}" if elapsed is not None else "—"
-        text.append(f"| {title} | {row['status']} | {elapsed_text} | {row.get('trajectories', '—')} | {row.get('fresh_containers', '—')} |")
-        if row["status"] == "complete":
-            complete.append((title, elapsed))
-    text.extend(["", "完整用时从该组启动至物理清理，包含模型和工具服务初始化，公共 Docker daemon 准备计在组外。",
-                 "独立校准使用两步、每步 16 题组，不计入各组测试用时。", ""])
+    names = {"dynarl_native": "DynaRL 原生框架 Algorithm 1 重建", "env_full": "完整 Env 方案",
+             "command_static": "Command 静态池", "episode_static": "Episode 静态池"}
+    text = ["# DynaRL 与完整 Env 方案：真实 GPU 对照", "",
+            "共同条件：DeepSeek-R1-Distill-Qwen-1.5B，FP16，八张 H20，Megatron 0.11／vLLM 0.8.5。",
+            "CIFAR-10／COCO 各半，每条工具训练命令 32 epoch，初始训练／生成／前向／环境为 1／2／1／4 卡。",
+            "每 step 48 题组，每组两条轨迹，每轨迹两条 GPU 命令、三次模型请求。",
+            "两步各 192 轨迹／384 命令／576 请求，十步各 960／1920／2880。每组一次尝试，关闭 MPS。", "",
+            "DynaRL 保留八个驻留工具容器，采用原生请求迁移与训练扩容。",
+            "Command 与完整方案采用最多 16 个可重置复用容器，完整方案额外启用推理余量共享与整卡借用。",
+            "Episode 最多八个容器，按轨迹建删与持卡。每容器 2 CPU、8 GiB 主存。",
+            "容器生命周期与并发上限属于完整方法差异，全部时间差不能归为单项分卡策略。", ""]
     calibration = result.get("calibration", {})
+    text.append(f"独立校准状态：{calibration.get('status', 'pending')}。校准时间不计入测试，训练输入和输出与测试分开保存。")
     if calibration.get("status") == "complete":
-        text.append(f"校准已完成：{calibration['steps']} 步、{calibration['trajectories']} 条轨迹、"
-                    f"{calibration['gpu_commands']} 条 GPU 命令、{calibration['logical_model_requests']} 次模型请求，"
-                    f"完整用时 {calibration['group_entry_to_cleanup_s']:.2f} 秒；"
-                    f"{calibration['migrated_trajectories']} 条轨迹经过迁移。"
-                    f"新建 {calibration['fresh_containers']} 个容器，全部删除={calibration['all_removed']}，"
-                    f"GPU 物理释放={calibration['physical_release']}。")
+        text.append(f"校准完整用时 {calibration['group_entry_to_cleanup_s']:.2f} 秒，完成 {calibration['trajectories']} 条轨迹。")
     if result.get("profile_coverage"):
-        text.extend(["", "| 校准阶段 | 吞吐样本数 | 实测 GPU 数 | 所需范围覆盖 |",
-                     "|---|---:|---|---|"])
+        text.extend(["", "| 组件 | 样本数 | 实测卡数 | 覆盖通过 |", "|---|---:|---|---|"])
         for component, row in result["profile_coverage"].items():
             text.append(f"| {component} | {row['count']} | {row['resources']} | {row['adequate']} |")
-        text.extend(["", "生成和训练候选需要覆盖 1—3 卡，前向阶段保持一卡。缺失档位时停止速度对照，避免用未测外推当作论文画像。", ""])
-    comparisons = result.get("comparison", {})
-    if comparisons:
-        for name, row in comparisons.items():
-            verb = "减少" if row["paper_saved_s"] >= 0 else "增加"
-            text.append(f"相对{names[name]}，DynaRL 重建的完整用时{verb} {abs(row['paper_saved_s']):.2f} 秒（{abs(row['paper_saved_pct']):.2f}%）。")
-        actions = result["arms"]["dynarl_native"].get("paper_release_actions", 0)
-        text.append(f"论文规划器实际触发 {actions} 次释放决策。单轮耗时差异仍包含运行波动。")
-        if not actions:
-            text.append("本轮没有执行新增分卡动作，因此尚无证据把耗时差异归为 Algorithm 1 的分卡收益。")
-    else:
-        text.append("本轮没有收齐同工作量的完整对照，因此不计算加速比。")
+    for name, case in result["cases"].items():
+        text.extend(["", f"## {name}：{case['status']}", "",
+                     "| 方法 | 状态 | 完整用时，秒 | 轨迹数 | 创建容器数 |", "|---|---|---:|---:|---:|"])
+        for arm, title in names.items():
+            row = case.get("arms", {}).get(arm, {"status": "pending"})
+            elapsed = row.get("group_entry_to_cleanup_s")
+            value = f"{elapsed:.2f}" if elapsed is not None else "未完成"
+            text.append(f"| {title} | {row['status']} | {value} | {row.get('trajectories', '')} | {row.get('containers_created', '')} |")
+        if case.get("status") == "complete":
+            comparison = case["env_full_vs"]["dynarl_native"]
+            text.append(f"\n完整方案相对 DynaRL 的时间减少量为 {comparison['saved_s']:.2f} 秒（{comparison['saved_pct']:.2f}%）。负值表示完整方案更慢。")
+        else:
+            text.append("\n本档未收齐完整对照，不计算本档加速比。")
+        text.append(f"Algorithm 1 记录 {case.get('paper_decisions', 0)} 次决策，其中 {case.get('paper_release_actions', 0)} 次提出释放。实际迁移与训练扩容需结合各组日志核验。")
+        if case.get("error"):
+            text.append(f"审计错误：`{case['error']}`。")
+        text.append(f"[本档完整条件与计时分解]({name}/common-comparison.json) · [冻结协议]({name}/protocol.json)")
+    text.extend(["", "完整用时从单组启动至物理清理，包含模型与工具初始化，公共 Docker daemon 准备计在组外。",
+                 "Algorithm 1 使用本地回归器和单卡副本，Algorithm 2 未复现。共同训练底座通过实验桥接接入 Env，未使用生产 SMG／NIXL。",
+                 "校准不足、失败或预算耗尽均停止，保留未完成状态。单次结果只支持本轮条件下的描述性差异。"])
     if result.get("error"):
-        text.extend(["", f"停止原因：`{result['error']}`。失败与未启动组保留在汇总中。"])
-    if complete:
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-        from matplotlib.font_manager import FontProperties
-        font = FontProperties(fname="/usr/share/fonts/google-droid/DroidSansFallback.ttf")
-        fig, ax = plt.subplots(figsize=(8, 3.8), dpi=120)
-        ax.barh(range(len(complete)), [row[1] for row in complete], color=["#80b2ec", "#8ad1b0", "#f8b95c"][:len(complete)])
-        ax.set_yticks(range(len(complete)), [row[0] for row in complete], fontproperties=font, fontsize=11)
-        ax.set_xlabel("组启动至物理清理（秒），仅展示完成组", fontproperties=font, fontsize=12)
-        ax.invert_yaxis()
-        fig.tight_layout()
-        fig.savefig(root / "completed-time.png")
-        plt.close(fig)
-        text.extend(["", "![已完成组的完整用时](completed-time.png)"])
-    text.extend(["", "本轮用于原生接口和论文策略接入验收；我们的完整 Env 方案与容器复用消融未纳入这三组。",
-                 "[机器可读结果](completed-summary.json) · [冻结条件](evaluation/protocol.json) · [源码变更审计](prelaunch-audit.json)", ""])
+        text.append(f"\n停止原因：`{result['error']}`。")
+    text.extend(["", "[结构化结果](completed-summary.json) · [实验计划](plan.json) · [后台状态](status.json)", ""])
     (root / "experiment-summary.md").write_text("\n".join(text))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    parser.add_argument("--wait", action="store_true")
-    args = parser.parse_args()
-    deadline = time.monotonic() + 15000
-    while args.wait:
-        state_path = args.root / "status.json"
-        if not state_path.exists():
-            if time.monotonic() >= deadline:
-                raise TimeoutError("The experiment did not publish its initial status.")
-            time.sleep(1)
-            continue
-        state = json.loads(state_path.read_text())
-        if state["status"] != "running" and (args.root / "completed-summary.json").exists():
-            result = json.loads((args.root / "completed-summary.json").read_text())
-            if result["status"] == state["status"]:
-                break
-        if time.monotonic() >= deadline:
-            raise TimeoutError("Final report wait exceeded its bounded budget.")
-        time.sleep(15)
-    summarize(args.root)
+    summarize(parser.parse_args().root)
