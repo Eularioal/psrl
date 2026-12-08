@@ -5,6 +5,8 @@ import math
 import time
 from collections import deque
 
+from psrl.workers.env_service.types import EnvUnit
+from psrl.workers.gen.dynarl_policy import DynaRLPolicy, DynaRLSample
 from psrl.workers.gen.smg_adapter import build_pause_resume_payload, build_weight_version_updates
 
 
@@ -153,6 +155,7 @@ def make_partition_policy(config):
         "history_peak": PeakRequestPolicy,
         "rlinf_request_count": RlinfRequestCountPolicy,
         "firepool_quota": FirepoolQuotaPolicy,
+        "dynarl_algorithm1": DynaRLPolicy,
     }
     if name not in policies:
         raise ValueError(f"Unknown environment partition decision policy {name!r}.")
@@ -193,6 +196,20 @@ class EnvPartitionMixin:
             raise ValueError("Environment partition bounds must be finite and positive.")
         if not 0 < c["shrink_fraction"] < c["restore_fraction"] <= 1:
             raise ValueError("Partition thresholds require hysteresis within unit capacity.")
+        if isinstance(policy, DynaRLPolicy):
+            gpu_units = [
+                EnvUnit.from_mapping(raw) for raw in self.config.psrl.env_service.units if raw.get("gpu_indices")
+            ]
+            pools = {(unit.node_ip, unit.command_gpu_pool) for unit in gpu_units}
+            if len(pools) != 1 or any(
+                len(unit.gpu_indices) != 1 or not unit.command_gpu_pool or unit.gpu_reservation != "command"
+                for unit in gpu_units
+            ):
+                raise ValueError("DynaRL requires one local command pool of single GPU units.")
+            dedicated = sum(unit.shared_rollout_replica_rank is None for unit in gpu_units)
+            policy.validate_pool(len(units), dedicated)
+            if self.config.actor_rollout_ref.rollout.disable_log_stats:
+                raise ValueError("DynaRL requires enabled vLLM scheduler statistics.")
         mapped = {}
         for unit in units:
             replica_id = self.replica_idx_to_replica_id[unit["rank"]]
@@ -216,8 +233,10 @@ class EnvPartitionMixin:
 
     def env_partition_status(self):
         """Expose decisions and acknowledged roles for experiment audits."""
+        policy = getattr(self, "_env_partition_policy", None)
         return {
             "decision_policy": getattr(self, "_env_partition_config", {}).get("decision_policy", "full"),
+            "profile_sha256": getattr(policy, "profile_sha256", None),
             "states": dict(getattr(self, "_env_partition_states", {})),
             "events": list(getattr(self, "_env_partition_events", ())),
         }
@@ -316,6 +335,31 @@ class EnvPartitionMixin:
             raise
         self._env_partition_policy.changed()
 
+    def _dynarl_sample(self, counts, backlog, pressure):
+        """Combine live request counts with fresh scheduler and return counters."""
+        max_age = self._env_partition_config["stats_max_age_s"]
+        now = time.time()
+        usage = []
+        finished = []
+        inference_queued = bool(backlog)
+        for replica_id, count in counts.items():
+            stats = self.instance_to_engine_status.get((replica_id, 0))
+            snapshot = stats.snapshot if stats is not None and stats.model_version == self.ps_model_version else {}
+            fresh = 0 <= now - snapshot.get("sampled_at", -math.inf) <= max_age
+            scheduler = snapshot["scheduler_stats"] if fresh and snapshot.get("has_scheduler_stats") else {}
+            # When the live frontend is empty, no request needs active KV blocks even if iteration stats stopped.
+            usage.append(scheduler.get("kv_cache_usage") if count else 0.0)
+            finished.append(snapshot.get("finished_requests_total") if fresh else None)
+            inference_queued |= scheduler.get("num_waiting_reqs", 0) > 0
+        pool = next(iter(pressure.values()))
+        return DynaRLSample(
+            kv_usage=tuple(usage),
+            model_completed=sum(finished) if all(count is not None for count in finished) else None,
+            environment_returned=pool["returned_commands"],
+            model_queued=inference_queued,
+            environment_queued=pool["waiting"] > 0,
+        )
+
     async def _env_partition_tick(self):
         c = self._env_partition_config
         started = time.monotonic()
@@ -354,10 +398,15 @@ class EnvPartitionMixin:
         now = time.monotonic()
         policy = self._env_partition_policy
         previous = policy.last_sample
+        policy_inputs = {"replica_loads": tuple(counts.values())}
+        donors = active
+        if isinstance(policy, DynaRLPolicy):
+            policy_inputs = {"sample": self._dynarl_sample(counts, backlog, pressure)}
         action = policy.observe(
-            now, len(active), len(borrowed), sum(counts.values()), backlog, need_env,
-            replica_loads=tuple(counts.values()),
+            now, len(active), len(borrowed), sum(counts.values()), backlog, need_env, **policy_inputs
         )
+        if action == "borrow" and isinstance(policy, DynaRLPolicy):
+            donors = [active[i] for i in policy.estimate["low_worker_indices"]]
         self._env_partition_events.append(
             {
                 "at": time.time(),
@@ -365,7 +414,7 @@ class EnvPartitionMixin:
                 "replica_loads": counts,
                 "poll_s": now - started,
                 "sample_gap_s": None if previous is None else now - previous,
-                "low_window_s": None if policy.low_since is None else now - policy.low_since,
+                "low_window_s": None if getattr(policy, "low_since", None) is None else now - policy.low_since,
                 "backlog": backlog,
                 "active": len(active),
                 "borrowed": len(borrowed),
@@ -375,7 +424,7 @@ class EnvPartitionMixin:
             }
         )
         if action:
-            replica_id = min(active, key=lambda r: (counts[r], r)) if action == "borrow" else borrowed[0]
+            replica_id = min(donors, key=lambda r: (counts[r], r)) if action == "borrow" else borrowed[0]
             await self._partition_transition(replica_id, action)
 
     async def _env_partition_loop(self):

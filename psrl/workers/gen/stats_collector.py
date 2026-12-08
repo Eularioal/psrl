@@ -105,6 +105,7 @@ class DPLBStatCollector(StatLoggerBase):
         self.last_dump_to_file_time = None
         self.last_push_to_queue_time = None
         self.output_queue = None
+        self.finished_requests_total = 0
 
         # Cumulative prefill/decode time tracking.
         self._cumulative_prefill_time: float = 0.0
@@ -207,6 +208,7 @@ class DPLBStatCollector(StatLoggerBase):
         assert self.output_queue is not None, "Output queue is not initialized"
 
         curr_time = time.time()
+        has_scheduler_stats = scheduler_stats is not None
 
         if scheduler_stats is not None:
             scheduler_stats = {
@@ -231,6 +233,8 @@ class DPLBStatCollector(StatLoggerBase):
 
         snapshot = {
             "timestamp": datetime.now().isoformat(),
+            "sampled_at": curr_time,
+            "has_scheduler_stats": has_scheduler_stats,
             "total_elapsed_time": curr_time - self.start_time,
             "elapsed_time_since_last_record": curr_time - self.last_record_time,
             "scheduler_stats": scheduler_stats,
@@ -259,9 +263,12 @@ class DPLBStatCollector(StatLoggerBase):
                 "avg_inter_token_latencies": np.mean(inter_token_latencies_iter).item(),
             }
             avg_itl = iteration_stats_entry["avg_inter_token_latencies"]
+            self.finished_requests_total += iteration_stats_entry["num_finished_reqs"]
             snapshot["generation_throughput"] = num_generation_reqs / avg_itl if avg_itl > 0 else 0.0
             snapshot["iteration_stats"] = iteration_stats_entry
+        snapshot["finished_requests_total"] = self.finished_requests_total
 
+        if iteration_stats:
             # Ignore abnormally long intervals when accumulating prefill and decode
             # wall time.
             step_elapsed = snapshot["elapsed_time_since_last_record"]

@@ -417,6 +417,8 @@ python "$study/scripts/plot_rlinf_science_tools.py" \
 
 独立工具脚本 `compare_rlinf_science_tools.py` 已将全部轨迹在工具池就绪后同时提交，双方复用每卡一个容器，并记录提交到执行准入的等待。RLinf继续使用作者Channel和ToolWorker，PSRL使用Env准入。它覆盖固定卡池的工具阶段，运行新结果前仍须按集群指南预检，先前数据保持原始提交方式。
 
+**DynaRL 论文分卡策略对照。** 用 [profile_dynarl_allocation.py](profile_dynarl_allocation.py) 读取同节点三种分卡、已验收的 Command 静态校准，传入各 `case` 目录和 `--output <新画像JSON>`。再用 [prepare_vision_fleet.py](prepare_vision_fleet.py) 的 `--study dynarl-policy --groups 20 --steps 2 10 --dynarl-profile <画像JSON>` 准备四策略两档。其余参数与八卡视觉队列相同。每组核对运行时画像哈希与工作量。图用 [draw_dynarl_policy.py](draw_dynarl_policy.py) 生成，需 Matplotlib 和 Droid Sans Fallback。 [策略与验证](../../milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)
+
 作者的独立动态训练可用 [四卡探针](run_rlinf_author_dynamic.py) 复查。准备阶段使用 `<新结果目录> --author <作者仓库> --model <DeepSeek-R1-Distill-Qwen-1.5B目录> --data <32题数学JSONL> --patch <rlinf-author-h20-compat.patch绝对路径>`。脚本从固定提交生成快照、配置和哈希清单。运行阶段需要独立 Python 3.11、PyTorch 2.6.0 CUDA 12.4、vLLM 0.8.5、Megatron 0.11 和作者重分片包。将冻结的 `author`、重分片包和 Megatron 路径加入 `PYTHONPATH`，以 `<新结果目录> --node <执行节点IP> --timeout 480` 运行，设置 `CUDA_VISIBLE_DEVICES=0,1,2,3`、`PSRL_RLINF_NODE_GPU_BUDGET=4` 和 `CUDA_DEVICE_MAX_CONNECTIONS=1`。启动器会核对八卡空闲与 Ray 节点，退出后记录 GPU 和进程。 [兼容补丁](rlinf-author-h20-compat.patch) · [动态训练与 Science 接线状态](../../milestones/05-调度研究_研究全景与证据详解.md#rlinf-与-firepool-的独立接入)
 
 CPU策略诊断可给 `replay_external_partition_policies.py` 增加 `--include-history-peak`，输出新增请求峰值规则。绘图脚本 `plot_external_partition_policies.py` 的 `--history-peak` 展示原规则、历史峰值及请求数适配，数据和解释见[研究正文](../../milestones/05-调度研究_研究全景与证据详解.md#外部baseline怎样做才算公平)。

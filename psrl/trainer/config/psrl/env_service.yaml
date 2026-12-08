@@ -125,6 +125,10 @@ elastic_partition:
   peak_warmup_s: 6
   peak_cooldown_s: 6
   peak_capacity_fraction: 0.80
+  # DynaRL Algorithm 1 uses a separately measured capacity curve and a per-worker KV window.
+  dynarl_profile: null
+  dynarl_low_utilization: 0.20
+  dynarl_low_worker_fraction: 0.80
   # Allow resident commands through request draining and own-model sleep.
   handover_overlap: false
   enable: false

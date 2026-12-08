@@ -11,6 +11,7 @@ from pathlib import Path
 from expanded_partition_batch import EXTERNAL_PARTITION_POLICIES
 from experiment_source import freeze_current, manifest
 from partition_budget import validate_deadlines
+from psrl.workers.gen.dynarl_policy import DynaRLPolicy
 
 REPO = Path(__file__).resolve().parents[4]
 BASE = Path(__file__).resolve().parents[1]
@@ -18,6 +19,7 @@ SCRIPTS = Path(__file__).resolve().parent
 REFERENCE = BASE / "results/vision-cap4-20261130"
 PYTHON = "/apdcephfs_zwfy10/share_303541817/lhy/anaconda3/envs/psrl_smg_new/bin/python"
 BASE_ARMS = ["episode_static", "command_static", "command_elastic"]
+DYNA_POLICY = "dynarl_algorithm1"
 NETWORK_PREFLIGHT = '''
 # Check Harbor's auxiliary images before starting GPU model processes.
 probe_image = "alpine:3.23.4@sha256:5b10f432ef3da1b8d4c7eb6c487f2f5a8f096bc91145e68878dd4a5019afde11"
@@ -129,7 +131,8 @@ def prepare(args):
     for package in ("transformers", "huggingface_hub"):
         if not (runtime_site / package / "__init__.py").is_file():
             raise ValueError(f"Missing frozen runtime package {package!r} in {str(runtime_site)!r}.")
-    policy_ablation = args.study == "partition-policy-ablation"
+    dynarl = args.study == "dynarl-policy"
+    policy_ablation = args.study == "partition-policy-ablation" or dynarl
     scaled_workload = args.study == "pressure" or policy_ablation
     if scaled_workload and args.groups not in (20, 40):
         raise ValueError("Scaled vision studies require 20 or 40 prompt groups per step.")
@@ -141,6 +144,16 @@ def prepare(args):
         args.study != "pressure" or sorted(args.arm_order) != sorted(BASE_ARMS)
     ):
         raise ValueError("Pressure arm order must contain each of the three policies once.")
+    if dynarl != (args.dynarl_profile is not None):
+        raise ValueError("Use a measured throughput profile with the DynaRL policy study.")
+    if dynarl:
+        policy = DynaRLPolicy({
+            "dynarl_profile": args.dynarl_profile,
+            "dynarl_low_utilization": 0.2,
+            "dynarl_low_worker_fraction": 0.8,
+            "min_replicas": 1,
+        })
+        policy.validate_pool(3, 3)
     root = args.output.resolve()
     expected = read(REFERENCE / "vision-2/command_static/source-manifest.json")
     if manifest(REFERENCE / "frozen") != expected:
@@ -210,6 +223,16 @@ def prepare(args):
             override,
             override + '\n                    f"++psrl.env_service.elastic_partition.decision_policy={args.partition_decision_policy}",',
         )
+    if dynarl:
+        shutil.copy2(args.dynarl_profile, frozen / "dynarl-profile.json")
+        if hashlib.sha256((frozen / "dynarl-profile.json").read_bytes()).hexdigest() != policy.profile_sha256:
+            raise ValueError("The DynaRL profile changed during preparation.")
+        replace_once(
+            runner,
+            'f"++psrl.env_service.elastic_partition.decision_policy={args.partition_decision_policy}",',
+            'f"++psrl.env_service.elastic_partition.decision_policy={args.partition_decision_policy}",\n'
+            '                    f"psrl.env_service.elastic_partition.dynarl_profile={args.dynarl_profile}",',
+        )
     frozen_hash = manifest(frozen)
     save(root / "frozen-source-diff.json", {
         name: {"reference": expected.get(name), "current": frozen_hash.get(name)}
@@ -239,9 +262,12 @@ def prepare(args):
     elif scaled_workload:
         replicas = args.rollout_replicas or 3
         cases = [(f"g{args.groups}-{steps}", steps, replicas, "overlap") for steps in args.steps]
-        arms = BASE_ARMS + list(EXTERNAL_PARTITION_POLICIES) if policy_ablation else (
+        extra_policies = [DYNA_POLICY] if dynarl else list(EXTERNAL_PARTITION_POLICIES)
+        arms = BASE_ARMS + extra_policies if policy_ablation else (
             args.arm_order or BASE_ARMS
         )
+        if dynarl:
+            arms = [DYNA_POLICY, *BASE_ARMS]
     else:
         cases = [("vision-2", 2, 3, "overlap")]
         arms = BASE_ARMS
@@ -316,9 +342,17 @@ def prepare(args):
                 "memory budgets and limits identical across policies."
             )
         if policy_ablation:
-            protocol["partition_decision_policies"] = dict(zip(
-                arms, ["full"] * len(BASE_ARMS) + list(EXTERNAL_PARTITION_POLICIES), strict=True
-            ))
+            protocol["partition_decision_policies"] = {
+                name: name if name in extra_policies else "full" for name in arms
+            }
+        if dynarl:
+            protocol["dynarl_profile_sha256"] = policy.profile_sha256
+            expected = protocol["expected"]
+            if (
+                expected["requests"] != expected["trajectories"] * policy.requests_per_trajectory
+                or expected["commands"] != expected["trajectories"] * policy.commands_per_trajectory
+            ):
+                raise ValueError("DynaRL profile action counts differ from the workload.")
         save(case / "protocol.json", protocol)
         case_hash = None
         for arm_name in arms:
@@ -354,8 +388,12 @@ def prepare(args):
             if policy_ablation:
                 design["args"].update(
                     partition_decision_policy=protocol["partition_decision_policies"][arm_name],
-                    elastic_partition=arm_name == "command_elastic" or arm_name in EXTERNAL_PARTITION_POLICIES,
+                    elastic_partition=arm_name == "command_elastic" or arm_name in extra_policies,
                 )
+            if dynarl:
+                design["args"]["dynarl_profile"] = str(arm / "source/dynarl-profile.json")
+                if arm_name == DYNA_POLICY:
+                    design["args"]["dynarl_profile_sha256"] = policy.profile_sha256
             save(arm / "design.json", design)
             arm_hash = manifest(arm / "source")
             if case_hash is not None and arm_hash != case_hash:
@@ -392,10 +430,13 @@ if __name__ == "__main__":
     parser.add_argument("--node", required=True)
     parser.add_argument("--local-python-site", required=True, type=Path)
     parser.add_argument(
-        "--study", choices=("mechanisms", "calibration", "startup", "smoke", "pressure", "partition-policy-ablation"),
+        "--study",
+        choices=("mechanisms", "calibration", "startup", "smoke", "pressure", "partition-policy-ablation",
+                 "dynarl-policy"),
         required=True,
     )
     parser.add_argument("--groups", type=int, default=10)
+    parser.add_argument("--dynarl-profile", type=Path)
     parser.add_argument("--rollout-replicas", type=int, choices=(1, 2, 3))
     parser.add_argument("--steps", type=int, nargs="+", choices=(2, 10, 30), default=(2, 10))
     parser.add_argument("--resident-pressure-gib", type=int, choices=(0, 80, 84), default=0)

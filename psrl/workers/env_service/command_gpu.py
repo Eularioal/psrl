@@ -46,6 +46,7 @@ class GpuCommandScheduler:
         self.placement_policy = "least_pressure"
         self.partition_states = {}
         self.borrowed_command_cap = 0
+        self.partition_returns = defaultdict(int)
 
     async def set_partition_state(self, unit_id, state):
         """Serialize role changes with pending admission and physical return."""
@@ -67,6 +68,7 @@ class GpuCommandScheduler:
                 "waiting": sum(r.state == "waiting" for r in peers),
                 "shared_active": sum(r.shared_owner is not None and r.state in ("active", "returning") for r in peers),
                 "active": sum(r.unit_id == unit_id and r.state in ("active", "returning") for r in peers),
+                "returned_commands": self.partition_returns[lock],
             }
         return result
 
@@ -331,6 +333,7 @@ class GpuCommandScheduler:
                 self.ledger._gpu_allocations.pop(lease.lease_id, None)
                 request.returned_at = time.time()
                 request.state = "completed"
+                self.partition_returns[self._lock(request.unit_id)] += 1
         except BaseException as exc:
             async with self._lock(request.unit_id):
                 request.error = f"{type(exc).__name__}: {exc}"

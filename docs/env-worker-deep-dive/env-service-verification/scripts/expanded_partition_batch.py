@@ -12,7 +12,6 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import yaml
-
 from analyze_handover_overlap import handovers
 from analyze_integrated_partition import analyze
 from capacity_validation_pipeline import save
@@ -34,6 +33,7 @@ ARMS = {
     "command_lending": ("resident", "command"),
     "rlinf_request_count": ("resident", "command"),
     "firepool_quota": ("resident", "command"),
+    "dynarl_algorithm1": ("resident", "command"),
 }
 EXTERNAL_PARTITION_POLICIES = ("rlinf_request_count", "firepool_quota")
 EPISODE_COMMAND_CAP = (
@@ -438,6 +438,7 @@ def run_arm(out, mode, expected):
         expected_policy = settings.get("partition_decision_policy")
         policy_verified = True
         if expected_policy is not None:
+            expected_profile = settings.get("dynarl_profile_sha256")
             config_path = out / mode / "hydra/.hydra/config.yaml"
             policy_verified = False
             if config_path.is_file():
@@ -450,6 +451,7 @@ def run_arm(out, mode, expected):
                 with (out / mode / "telemetry.jsonl").open() as telemetry:
                     policy_verified = any(
                         snapshot.get("decision_policy") == expected_policy
+                        and (expected_profile is None or snapshot.get("profile_sha256") == expected_profile)
                         for line in telemetry
                         if (snapshot := json.loads(line).get("partition"))
                     )
@@ -541,7 +543,7 @@ def save_comparison(output, state):
     comparison = {}
     method = metrics.get("command_elastic", {})
     if method.get("complete_workload"):
-        for baseline in ("episode_static", "command_static", *EXTERNAL_PARTITION_POLICIES):
+        for baseline in ("episode_static", "command_static", *EXTERNAL_PARTITION_POLICIES, "dynarl_algorithm1"):
             ref = metrics.get(baseline, {})
             if ref.get("complete_workload"):
                 comparison[baseline] = {
@@ -567,7 +569,8 @@ if __name__ == "__main__":
         default=2,
         help="PSRL steps per arm. Use 2 for short or 10 for long.",
     )
-    parser.add_argument("--arms", nargs="+", choices=[name for name in ARMS if name not in EXTERNAL_PARTITION_POLICIES],
+    parser.add_argument("--arms", nargs="+", choices=[name for name in ARMS
+                        if name not in (*EXTERNAL_PARTITION_POLICIES, "dynarl_algorithm1")],
                         default=["episode_static", "command_static", "command_elastic"])
     parser.add_argument("--arm-timeout-s", type=int, default=2100)
     parser.add_argument("--episode-timeout-s", type=int, default=1200)

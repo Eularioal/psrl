@@ -1,0 +1,89 @@
+{
+  "initial_environment_gpus": 3,
+  "model_requests_per_trajectory": 3,
+  "gpu_commands_per_trajectory": 2,
+  "model_requests_per_s": [
+    1.0319875521599573,
+    1.1069190405147307,
+    1.0995945191149115
+  ],
+  "environment_commands_per_s": [
+    0.5691822784546295,
+    0.6242922900377101,
+    0.6257700661165081
+  ],
+  "calibration": {
+    "method": "Completion rate during intervals with at least one outstanding operation per card.",
+    "runs": [
+      {
+        "model": "Qwen3-8B",
+        "tasks_sha256": "eb0e74d37f796aafaa0f913cf85d6d3ef1d4fd4c164951f3d33980f6d8afde42",
+        "dedicated_cap": 4,
+        "dedicated_gpu_budget_mib": 16384,
+        "source_manifest_sha256": "784fe85728f7ba1d40da92e73d1b89fe4b5020fabff9f7010a949b0a842c7501",
+        "inference_replicas": 1,
+        "environment_gpus": 5,
+        "requests_per_trajectory": 3,
+        "commands_per_trajectory": 2,
+        "model_observation": {
+          "duration_s": 581.4023616313934,
+          "completed": 600,
+          "operations_per_s": 1.0319875521599573
+        },
+        "environment_observation": {
+          "duration_s": 600.8596773147583,
+          "completed": 376,
+          "operations_per_s": 0.6257700661165081
+        },
+        "trace_sha256": "6daace1a7006f872c5732c617c015d654c8e6c65d2aa080f70c0c377a3af1f1b",
+        "case": "e5r1-10"
+      },
+      {
+        "model": "Qwen3-8B",
+        "tasks_sha256": "eb0e74d37f796aafaa0f913cf85d6d3ef1d4fd4c164951f3d33980f6d8afde42",
+        "dedicated_cap": 4,
+        "dedicated_gpu_budget_mib": 16384,
+        "source_manifest_sha256": "784fe85728f7ba1d40da92e73d1b89fe4b5020fabff9f7010a949b0a842c7501",
+        "inference_replicas": 2,
+        "environment_gpus": 4,
+        "requests_per_trajectory": 3,
+        "commands_per_trajectory": 2,
+        "model_observation": {
+          "duration_s": 508.6189498901367,
+          "completed": 563,
+          "operations_per_s": 1.1069190405147307
+        },
+        "environment_observation": {
+          "duration_s": 616.6983096599579,
+          "completed": 385,
+          "operations_per_s": 0.6242922900377101
+        },
+        "trace_sha256": "03b013e15695f3650e1ad451cb4f8d796100d8e4595b9a37224bd9a5c2357242",
+        "case": "e4r2-10"
+      },
+      {
+        "model": "Qwen3-8B",
+        "tasks_sha256": "eb0e74d37f796aafaa0f913cf85d6d3ef1d4fd4c164951f3d33980f6d8afde42",
+        "dedicated_cap": 4,
+        "dedicated_gpu_budget_mib": 16384,
+        "source_manifest_sha256": "784fe85728f7ba1d40da92e73d1b89fe4b5020fabff9f7010a949b0a842c7501",
+        "inference_replicas": 3,
+        "environment_gpus": 3,
+        "requests_per_trajectory": 3,
+        "commands_per_trajectory": 2,
+        "model_observation": {
+          "duration_s": 451.98479199409485,
+          "completed": 497,
+          "operations_per_s": 1.0995945191149115
+        },
+        "environment_observation": {
+          "duration_s": 676.4089722633362,
+          "completed": 385,
+          "operations_per_s": 0.5691822784546295
+        },
+        "trace_sha256": "aaaf05ebe5cdc9a52458a61fbf606f547dc4bf8a17f4629f3647327ec1b2e28c",
+        "case": "e3r3-10"
+      }
+    ]
+  }
+}
