@@ -1,0 +1,71 @@
+{
+  "same_application_inputs": true,
+  "checks": [
+    {
+      "steps": 2,
+      "scheduler_unchanged": true,
+      "files": [
+        "__init__.py",
+        "manager.py",
+        "scheduler_worker.py",
+        "utils.py"
+      ],
+      "native_env_backend": false,
+      "expected": {
+        "trajectories": 192,
+        "commands": 384,
+        "logical_model_requests": 576
+      },
+      "author_dp_sizes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_changes_from_failed_r1": []
+    },
+    {
+      "steps": 10,
+      "scheduler_unchanged": true,
+      "files": [
+        "__init__.py",
+        "manager.py",
+        "scheduler_worker.py",
+        "utils.py"
+      ],
+      "native_env_backend": false,
+      "expected": {
+        "trajectories": 960,
+        "commands": 1920,
+        "logical_model_requests": 2880
+      },
+      "author_dp_sizes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_changes_from_failed_r1": []
+    }
+  ],
+  "author_commit": "0488c53be432f76233f83d6429bd4bd65a732138",
+  "author_scheduler_matches_git_commit": true,
+  "failed_config_regression": {
+    "40": {
+      "valid_dp_sizes": [
+        1,
+        2
+      ],
+      "can_initialize_four_cards": false
+    },
+    "48": {
+      "valid_dp_sizes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "can_initialize_four_cards": true
+    }
+  }
+}
