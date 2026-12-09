@@ -126,7 +126,11 @@ def retain_round_source(calibration, source, root):
         },
     )
     shutil.rmtree(source)
-    shutil.copytree(calibration / "source", source, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    shutil.copytree(
+        calibration / "source", source, symlinks=True, ignore=shutil.ignore_patterns("__pycache__", "*.pyc")
+    )
+    if manifest(source) != frozen:
+        raise ValueError("Copied round source differs from the accepted calibration snapshot.")
     return calibration / protocol["arms"][0] / "config.yaml"
 
 

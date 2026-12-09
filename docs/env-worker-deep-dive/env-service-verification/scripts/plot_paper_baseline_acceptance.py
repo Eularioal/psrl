@@ -285,8 +285,51 @@ def local_rendezvous():
         text(x + .16, 1.59, f"独立目录 / {group}/store", 12)
         text(x + .16, 1.17, "rank 0  ⇄  文件  ⇄  rank 1", 11)
         text(x + .16, .83, f"CPU 通信结果：两进程均得到 {total}", 11)
-    text(.2, .27, "CPU 回归已验；原日志确认端口冲突，占用者身份未记录。GPU 另行验收。", 10.5)
+    text(.2, .27, "CPU 与 8 组 GPU 运行通过；修复针对单机初始化，跨节点需另设会合方式。", 10.5)
     fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
     for suffix in ("png", "svg"):
         fig.savefig(root / f"_static/img/rollout-local-rendezvous.{suffix}")
+    plt.close(fig)
+
+
+def preparation_host():
+    """Show why local preparation assets and remote GPU execution have separate owners."""
+    root = Path(__file__).resolve().parents[3]
+    font = FontProperties(fname="/usr/share/fonts/google-droid/DroidSansFallback.ttf")
+    fig, ax = plt.subplots(figsize=(8, 5.2), dpi=100)
+    fig.patch.set_facecolor("#f4f7fb")
+    ax.set(xlim=(0, 8), ylim=(0, 5.2))
+    ax.axis("off")
+
+    def text(x, y, value, size=12, **kwargs):
+        ax.text(x, y, value, fontproperties=font, fontsize=size, va="center", **kwargs)
+
+    def box(x, y, width, height, color, edge="none"):
+        ax.add_patch(FancyBboxPatch((x, y), width, height, boxstyle="round,pad=.025",
+                                   facecolor=color, edgecolor=edge))
+
+    text(.2, 4.93, "本地 /tmp 属于各自机器，写相同路径不会共享文件", 15)
+    for x, title, color in ((.2, "准备机 A：只运行 CPU 监督", "#d5ebdd"),
+                            (4.3, "执行机 B：运行 GPU 作业", "#d9e7f6")):
+        box(x, 2.25, 3.45, 2.22, color)
+        text(x + .17, 4.16, title, 12)
+    box(.43, 2.82, 2.98, .90, "#ffffff")
+    text(.60, 3.43, "/tmp/作者仓库：存在", 12)
+    text(.60, 3.04, "校验固定提交 → 冻结源码", 11)
+    box(4.53, 2.82, 2.98, .90, "#fff2ed", "#e4a79a")
+    text(4.70, 3.43, "/tmp/作者仓库：缺失", 12)
+    text(4.70, 3.04, "只有运行依赖，不能打包作者源码", 10.5)
+    text(.43, 2.53, "新路径：先检查本机准备依赖", 11)
+    text(4.53, 2.53, "旧错误：在 B 上继续做准备", 11)
+    box(1.10, .48, 5.80, 1.13, "#fff0c7")
+    text(4, 1.32, "共享存储：本轮冻结源码、校准画像、结果", 12, ha="center")
+    text(4, .82, "A 写入准备产物  ｜  B 读取执行、写回结果", 11, ha="center")
+    ax.annotate("", xy=(2.05, 1.65), xytext=(2.05, 2.17),
+                arrowprops=dict(arrowstyle="->", color="#458363", lw=2))
+    ax.annotate("", xy=(5.95, 2.17), xytext=(5.95, 1.65),
+                arrowprops=dict(arrowstyle="<->", color="#477ba4", lw=2))
+    text(.20, .16, "已完成的 7 组校准继续复用；本次修复改变准备位置和预检，不改变 GPU 调度。", 10.5)
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
+    for suffix in ("png", "svg"):
+        fig.savefig(root / f"_static/img/rollout-preparation-host.{suffix}")
     plt.close(fig)

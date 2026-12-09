@@ -20,6 +20,53 @@ from rollout_training_adapter import RecallChannel
 from rollout_training_gate import ReleasedTrainingGate
 
 
+def test_supervisor_rejects_missing_local_checkout_before_gpu_dispatch(tmp_path, monkeypatch):
+    from launch_rollout_resource_validation import main
+
+    root = tmp_path / "output"
+    args = SimpleNamespace(
+        output=root, integration=tmp_path / "integration", calibration=[tmp_path / "calibration"],
+        wait_s=1, author_repo=tmp_path / "absent", groups=16,
+    )
+
+    def unexpected_node_access(*args, **kwargs):
+        pytest.fail("GPU node discovery ran before preparation dependency validation.")
+
+    monkeypatch.setattr("launch_rollout_resource_validation.node_for", unexpected_node_access)
+    monkeypatch.setattr("launch_rollout_resource_validation.signal.signal", lambda *args: None)
+    with pytest.raises(ValueError, match="Preparation host .* has no author checkout"):
+        main(args)
+    status = json.loads((root / "status.json").read_text())
+    assert status["status"] == "stopped"
+    assert status["completed"] == []
+
+
+def test_calibration_copy_preserves_directory_links_and_exact_manifest(tmp_path):
+    from experiment_source import manifest
+    from prepare_rollout_resource_comparison import retain_round_source
+
+    calibration = tmp_path / "calibration"
+    frozen = calibration / "source"
+    (frozen / "rules").mkdir(parents=True)
+    (frozen / "rules" / "example.py").write_text("VALUE = 1\n")
+    (frozen / "alias").symlink_to("rules", target_is_directory=True)
+    expected = manifest(frozen)
+    (calibration / "protocol.json").write_text(json.dumps({
+        "stage": "calibration", "source_manifest": expected, "arms": ["a"],
+    }))
+    (calibration / "resource-acceptance.json").write_text(json.dumps({"accepted": True}))
+    root = tmp_path / "next"
+    source = root / "source"
+    source.mkdir(parents=True)
+    (source / "new_worktree_change.py").write_text("VALUE = 2\n")
+    retain_round_source(calibration, source, root)
+    assert (source / "alias").is_symlink()
+    assert (source / "alias" / "example.py").read_text() == "VALUE = 1\n"
+    assert manifest(source) == expected
+    audit = json.loads((root / "round-source-audit.json").read_text())
+    assert "new_worktree_change.py" in audit["working_tree_drift"]
+
+
 def profile_data():
     observations = []
     for role, counts, speed in (("rollout", range(1, 7), 100), ("tool", range(1, 7), 1)):

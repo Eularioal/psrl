@@ -10,7 +10,7 @@ import sys
 import time
 from pathlib import Path
 
-from run_rollout_resource_study import stop_remote, write
+from run_rollout_resource_study import stop_remote, validate_preparation_host, write
 
 
 def inspect_node(node):
@@ -90,6 +90,7 @@ def main(args):
 
     signal.signal(signal.SIGTERM, terminate)
     try:
+        state["preparation_host"] = validate_preparation_host(args.author_repo)
         for phase, queues in (("integration", [args.integration]), ("calibration", args.calibration)):
             pending = {path.resolve(): node_for(path) for path in queues}
             if len(set(pending.values())) != len(pending):
@@ -126,6 +127,7 @@ def main(args):
                 if pending or children:
                     time.sleep(30)
         state["status"] = "policy_acceptance_and_comparison"
+        state["running"] = []
         check()
         command = [
             sys.executable,
@@ -138,6 +140,8 @@ def main(args):
             node_for(args.integration),
             "--groups",
             str(args.groups),
+            "--author-repo",
+            str(args.author_repo),
         ]
         with (root / "study-supervisor.log").open("w") as log:
             study = subprocess.Popen(
@@ -177,4 +181,5 @@ if __name__ == "__main__":
     parser.add_argument("--calibration", nargs="+", type=Path, required=True)
     parser.add_argument("--wait-s", type=int, default=7200)
     parser.add_argument("--groups", type=int, default=16)
+    parser.add_argument("--author-repo", type=Path, default=Path("/tmp/psrl-native-baselines-20261204/rlinf"))
     main(parser.parse_args())

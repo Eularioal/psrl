@@ -5,12 +5,14 @@ import json
 import os
 import shlex
 import signal
+import socket
 import subprocess
 import time
 from pathlib import Path
 from types import SimpleNamespace
 
 from collect_rollout_resource_profiles import collect
+from prepare_rlinf_science_dynamic import COMMIT
 from prepare_rollout_resource_comparison import main as prepare
 
 
@@ -18,6 +20,25 @@ def write(path, value):
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(value, indent=2) + "\n")
     temporary.replace(path)
+
+
+def validate_preparation_host(author_repo):
+    """Validate local preparation assets before spending time on remote GPU execution."""
+    repository = Path(author_repo).resolve()
+    if not repository.is_dir():
+        raise ValueError(
+            f"Preparation host {socket.gethostname()!r} has no author checkout at {str(repository)!r}. "
+            "Run the supervisor on the host containing the pinned checkout. "
+            "Remote GPU execution does not make its local temporary paths available here."
+        )
+    subprocess.run(
+        ["git", "-C", str(repository), "cat-file", "-e", COMMIT + "^{commit}"],
+        capture_output=True,
+        text=True,
+        timeout=15,
+        check=True,
+    )
+    return dict(host=socket.gethostname(), author_repo=str(repository), author_commit=COMMIT)
 
 
 def stop_remote(node, destination):
@@ -68,6 +89,8 @@ def main(args):
 
     signal.signal(signal.SIGTERM, terminate)
     try:
+        state["preparation_host"] = validate_preparation_host(args.author_repo)
+        write(root / "status.json", state)
         calibration_deadline = time.time() + 9000
         while True:
             check()
