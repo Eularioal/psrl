@@ -104,7 +104,8 @@ def main(args):
         collect(args.calibration, profile)
         state["completed"].append("calibration")
         acceptance = None
-        for stage, steps in (("policy_acceptance", 2), ("comparison", 2), ("comparison", 10)):
+        # The five-arm two-step acceptance also supplies the bounded short comparison.
+        for stage, steps in (("policy_acceptance", 2), ("comparison", 10)):
             check()
             destination = root / f"{stage}-{steps}"
             state.update(status="preparing", active_case=destination.name)

@@ -151,7 +151,9 @@ class ScienceCommandService:
                 raise RuntimeError(f"Science command exited with status {result.return_code!r}.")
             value = read_result(result.stdout)
             seal_or_check_artifact(folder, task, settings, mode)
-            admission = dict(environment.last_gpu_command)
+            from science_episode_owners import command_admission
+
+            admission = command_admission(environment.last_gpu_command, owner.handle.lease)
             if settings.get("reservation", "command") == "command" and not admission.get("capacity_released"):
                 raise RuntimeError("Science command retained its GPU budget.")
             admission.setdefault("unit_id", owner.handle.lease.unit_id)

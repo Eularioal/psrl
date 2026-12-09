@@ -26,6 +26,7 @@ MODULES = (
     "rollout_engine_adapter.py",
     "rollout_local_rendezvous.py",
     "probe_rollout_resource_migration.py",
+    "probe_rollout_tool_contract.py",
     "paper_dynarl_scheduler.py",
     "paper_rlinf_scheduler.py",
     "native_dynarl_policy.py",
@@ -282,7 +283,7 @@ def main(args):
         profile_path, profile_hash = freeze_profile(args.profile, root, fingerprint)
     base = root / "command_static"
     if args.stage in ("comparison", "policy_acceptance"):
-        arms = list(COMPARISON_ARMS) if args.stage == "comparison" else ["rlinf_fixed_workflow", "dynarl_rollout"]
+        arms = list(COMPARISON_ARMS)
         if args.stage == "comparison":
             acceptance = json.loads(args.acceptance.read_text())
             if (
@@ -398,7 +399,9 @@ def main(args):
         generation_devices=list(ResourceTopology().generation_devices),
         feasible_allocations=ResourceTopology().allocations(True),
         max_arm_s=1200 if args.steps <= 2 else 6000,
-        max_queue_s=len(arms) * (1200 if args.steps <= 2 else 6000) + 300,
+        max_queue_s=(
+            len(arms) * (1200 if args.steps <= 2 else 6000) + 300 + (650 if args.stage == "integration" else 0)
+        ),
         expected={
             "trajectories": args.groups * 2 * args.steps,
             "commands": args.groups * 4 * args.steps,
@@ -444,6 +447,13 @@ def main(args):
         "exec " + shlex.join(command),
         "",
     ]
+    if args.stage == "integration":
+        lines.insert(-2, shlex.join([
+            str(json.loads((root / arms[0] / "tools.json").read_text())["python"]),
+            str(source / "probe_rollout_tool_contract.py"),
+            "--settings", str(root / arms[0] / "tools.json"),
+            "--output", str(root / "tool-contract-probe"),
+        ]))
     (root / "launch.sh").write_text("\n".join(lines))
     shutil.copy2(Path(__file__), root / "prepare-resources.py")
 

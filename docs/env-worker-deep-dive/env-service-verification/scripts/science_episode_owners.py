@@ -4,6 +4,20 @@ import asyncio
 from types import SimpleNamespace
 
 
+def command_admission(record, lease):
+    """Report episode devices from the owning lease and command devices from actual admission."""
+    admission = dict(record)
+    if admission["reservation_mode"] == "episode":
+        if lease.gpu_reservation != "episode" or not lease.gpu_indices:
+            raise ValueError("Episode command requires an admitted GPU session lease.")
+        admission.update(unit_id=lease.unit_id, gpu_indices=list(lease.gpu_indices), node_ip=lease.node_ip)
+        if admission["capacity_released"]:
+            raise ValueError("Episode capacity must remain owned until trajectory cleanup.")
+    elif not admission.get("gpu_indices"):
+        raise ValueError("Command execution requires actual admitted GPU identity.")
+    return admission
+
+
 class EpisodeOwners:
     def __init__(self, client, demand, build, reset):
         self.client, self.demand, self.build, self.reset = client, demand, build, reset

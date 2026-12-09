@@ -84,7 +84,10 @@ def audit(root):
             policy_evidence["priority"] = audit_priority(arm)
         handoffs = [e for e in events if "actual" in e]
         decisions = [e for e in events if e.get("policy") == name and "decision" in e]
-        if protocol["stage"] == "policy_acceptance" and not decisions:
+        paper_acceptance = protocol["stage"] == "policy_acceptance" and name in (
+            "rlinf_fixed_workflow", "dynarl_rollout"
+        )
+        if paper_acceptance and not decisions:
             raise ValueError("The selected paper policy never made a decision in the real execution loop.")
         for event in handoffs:
             if event["target"] != event["actual"]:
