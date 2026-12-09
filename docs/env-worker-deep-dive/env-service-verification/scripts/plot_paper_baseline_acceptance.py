@@ -247,3 +247,46 @@ def shared_host_admission():
     for suffix in ("png", "svg"):
         fig.savefig(root / f"_static/img/rollout-shared-host-admission.{suffix}")
     plt.close(fig)
+
+
+def local_rendezvous():
+    """Explain the observed port collision and isolated process-group rendezvous files."""
+    root = Path(__file__).resolve().parents[3]
+    font = FontProperties(fname="/usr/share/fonts/google-droid/DroidSansFallback.ttf")
+    fig, ax = plt.subplots(figsize=(8, 5.5), dpi=100)
+    fig.patch.set_facecolor("#f4f7fb")
+    ax.set(xlim=(0, 8), ylim=(0, 5.5))
+    ax.axis("off")
+
+    def text(x, y, value, size=12, **kwargs):
+        ax.text(x, y, value, fontproperties=font, fontsize=size, va="center", **kwargs)
+
+    def box(x, y, width, height, color):
+        ax.add_patch(FancyBboxPatch((x, y), width, height, boxstyle="round,pad=.025",
+                                   facecolor=color, edgecolor="none"))
+
+    text(.2, 5.18, "初始化会合：查询到空闲端口，还没有获得端口所有权", 15)
+    text(.2, 4.78, "① 旧路径的可复现竞争：同一 TCP 端口，两个进程", 12)
+    for x, label in ((1.75, "查询"), (4.05, "间隔内被占"), (6.5, "真正监听")):
+        text(x, 4.36, label, 12, ha="center")
+    ax.annotate("", xy=(7.5, 4.08), xytext=(1.05, 4.08),
+                arrowprops=dict(arrowstyle="->", color="#62758b", lw=2))
+    text(.2, 3.65, "副本 A", 12)
+    box(1.15, 3.35, 1.65, .58, "#ccebdc")
+    text(1.98, 3.65, "端口 P 空闲", 12, ha="center")
+    box(5.35, 3.35, 2.35, .58, "#f6cecb")
+    text(6.53, 3.65, "A 监听 P → 失败", 12, ha="center")
+    text(.2, 2.94, "竞争者", 12)
+    box(3.05, 2.64, 2.0, .58, "#ffd7a8")
+    text(4.05, 2.94, "已占用端口 P", 12, ha="center")
+    text(.2, 2.27, "② 新路径：每个副本独立文件，参与进程通过该文件会合", 12)
+    for x, group, total, color in ((.3, "A", "3", "#c5def5"), (4.25, "B", "203", "#ccebdc")):
+        box(x, .64, 3.4, 1.22, color)
+        text(x + .16, 1.59, f"独立目录 / {group}/store", 12)
+        text(x + .16, 1.17, "rank 0  ⇄  文件  ⇄  rank 1", 11)
+        text(x + .16, .83, f"CPU 通信结果：两进程均得到 {total}", 11)
+    text(.2, .27, "CPU 回归已验；原日志确认端口冲突，占用者身份未记录。GPU 另行验收。", 10.5)
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
+    for suffix in ("png", "svg"):
+        fig.savefig(root / f"_static/img/rollout-local-rendezvous.{suffix}")
+    plt.close(fig)

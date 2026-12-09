@@ -68,3 +68,5 @@
 
 - `rollout-resource-ownership.png/.svg`：八卡布局示意，展示环境转生成、RLinf均分及六生成上界下的训练召回。图中上界为可执行候选，尚非策略实测。调用 `plot_paper_baseline_acceptance.rollout_ownership()` 生成。
 - `rollout-shared-host-admission.png/.svg`：用同一个容器A的CPU核心、主存及下一条GPU命令说明全共享池宿主准入修复。调用 `plot_paper_baseline_acceptance.shared_host_admission()` 生成。两图的状态和证据见[资源策略接入主文档](../../env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。
+
+- `rollout-local-rendezvous.png/.svg`：用副本A查询端口、竞争者占用、A监听失败的时间线，以及两个独立CPU进程组的文件会合解释初始化修复。调用 `plot_paper_baseline_acceptance.local_rendezvous()` 生成；故障和26项回归见[论文调度接入主文档](../../env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。

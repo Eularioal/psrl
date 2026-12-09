@@ -24,6 +24,7 @@ MODULES = (
     "rollout_training_adapter.py",
     "rollout_training_gate.py",
     "rollout_engine_adapter.py",
+    "rollout_local_rendezvous.py",
     "probe_rollout_resource_migration.py",
     "paper_dynarl_scheduler.py",
     "paper_rlinf_scheduler.py",
@@ -141,6 +142,15 @@ def workload_config(config):
 
 def install_backend(source):
     """Patch only the frozen backend entry points, keeping author scheduling sources unchanged."""
+    executor = source / "rlinf-author/rlinf/hybrid_engines/vllm/vllm_0_8_5/executor.py"
+    replace_once(
+        executor,
+        '        distributed_init_method = get_distributed_init_method(\n'
+        '            "127.0.0.1", get_open_port()\n'
+        '        )\n',
+        '        from rollout_local_rendezvous import create_local_rendezvous\n'
+        '        self._local_rendezvous_dir, distributed_init_method = create_local_rendezvous()\n',
+    )
     entry = source / "rlinf-author/examples/reasoning/main_grpo.py"
     replace_once(
         entry,
