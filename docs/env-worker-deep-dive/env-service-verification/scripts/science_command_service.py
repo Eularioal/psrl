@@ -26,6 +26,7 @@ class ScienceCommandService:
         self.setup_lock = asyncio.Lock()
         self.closing = False
         self.events = []
+        self.warm_error = None
 
     async def _setup(self):
         async with self.setup_lock:
@@ -92,7 +93,7 @@ class ScienceCommandService:
                     network_policy=NetworkPolicy(network_mode="no-network"),
                     lease_overlay=overlay,
                     gpu_execution={
-                        "mode": settings.get("reservation", "command"),
+                        "mode": "command",
                         "router_name": settings["router_name"],
                         "lease_id": lease.lease_id,
                     },
@@ -106,17 +107,35 @@ class ScienceCommandService:
                     key, client=client, demand=demand, build_environment=build, reset_task=reset
                 )
 
-            self.pool = EnvironmentPool(factory, max_size=settings["pool_slots"], warm_size=0, operation_timeout_s=90)
+            self.pool = EnvironmentPool(factory, max_size=settings["pool_slots"],
+                                        warm_size=settings.get("warm_size", 0), operation_timeout_s=90)
             self.executor = CommandToolPool(self.pool)
             if settings.get("reservation") == "episode":
-                from science_episode_owners import EpisodeOwners
+                from science_episode_pool import EpisodePooledOwners
 
-                self.executor = EpisodeOwners(client, demand, build, reset)
+                self.executor = EpisodePooledOwners(self.pool, reset, self.events)
+
+    async def warm(self):
+        started = time.time()
+        try:
+            if self.settings.get("reservation") == "episode":
+                raise ValueError("CPU container warmup requires command reservations.")
+            await self._setup()
+            await self.pool.warm(timeout_s=180)
+            self.events.append({"event": "warm_ready", "started_at": started, "at": time.time(),
+                                "count": self.settings.get("warm_size", 0)})
+        except Exception as error:
+            self.warm_error = repr(error)
+            self.events.append({"event": "warm_failed", "at": time.time(), "error": self.warm_error})
+        finally:
+            self._save()
 
     async def run(self, task, mode):
         if uuid.UUID(hex=task["id"]).hex != task["id"] or mode not in ("train", "verify"):
             raise ValueError("Invalid Science task or action.")
-        if task["benchmark"] not in ("imageClassificationCifar10", "imageCaptioningCOCO"):
+        supported = ("imageClassificationCifar10", "imageCaptioningCOCO",
+                     "languageModelingFineWeb", "naturalLanguageInferenceMNLI")
+        if task["benchmark"] not in supported or task["benchmark"] not in self.settings["benchmarks"]:
             raise ValueError("Unsupported Science benchmark.")
         if not 1 <= task["epochs"] <= 1024 or task["learning_rate"] not in (0.0003, 0.001, 0.003):
             raise ValueError("Invalid Science tool arguments.")
@@ -139,12 +158,22 @@ class ScienceCommandService:
             if result.return_code:
                 raise RuntimeError("Science container retained another task state.")
             container = await environment._gpu_container_id()
-            result = await environment.exec_gpu(
-                shlex.join(command(settings, task, mode)),
-                timeout_sec=285,
-                wait_timeout_sec=settings["gpu_wait_timeout_s"],
-                overlap_return=False,
-            )
+            if settings.get("cpu_prepare", False):
+                result = await environment.exec_gpu_prepared(
+                    "/study/partition_prepared_worker.py",
+                    {"mode": mode, "epochs": task["epochs"], "learning_rate": task["learning_rate"],
+                     "checkpoint": f"/artifact/{task['id']}/artifact/model.pt",
+                     "task_root": f"/benchmark/{task['benchmark']}"},
+                    python=settings["python"], prepare_timeout_sec=180, timeout_sec=285,
+                    wait_timeout_sec=settings["gpu_wait_timeout_s"],
+                )
+            else:
+                result = await environment.exec_gpu(
+                    shlex.join(command(settings, task, mode)),
+                    timeout_sec=285,
+                    wait_timeout_sec=settings["gpu_wait_timeout_s"],
+                    overlap_return=False,
+                )
             (folder / f"{mode}.stdout").write_text(result.stdout or "")
             (folder / f"{mode}.stderr").write_text(result.stderr or "")
             if result.return_code:

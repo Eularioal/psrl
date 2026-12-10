@@ -8,7 +8,11 @@ import sys
 from pathlib import Path
 
 
-def execute(mode, task):
+def evaluate(mode, data, checkpoint, private, *, task, model_root, upstream_path,
+             epochs=1, learning_rate=0.001, phase_hook=None):
+    """Train or score a fixed language architecture with explicit input and artifact paths."""
+    phase = phase_hook or (lambda name: None)
+    phase("dependency_import")
     import torch
     from safetensors.torch import load_file, save_file
 
@@ -16,11 +20,17 @@ def execute(mode, task):
         raise RuntimeError("Language tasks require CUDA.")
     torch.manual_seed(42)
     training = mode == "train"
-    data = Path("/data/public" if training else "/data/private")
+    if task not in ("languageModelingFineWeb", "naturalLanguageInferenceMNLI"):
+        raise ValueError(f"Unsupported language task {task!r}.")
+    if epochs < 1 or learning_rate <= 0:
+        raise ValueError("Epoch count and learning rate must be positive.")
+    phase("data_read")
+    data = Path(data if training else private)
     rows = json.loads((data / "rows.json").read_text())
-    checkpoint = Path("/logs/artifacts/model.safetensors")
+    checkpoint = Path(checkpoint)
+    phase("model_setup")
     if task == "languageModelingFineWeb":
-        spec = importlib.util.spec_from_file_location("trusted_fineweb", "/opt/task/upstream.py")
+        spec = importlib.util.spec_from_file_location("trusted_fineweb", str(upstream_path))
         upstream = importlib.util.module_from_spec(spec)
         sys.modules[spec.name] = upstream
         spec.loader.exec_module(upstream)
@@ -29,9 +39,9 @@ def execute(mode, task):
     else:
         from transformers import AutoTokenizer, BertForSequenceClassification
 
-        tokenizer = AutoTokenizer.from_pretrained("/model", local_files_only=True)
+        tokenizer = AutoTokenizer.from_pretrained(model_root, local_files_only=True)
         model = BertForSequenceClassification.from_pretrained(
-            "/model", num_labels=3, local_files_only=True, attn_implementation="eager"
+            model_root, num_labels=3, local_files_only=True, attn_implementation="eager"
         ).cuda()
         for parameter in model.parameters():
             parameter.requires_grad_(False)
@@ -47,9 +57,11 @@ def execute(mode, task):
             if value.shape != selected[name].shape or not torch.isfinite(value).all():
                 raise ValueError("Checkpoint contains invalid weights.")
             selected[name].data.copy_(value)
-    optimizer = torch.optim.AdamW(selected.values(), lr=0.001) if training else None
+    phase(f"{mode}_prepare")
+    optimizer = torch.optim.AdamW(selected.values(), lr=learning_rate) if training else None
     losses, correct = [], 0
-    for row in rows[:2] if training else rows:
+    phase(f"{mode}_compute")
+    for row in rows[:2] * epochs if training else rows:
         with torch.set_grad_enabled(training):
             if task == "languageModelingFineWeb":
                 tokens = list(row["text"].encode("utf-8"))[:129]
@@ -71,6 +83,7 @@ def execute(mode, task):
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             optimizer.step()
+    phase("checkpoint_save" if training else "score_reporting")
     if training:
         checkpoint.parent.mkdir(parents=True, exist_ok=True)
         save_file({k: v.detach().cpu().contiguous() for k, v in selected.items()}, str(checkpoint))
@@ -85,7 +98,14 @@ def execute(mode, task):
         "examples": len(losses),
         "optimizer_updates": len(losses) if training else 0,
         "checkpoint_bytes": checkpoint.stat().st_size,
+        "metric_name": "exp_negative_loss" if task == "languageModelingFineWeb" else "accuracy",
     }
+
+
+def execute(mode, task):
+    return evaluate(mode, Path("/data/public"), Path("/logs/artifacts/model.safetensors"),
+                    Path("/data/private"), task=task, model_root=Path("/model"),
+                    upstream_path=Path("/opt/task/upstream.py"))
 
 
 if __name__ == "__main__":

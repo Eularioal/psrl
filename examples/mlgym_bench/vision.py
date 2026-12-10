@@ -11,7 +11,26 @@ def tokens(text):
     return re.findall(r"[a-z0-9]+|[^\w\s]", text.lower())
 
 
-def evaluate(mode, data, checkpoint, private, *, epochs=2, training_hook=None, phase_hook=None):
+def prepare_inputs(mode, data, private, *, phase_hook=None):
+    """Materialize CPU inputs without opening a CUDA context."""
+    import importlib
+
+    if phase_hook:
+        phase_hook("cpu_dependency_import")
+    import numpy as np
+
+    importlib.import_module("torch")
+    if phase_hook:
+        phase_hook("cpu_data_read")
+    key = "train_x" if mode == "train" else "test_x"
+    with np.load(data / "images.npz", allow_pickle=False) as archive:
+        images = {key: archive[key]}
+    return {"config": json.loads((data / "config.json").read_text()),
+            "labels": json.loads((data / "train_labels.json").read_text()), "images": images,
+            "truth": json.loads((private / "test_labels.json").read_text()) if mode == "verify" else None}
+
+
+def evaluate(mode, data, checkpoint, private, *, epochs=2, training_hook=None, phase_hook=None, prepared_inputs=None):
     def phase(name):
         if phase_hook is not None:
             phase_hook(name)
@@ -26,9 +45,10 @@ def evaluate(mode, data, checkpoint, private, *, epochs=2, training_hook=None, p
     torch.manual_seed(42)
     torch.set_num_threads(2)
     phase("data_read")
-    config = json.loads((data / "config.json").read_text())
+    prepared = prepared_inputs if prepared_inputs is not None else prepare_inputs(mode, data, private)
+    config = prepared["config"]
     captions = config["caption"]
-    labels = json.loads((data / "train_labels.json").read_text())
+    labels = prepared["labels"]
     vocabulary = ["<pad>", "<bos>", "<eos>", "<unk>"]
     if captions:
         vocabulary += sorted({word for group in labels for sentence in group for word in tokens(sentence)})
@@ -70,7 +90,7 @@ def evaluate(mode, data, checkpoint, private, *, epochs=2, training_hook=None, p
                 generated.append(current[:, 0])
             return torch.stack(generated, 1).cpu().tolist()
 
-    images = np.load(data / "images.npz", allow_pickle=False)
+    images = prepared["images"]
     phase("model_setup")
     model = ImageModel().cuda()
     updates = 0
@@ -118,7 +138,7 @@ def evaluate(mode, data, checkpoint, private, *, epochs=2, training_hook=None, p
     model.eval()
     phase("verify_prepare")
     x = torch.tensor(images["test_x"], device="cuda", dtype=torch.float32).permute(0, 3, 1, 2) / 255
-    truth = json.loads((private / "test_labels.json").read_text())
+    truth = prepared["truth"]
     if len(truth) != len(x):
         raise ValueError("Private labels do not match the evaluation images.")
     phase("verify_compute")

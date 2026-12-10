@@ -109,7 +109,7 @@ class ManagedGpuExecution:
                     kwargs.get("cwd"),
                     dict(kwargs.get("env") or {}),
                 )
-                return await self._run_gpu_process(transient, **kwargs)
+                return await self._run_gpu_process(transient, **options)
             return await self._exec_unreserved(command, timeout_sec=timeout_sec, **options)
 
         try:

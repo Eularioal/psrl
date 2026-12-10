@@ -8,6 +8,11 @@ def command_admission(record, lease):
     """Report episode devices from the owning lease and command devices from actual admission."""
     admission = dict(record)
     if admission["reservation_mode"] == "episode":
+        if admission.get("holding_scope") == "episode":
+            if (lease.gpu_reservation != "command" or not admission.get("gpu_indices")
+                    or not admission.get("phase_request_id") or admission["capacity_released"]):
+                raise ValueError("Pooled episode lacks its retained GPU phase grant.")
+            return admission
         if lease.gpu_reservation != "episode" or not lease.gpu_indices:
             raise ValueError("Episode command requires an admitted GPU session lease.")
         admission.update(unit_id=lease.unit_id, gpu_indices=list(lease.gpu_indices), node_ip=lease.node_ip)

@@ -24,7 +24,7 @@ class ScienceTrajectory:
         return self.stage == 5
 
     async def advance(self, *, generate, tool, encode, decode, draining):
-        """Finish or stop at a portable boundary after the current tool returns."""
+        """Finish or stop at a portable boundary without retaining a tool RPC waiter."""
         while not self.complete:
             if draining():
                 self.migrations += 1
@@ -53,6 +53,9 @@ class ScienceTrajectory:
             else:
                 mode = "train" if self.stage == 1 else "verify"
                 result = await tool(self.task, mode)
+                if result is None:
+                    self.migrations += 1
+                    return False
                 self.tools.append(result)
                 value = result["result"]
                 outcome = (f"{value['updates']} optimizer updates" if mode == "train"

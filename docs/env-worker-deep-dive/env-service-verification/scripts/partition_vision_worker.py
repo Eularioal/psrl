@@ -1,4 +1,4 @@
-"""Run a bounded MLGym image training or private scoring command."""
+"""Run a bounded MLGym visual or language training and private scoring command."""
 
 import argparse
 import importlib.util
@@ -65,22 +65,35 @@ def run(trace):
     import torch
 
     trace.phase("module_import")
-    spec = importlib.util.spec_from_file_location("vision", "/study/examples/mlgym_bench/vision.py")
-    vision = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(vision)
+    task_root = args.data_root.parent
+    language = task_root.name in ("languageModelingFineWeb", "naturalLanguageInferenceMNLI")
+    module_name = "nlp" if language else "vision"
+    spec = importlib.util.spec_from_file_location(module_name, f"/study/examples/mlgym_bench/{module_name}.py")
+    benchmark = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(benchmark)
     trace.phase("cuda_probe")
     readback = (torch.arange(32, device="cuda") + 1).sum().item()
     trace.synchronize = torch.cuda.synchronize
-    task_root = args.data_root.parent
-    result = vision.evaluate(
+    options = {}
+    if language:
+        options = {"task": task_root.name, "model_root": task_root.parent / "bert",
+                   "upstream_path": task_root / "upstream.py"}
+    result = benchmark.evaluate(
         args.mode,
-        task_root / "public",
-        args.checkpoint,
-        task_root / "private",
+        data=task_root / "public",
+        checkpoint=args.checkpoint,
+        private=task_root / "private",
         epochs=args.steps,
         learning_rate=args.learning_rate,
         phase_hook=trace.phase,
+        **options,
     )
+    report_result(trace, args, result, readback)
+
+
+def report_result(trace, args, result, readback):
+    import torch
+
     trace.phase("result_reporting")
     finished = time.monotonic()
     compute = next(row for row in trace.rows if row["phase"] == f"{args.mode}_compute")
@@ -98,7 +111,7 @@ def run(trace):
     if args.mode == "train":
         result["updates"] = result["optimizer_updates"]
     else:
-        result["metric_name"] = "accuracy" if "accuracy" in result else "BLEU-4"
+        result.setdefault("metric_name", "accuracy" if "accuracy" in result else "BLEU-4")
     print("PARTITION_RESULT=" + json.dumps(result), flush=True)
     trace.finish("complete")
 
