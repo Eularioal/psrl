@@ -28,7 +28,15 @@ def test_concurrent_removal_is_verified_instead_of_hiding_training_error(monkeyp
     assert all("this-study" in call[-1] for call in calls if call[1] == "ps")
 
 
+def fake_clock(monkeypatch):
+    clock = [0.0]
+    monkeypatch.setattr(module.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(module.time, "sleep", lambda seconds: clock.__setitem__(0, clock[0] + seconds))
+    return clock
+
+
 def test_persistent_owned_container_fails_closed(monkeypatch):
+    fake_clock(monkeypatch)
     monkeypatch.setattr(module.subprocess, "run", lambda *args, **kwargs:
                         SimpleNamespace(returncode=1, stderr="removal busy", stdout="owned\n"))
     result = module.cleanup_owned("this-study")
@@ -66,3 +74,21 @@ finally:
             if process.poll() is None:
                 process.kill()
                 process.wait(timeout=3)
+
+
+def test_slow_removal_completes_after_three_attempts(monkeypatch):
+    clock = fake_clock(monkeypatch)
+    calls = []
+
+    def run(command, **kwargs):
+        calls.append(command)
+        assert kwargs["timeout"] <= 5
+        if command[1] == "rm":
+            return SimpleNamespace(returncode=1, stderr="removal already in progress", stdout="")
+        return SimpleNamespace(returncode=0, stderr="", stdout="owned\n" if clock[0] < 2 else "")
+
+    monkeypatch.setattr(module.subprocess, "run", run)
+    result = module.cleanup_owned("this-study", timeout_s=5)
+    assert result["complete"]
+    assert len(result["attempts"]) == 3
+    assert clock[0] == 2

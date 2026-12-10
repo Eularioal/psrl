@@ -12,6 +12,7 @@ from pathlib import Path
 
 from science_command_service import ScienceCommandService
 from science_env_bridge import rpc, unix_server
+from science_tool_jobs import ScienceToolJobs
 
 
 class CommonEnvService:
@@ -26,6 +27,7 @@ class CommonEnvService:
         self.settings = settings
         self.router = router
         self.tools = ScienceCommandService(settings)
+        self.tool_jobs = ScienceToolJobs(self.dispatch)
         self.endpoints = {}
         self.states = {}
         self.loads = {0: 0, 1: 0}
@@ -50,7 +52,8 @@ class CommonEnvService:
         target = Path(self.settings["output"]) / "env-control.json"
         temporary = target.with_suffix(".tmp")
         temporary.write_text(json.dumps({"events": self.events, "states": self.states,
-                                         "version": self.version, "error": self.failed}, indent=2))
+                                         "version": self.version, "error": self.failed,
+                                         "tool_jobs": self.tool_jobs.events}, indent=2))
         temporary.replace(target)
 
     async def engine(self, rank, method, **payload):
@@ -70,6 +73,17 @@ class CommonEnvService:
                     # Central admission closes before the first remote acknowledgement.
                     self.states[rank] = "draining_shared"
                     await self.role(rank, "draining_shared")
+                    if self.settings.get("migration", {}).get("enabled") and self.loads[rank]:
+                        from science_migration_policy import migration_decision
+
+                        destination = next(i for i, state in self.states.items() if state == "resident")
+                        source_status, target_status = await asyncio.gather(
+                            self.engine(rank, "status"), self.engine(destination, "status")
+                        )
+                        decision = migration_decision(source_status, target_status, self.settings["migration"])
+                        self.events.append({"at": time.time(), "migration_decision": decision, "rank": rank})
+                        if decision["action"] == "migrate":
+                            await self.engine(rank, "migrate")
                     while self.loads[rank]:
                         await asyncio.sleep(0.05)
                     await self.role(rank, "draining", "retiring")
@@ -116,13 +130,16 @@ class CommonEnvService:
                             self.events.append({"at": time.time(), "rank": rank, "sharing_profile": profile})
                         await self.router.configure_partition_commands.remote(self.settings["slots_per_gpu"])
                         self.bound = True
+                    if version <= self.finished_version:
+                        continue
                     self.version = version
                     self.states = {0: "resident", 1: "resident"}
                     if self.settings["elastic"]:
                         for rank in (0, 1):
                             await self.role(rank, "resident")
                     self.policy.invalidate()
-                    self.ready.set()
+                    if version > self.finished_version:
+                        self.ready.set()
                 if not self.settings["elastic"]:
                     continue
                 async with self.change:
@@ -149,31 +166,48 @@ class CommonEnvService:
             raise
 
     async def generate(self, request):
-        self.backlog += 1
-        rank = None
-        try:
-            async with asyncio.timeout(900):
-                while rank is None:
-                    if self.failed:
-                        raise RuntimeError(self.failed)
-                    candidates = [i for i, s in self.states.items() if s == "resident" and self.loads[i] < 8]
-                    if self.ready.is_set() and candidates:
-                        rank = min(candidates, key=lambda i: (self.loads[i], i))
-                        self.loads[rank] += 1
-                    else:
-                        await asyncio.sleep(0.02)
-            self.backlog -= 1
+        tokens = []
+        version = None
+        for handoff in range(3):
+            self.backlog += 1
+            rank = None
             try:
-                result = await self.engine(rank, "generate", ids=request["ids"], remaining=request["remaining"])
-                if result.get("version") != self.version:
-                    raise RuntimeError("Generation used a different policy version.")
-                return result
-            finally:
-                self.loads[rank] -= 1
-        except BaseException:
-            if rank is None:
+                async with asyncio.timeout(900):
+                    while rank is None:
+                        if self.failed:
+                            raise RuntimeError(self.failed)
+                        candidates = [i for i, s in self.states.items() if s == "resident" and self.loads[i] < 8]
+                        if self.ready.is_set() and candidates:
+                            if version is not None and version != self.version:
+                                raise RuntimeError("A migrated request crossed a weight version barrier.")
+                            version = self.version
+                            rank = min(candidates, key=lambda i: (self.loads[i], i))
+                            self.loads[rank] += 1
+                        else:
+                            await asyncio.sleep(0.02)
                 self.backlog -= 1
-            raise
+                try:
+                    result = await self.engine(
+                        rank, "generate", ids=request["ids"] + tokens, remaining=request["remaining"] - len(tokens),
+                        expected_version=version,
+                        migration_enabled=self.settings.get("migration", {}).get("enabled", False),
+                    )
+                    if result.get("version") != version:
+                        raise RuntimeError("Generation used a different policy version.")
+                    if len(result["tokens"]) > request["remaining"] - len(tokens):
+                        raise RuntimeError("Continuation exceeded its remaining token budget.")
+                    tokens.extend(result["tokens"])
+                    if result["finished"] or len(tokens) == request["remaining"]:
+                        return {**result, "tokens": tokens, "finished": True, "handoffs": handoff}
+                    self.events.append({"at": time.time(), "generation_handoff": rank,
+                                        "tokens": len(tokens), "version": version})
+                finally:
+                    self.loads[rank] -= 1
+            except BaseException:
+                if rank is None:
+                    self.backlog -= 1
+                raise
+        raise RuntimeError("Generation exhausted its bounded migration attempts.")
 
     async def barrier(self, rank, version):
         if rank not in (0, 1) or version != self.version:
@@ -183,6 +217,7 @@ class CommonEnvService:
         arrived.add(rank)
         if len(arrived) == 2 and not event.is_set():
             self.ready.clear()
+            self.finished_version = version
             async with self.change:
                 if self.settings["elastic"]:
                     for replica, state in tuple(self.states.items()):
@@ -202,12 +237,19 @@ class CommonEnvService:
     async def dispatch(self, request):
         if self.failed:
             raise RuntimeError(self.failed)
+        if self.tools.warm_error:
+            raise RuntimeError(self.tools.warm_error)
         method = request.get("method", "tool")
+        if method == "tool_submit":
+            return self.tool_jobs.submit(request)
+        if method == "tool_status":
+            return self.tool_jobs.status(request["key"])
         if method == "generate":
             return await self.generate(request)
         if method == "barrier":
             return await self.barrier(request["rank"], request["version"])
         if method == "finish":
+            self.tool_jobs.finish(request["task_id"])
             await self.tools.finish(request["task_id"])
             return {"ok": True}
         if method == "tool":
@@ -223,11 +265,11 @@ def router_config(settings):
     for gpu in settings["gpus"] + ([1, 2] if settings["elastic"] else []):
         unit = {"unit_id": f"gpu-{gpu}", "node_ip": settings["node_ip"], "cpu_quota": 8,
                 "memory_mb": 32768,
-                "max_containers": settings["slots_per_gpu"] if settings["reservation"] == "episode" else 4,
+                "max_containers": 4,
                 "gpu_indices": [gpu], "gpu_memory_mb": 92160,
-                "max_gpu_commands": settings["slots_per_gpu"] if settings["reservation"] == "command" else 0,
-                "gpu_reservation": settings["reservation"],
-                "command_gpu_pool": settings["tag"] if settings["reservation"] == "command" else ""}
+                "max_gpu_commands": settings["slots_per_gpu"],
+                "gpu_reservation": "command",
+                "command_gpu_pool": settings["tag"]}
         if gpu in (1, 2):
             unit.update(shared_rollout_replica_rank=gpu - 1, model_headroom_mb=8192, max_gpu_commands=1)
         units.append(unit)
@@ -250,6 +292,7 @@ async def serve(settings):
     router = create_env_router(config)
     service = CommonEnvService(settings, router)
     controller = asyncio.create_task(service.controller())
+    warming = asyncio.create_task(service.tools.warm()) if settings.get("warm_size", 0) else None
     server = await unix_server(settings["socket"], service.dispatch)
     stop = asyncio.Event()
     for signum in (signal.SIGTERM, signal.SIGINT):
@@ -264,6 +307,9 @@ async def serve(settings):
     finally:
         controller.cancel()
         await asyncio.gather(controller, return_exceptions=True)
+        if warming is not None:
+            await asyncio.gather(warming, return_exceptions=True)
+        await service.tool_jobs.close()
         await service.tools.close()
         await router.close_gpu_control_clients.remote()
         service.save()

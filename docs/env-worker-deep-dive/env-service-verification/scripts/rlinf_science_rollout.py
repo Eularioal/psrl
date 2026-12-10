@@ -1,7 +1,6 @@
 """Connect portable Science trajectories to the original RLinf scheduler."""
 
 import asyncio
-import copy
 import json
 import time
 import uuid
@@ -20,7 +19,13 @@ class ScienceVLLMWorker(VLLMWorker):
         self.science_draining = False
         self.science_in_rollout = True
         try:
+            before = dict(getattr(self, "_timer_metrics", {}))
+            started = time.monotonic()
             result = await super().rollout(input_channel, output_channel)
+            if self._cfg.science.get("author_profile", False):
+                from author_cost_probe import record
+
+                record(self, "rollout", before, time.monotonic() - started)
             bridge = getattr(self, "science_bridge", None)
             if bridge is not None and not (self._placement.is_collocated or self._placement.is_auto):
                 from science_env_bridge import rpc
@@ -41,22 +46,37 @@ class ScienceVLLMWorker(VLLMWorker):
     async def sync_model_from_actor(self):
         bridge = getattr(self, "science_bridge", None)
         if bridge is None:
-            return await super().sync_model_from_actor()
+            result = await super().sync_model_from_actor()
+            self.science_native_version = getattr(self, "science_native_version", 0) + 1
+            return result
+        bridge.ensure_healthy()
         bridge.ready = False
         bridge._gpu_sync_active = True
-        async with bridge._gpu_control.operation():
-            await super().sync_model_from_actor()
-            bridge.sleeping = False
-            bridge._gpu_weights_valid = True
-            bridge.version += 1
-        bridge._gpu_sync_active = False
+        try:
+            async with bridge._gpu_control.operation():
+                await super().sync_model_from_actor()
+                bridge.sleeping = False
+                bridge._gpu_weights_valid = True
+                bridge.version += 1
+        except BaseException as error:
+            await bridge.quarantine("weight_sync", error)
+            raise
+        finally:
+            bridge._gpu_sync_active = False
         if not (self._placement.is_collocated or self._placement.is_auto):
             await bridge.set_env_partition_state("resident")
             bridge.ready = True
 
     async def onload_kv_cudagraph(self):
-        await super().onload_kv_cudagraph()
         bridge = getattr(self, "science_bridge", None)
+        if bridge is not None:
+            bridge.ensure_healthy()
+        try:
+            await super().onload_kv_cudagraph()
+        except BaseException as error:
+            if bridge is not None:
+                await bridge.quarantine("kv_restore", error)
+            raise
         if bridge is not None:
             await bridge.set_env_partition_state("resident")
             bridge.ready = True
@@ -67,13 +87,18 @@ class ScienceVLLMWorker(VLLMWorker):
             return await super().offload_engine()
         from science_env_bridge import rpc
 
+        bridge.ensure_healthy()
         if getattr(self, "science_in_rollout", False):
             await rpc(self._cfg.science.socket, "barrier", rank=self._rank, version=bridge.version)
         bridge.ready = False
-        async with bridge._gpu_control.operation():
-            await super().offload_engine()
-            bridge.sleeping = True
-            bridge._gpu_weights_valid = False
+        try:
+            async with bridge._gpu_control.operation():
+                await super().offload_engine()
+                bridge.sleeping = True
+                bridge._gpu_weights_valid = False
+        except BaseException as error:
+            await bridge.quarantine("native_offload", error)
+            raise
 
     async def abort_generation(self):
         self.science_draining = True
@@ -98,15 +123,19 @@ class ScienceVLLMWorker(VLLMWorker):
 
                 result = await rpc(self._cfg.science.socket, "generate", ids=ids, remaining=remaining)
                 return result["tokens"], result["finished"]
-            params = copy.deepcopy(self._sampling_params)
-            params.max_tokens = remaining
-            result = (await self.generate(input_ids=ids, sampling_params=params))[0]
-            if result is None:
-                return [], False
-            item = result.outputs[0]
-            return list(item.token_ids), item.finish_reason not in (None, "abort")
+            from science_native_generation import generate_native
+
+            return await generate_native(self, ids, remaining)
 
         async def tool(task, mode):
+            if self._cfg.science.get("formal_tools", False) or self._cfg.science.get("env_backend", False):
+                from science_env_bridge import rpc
+                from science_tool_jobs import portable_tool
+
+                return await portable_tool(
+                    rpc, self._cfg.science.socket, task, mode,
+                    lambda: getattr(self, "science_draining", False),
+                )
             return await run_tool(
                 self._cfg.science.socket, 1500,
                 task_id=task["id"], mode=mode, submitted_at=time.time(),
@@ -123,7 +152,8 @@ class ScienceVLLMWorker(VLLMWorker):
                 decode=self._tokenizer.decode,
                 draining=lambda: getattr(self, "science_draining", False),
             )
-            if done and self._cfg.science.get("env_backend", False):
+            if done and (self._cfg.science.get("env_backend", False)
+                         or self._cfg.science.get("formal_tools", False)):
                 from science_env_bridge import rpc
 
                 await rpc(self._cfg.science.socket, "finish", task_id=state.task["id"])

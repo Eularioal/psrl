@@ -2,6 +2,7 @@
 
 import subprocess
 import signal
+import time
 
 
 def restore_cleanup_signal():
@@ -12,25 +13,36 @@ def restore_cleanup_signal():
     signal.signal(signal.SIGTERM, terminate)
 
 
-def cleanup_owned(tag):
+def cleanup_owned(tag, timeout_s=30):
+    if timeout_s <= 0:
+        raise ValueError("Container cleanup requires a positive time budget.")
     attempts = []
+    deadline = time.monotonic() + timeout_s
+
+    def remaining():
+        budget = deadline - time.monotonic()
+        if budget <= 0:
+            raise TimeoutError("Owned containers remain after bounded cleanup.")
+        return budget
+
     try:
-        for _ in range(3):
+        while True:
             identifiers = set()
             for label in ("external.rlinf.study", "external.psrl.study"):
                 probe = subprocess.run(
                     ["docker", "ps", "-aq", "--filter", f"label={label}={tag}"],
-                    check=True, capture_output=True, text=True, timeout=10,
+                    check=True, capture_output=True, text=True, timeout=min(5, remaining()),
                 )
                 identifiers.update(probe.stdout.split())
             if not identifiers:
                 return {"complete": True, "attempts": attempts}
-            removal = subprocess.run(
-                ["docker", "rm", "-f", *sorted(identifiers)],
-                capture_output=True, text=True, timeout=30,
-            )
-            attempts.append({"ids": sorted(identifiers), "exit_code": removal.returncode,
-                             "stderr": removal.stderr})
-        return {"complete": False, "attempts": attempts, "error": "Owned containers remain after bounded cleanup."}
+            if len(attempts) < 3:
+                removal = subprocess.run(
+                    ["docker", "rm", "-f", *sorted(identifiers)],
+                    capture_output=True, text=True, timeout=min(10, remaining()),
+                )
+                attempts.append({"ids": sorted(identifiers), "exit_code": removal.returncode,
+                                 "stderr": removal.stderr})
+            time.sleep(min(0.5, remaining()))
     except (OSError, subprocess.SubprocessError) as error:
         return {"complete": False, "attempts": attempts, "error": repr(error)}

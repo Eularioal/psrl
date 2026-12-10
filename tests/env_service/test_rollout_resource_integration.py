@@ -26,7 +26,7 @@ def test_supervisor_rejects_missing_local_checkout_before_gpu_dispatch(tmp_path,
     root = tmp_path / "output"
     args = SimpleNamespace(
         output=root, integration=tmp_path / "integration", calibration=[tmp_path / "calibration"],
-        wait_s=1, author_repo=tmp_path / "absent", groups=16,
+        wait_s=1, author_repo=tmp_path / "absent", groups=16, reuse_completed_integration=False,
     )
 
     def unexpected_node_access(*args, **kwargs):
@@ -385,7 +385,7 @@ def test_calibration_and_evaluation_split_keeps_labels_and_images_aligned(tmp_pa
             np.savez(root / "public/images.npz", train_x=np.arange(8), test_x=np.arange(4))
             (root / "public/train_labels.json").write_text(json.dumps(list(range(8))))
             (root / "private/test_labels.json").write_text(json.dumps(list(range(4))))
-        partition_dataset(tmp_path / stage, stage == "calibration")
+        partition_dataset(tmp_path / stage, stage == "calibration", ["cifar", "coco"])
     for task in ("cifar", "coco"):
         for key, label in (("train_x", "public/train_labels.json"), ("test_x", "private/test_labels.json")):
             parts = []
@@ -594,3 +594,67 @@ def test_calibration_contract_ignores_locations_but_rejects_model_drift():
     assert workload_config(base) == workload_config(other), "Only stage controls and locations may differ."
     other["actor"]["precision"] = "bf16"
     assert workload_config(base) != workload_config(other), "Precision changes invalidate measured calibration."
+
+
+def test_language_calibration_and_evaluation_are_disjoint(tmp_path):
+    from prepare_rollout_resource_comparison import partition_dataset
+
+    tasks = ["languageModelingFineWeb", "naturalLanguageInferenceMNLI"]
+    for stage in ("calibration", "evaluation"):
+        for task in tasks:
+            for split in ("public", "private"):
+                folder = tmp_path / stage / task / split
+                folder.mkdir(parents=True)
+                (folder / "rows.json").write_text(json.dumps([{"id": i} for i in range(8)]))
+        selections = partition_dataset(tmp_path / stage, stage == "calibration", tasks)
+        assert len(selections) == 4
+    for task in tasks:
+        for split in ("public", "private"):
+            parts = [json.loads((tmp_path / stage / task / split / "rows.json").read_text())
+                     for stage in ("calibration", "evaluation")]
+            assert [len(rows) for rows in parts] == [4, 4]
+            assert {row["id"] for row in parts[0]}.isdisjoint(row["id"] for row in parts[1])
+            assert {row["id"] for rows in parts for row in rows} == set(range(8))
+
+
+@pytest.mark.parametrize("transitioning,revision", [(True, 0), (False, 1)])
+def test_generation_evidence_survives_resource_transitions(transitioning, revision):
+    from audit_rollout_resources import audit_policy_events
+
+    service = bare_service()
+    service.version = 1
+    allocation = service.allocation()
+    service.transitioning, service.revision = transitioning, revision
+    saves = []
+    service.save = lambda: saves.append(len(service.events))
+    service.events.append(dict(migration_probe=dict(accepted=True, source_physically_released=True)))
+    row = dict(identity="request-A", started_at=1.0, finished_at=2.0, queue=4, length=128, gpu=4)
+    service.record_service("rollout", row, 0, allocation)
+    result = audit_policy_events("integration", service.events, "integration", 1)
+    assert result["used_generation_gpus"] == [4]
+    execution = service.events[-1]
+    assert execution["component_execution"] == "rollout"
+    assert not execution["throughput_eligible"]
+    assert execution["before"] == execution["after"], "Equal counts do not prove stable ownership."
+    assert not service.windows.identities, "Transition completions must stay outside throughput fitting."
+    assert not any("component_service" in event for event in service.events)
+    assert saves, "Excluded throughput samples still require durable execution evidence."
+
+
+def test_stable_completions_keep_single_throughput_sample():
+    service = bare_service()
+    service.version = 1
+    row = dict(identity="request-B", started_at=1.0, finished_at=2.0, queue=4, length=128, gpu=1)
+    service.record_service("rollout", row, 0, service.allocation())
+    assert len([e for e in service.events if "component_execution" in e]) == 1
+    assert len([e for e in service.events if "component_service" in e]) == 1
+    assert service.events[0]["throughput_eligible"]
+    assert service.windows.identities == {("rollout", "request-B")}
+
+
+def test_migration_probe_alone_cannot_replace_workload_generation():
+    from audit_rollout_resources import audit_policy_events
+
+    events = [dict(migration_probe=dict(accepted=True, source_physically_released=True, destination_gpu=4))]
+    with pytest.raises(ValueError, match="initially environmental"):
+        audit_policy_events("integration", events, "integration", 1)

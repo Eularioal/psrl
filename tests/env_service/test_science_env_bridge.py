@@ -143,9 +143,9 @@ def test_common_arm_config_passes_real_unit_contract(reservation, elastic):
     units = [EnvUnit.from_mapping(row) for row in router_config(settings)["units"]]
     assert len(units) == (6 if elastic else 4)
     if reservation == "episode":
-        assert all(unit.max_gpu_commands == 0 and unit.max_containers == 2 for unit in units)
-        with pytest.raises(ValueError, match="command limits"):
-            EnvUnit.from_mapping({**router_config(settings)["units"][0], "max_gpu_commands": 2})
+        assert all(unit.max_gpu_commands == 2 and unit.max_containers == 4 for unit in units)
+        with pytest.raises(ValueError, match="Command GPU pools"):
+            EnvUnit.from_mapping({**router_config(settings)["units"][0], "gpu_reservation": "episode"})
 
 
 def test_incomplete_preparation_is_rejected_before_resource_setup(tmp_path):
@@ -154,3 +154,105 @@ def test_incomplete_preparation_is_rejected_before_resource_setup(tmp_path):
     args = SimpleNamespace(serve=None, tools=None, root=tmp_path, arms=["episode_static"])
     with pytest.raises(ValueError, match="preparation is incomplete"):
         main(args)
+
+
+def test_version_is_closed_before_slow_physical_restore(tmp_path):
+    from science_env_service import CommonEnvService
+
+    async def run():
+        service = CommonEnvService({"output": str(tmp_path), "elastic": True}, None)
+        service.version = 4
+        service.finished_version = 3
+        service.ready.set()
+        service.states = {0: "borrowed", 1: "resident"}
+        restoring, release = asyncio.Event(), asyncio.Event()
+
+        async def transition(rank, action):
+            restoring.set()
+            await release.wait()
+
+        async def role(*args):
+            pass
+
+        service.transition, service.role = transition, role
+        first = asyncio.create_task(service.barrier(0, 4))
+        second = asyncio.create_task(service.barrier(1, 4))
+        await restoring.wait()
+        try:
+            assert not service.ready.is_set()
+            assert service.finished_version == 4
+        finally:
+            release.set()
+            await asyncio.gather(first, second)
+    asyncio.run(run())
+
+
+def test_engine_rejects_stale_requested_version_before_generation():
+    async def run():
+        owner = bridge()
+        with pytest.raises(RuntimeError, match="before admission"):
+            await owner.dispatch({"method": "generate", "expected_version": 1})
+        assert owner.requests == 0
+    asyncio.run(run())
+
+
+def test_migration_cost_requires_same_version_and_destination_space():
+    from science_migration_policy import migration_decision
+
+    source = {"version": 2, "requests": [
+        {"generated_tokens": 100, "max_tokens": 1000, "prompt_tokens": 100, "elapsed_s": 10}]}
+    target = {"version": 2, "ready": True, "sleeping": False, "load": 1}
+    costs = {"minimum_progress_tokens": 8, "prefill_tokens_per_s": 1000, "fixed_s": 3,
+             "destination_interference_s_per_request": 2, "minimum_saved_s": 10}
+    assert migration_decision(source, target, costs)["action"] == "migrate"
+    assert migration_decision(source, {**target, "version": 3}, costs)["action"] == "drain"
+    assert migration_decision(source, {**target, "load": 8}, costs)["action"] == "drain"
+    assert migration_decision(source, target, {**costs, "fixed_s": 100})["action"] == "drain"
+
+
+def test_migrated_request_keeps_tokens_and_weight_version(tmp_path):
+    from science_env_service import CommonEnvService
+
+    async def run():
+        service = CommonEnvService({"output": str(tmp_path), "elastic": True,
+                                    "migration": {"enabled": True}}, None)
+        service.version = 2
+        service.ready.set()
+        service.states = {0: "resident", 1: "resident"}
+        calls = []
+
+        async def engine(rank, method, **payload):
+            calls.append((rank, payload))
+            if rank == 0:
+                service.states[0] = "draining_shared"
+                return {"tokens": [3, 4], "finished": False, "version": 2}
+            assert payload["ids"] == [1, 2, 3, 4]
+            assert payload["remaining"] == 2
+            return {"tokens": [5, 6], "finished": True, "version": 2}
+
+        service.engine = engine
+        result = await service.generate({"ids": [1, 2], "remaining": 4})
+        assert result["tokens"] == [3, 4, 5, 6]
+        assert result["handoffs"] == 1
+        assert [rank for rank, _ in calls] == [0, 1]
+        assert service.loads == {0: 0, 1: 0}
+    asyncio.run(run())
+
+
+def test_resumed_generation_caps_minimum_tokens_to_remaining_budget():
+    async def run():
+        owner = bridge()
+        owner.worker._tokenizer = SimpleNamespace(get_vocab=lambda: {"a": 1, "b": 2})
+        owner.worker._sampling_params = SimpleNamespace(max_tokens=3072, min_tokens=3072, allowed_token_ids=None)
+        owner.worker._cfg = SimpleNamespace(runner=SimpleNamespace(seq_length=4096))
+
+        async def generate(**kwargs):
+            assert kwargs["sampling_params"].max_tokens == 2000
+            assert kwargs["sampling_params"].min_tokens == 2000
+            return [SimpleNamespace(outputs=[SimpleNamespace(token_ids=[1], finish_reason="stop")])]
+
+        owner.worker.generate = generate
+        result = await owner.dispatch({"method": "generate", "ids": [2], "remaining": 2000,
+                                       "expected_version": 2})
+        assert result["version"] == 2 and result["finished"]
+    asyncio.run(run())

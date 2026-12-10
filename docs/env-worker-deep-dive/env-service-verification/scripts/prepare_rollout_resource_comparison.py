@@ -17,6 +17,7 @@ from rollout_resource_policies import RolloutResourcePolicy
 from rollout_resource_topology import ResourceTopology
 
 MODULES = (
+    "check_science_token_contract.py",
     "rollout_resource_policies.py",
     "rollout_resource_topology.py",
     "rollout_service_metrics.py",
@@ -58,12 +59,25 @@ def fingerprints(files):
     return digest(backend), digest(policy)
 
 
-def partition_dataset(root, calibration):
-    """Use disjoint real image examples for calibration and held out execution."""
+def partition_dataset(root, calibration, benchmarks):
+    """Keep calibration and held out examples disjoint for every selected task."""
     import numpy as np
 
     selections = {}
-    for images in sorted(root.glob("*/public/images.npz")):
+    for benchmark in benchmarks:
+        folder = root / benchmark
+        images = folder / "public/images.npz"
+        if not images.exists():
+            for split in ("public", "private"):
+                path = folder / split / "rows.json"
+                rows = json.loads(path.read_text())
+                minimum = 4 if split == "public" else 2
+                if len(rows) < minimum or len(rows) % 2:
+                    raise ValueError("Language calibration needs nonempty disjoint train and score partitions.")
+                start, end = (0, len(rows) // 2) if calibration else (len(rows) // 2, len(rows))
+                path.write_text(json.dumps(rows[start:end]) + "\n")
+                selections[f"{benchmark}/{split}"] = [start, end]
+            continue
         with np.load(images, allow_pickle=False) as data:
             arrays = {key: data[key] for key in data.files}
         for key, labels in (
@@ -79,8 +93,8 @@ def partition_dataset(root, calibration):
             labels.write_text(json.dumps(values[start:end]) + "\n")
             selections[f"{images.parent.parent.name}/{key}"] = [start, end]
         np.savez_compressed(images, **arrays)
-    if len(selections) != 4:
-        raise ValueError("Both Science benchmarks need independent training and scoring samples.")
+    if len(selections) != 2 * len(benchmarks) or not benchmarks:
+        raise ValueError("Every Science task needs independent training and scoring samples.")
     return selections
 
 
@@ -253,7 +267,15 @@ def validate_native_config(config):
         raise ValueError("Training lending requires all native model state offload paths.")
 
 
+def reward_worker_count(groups, limit=8):
+    """Keep every reward worker quota aligned with complete rollout groups."""
+    if type(groups) is not int or groups < 1 or type(limit) is not int or limit < 1:
+        raise ValueError("Reward placement requires positive integer groups and worker limits.")
+    return max(workers for workers in range(1, min(groups, limit) + 1) if groups % workers == 0)
+
+
 def main(args):
+    reward_workers = reward_worker_count(args.groups)
     if args.stage == "comparison" and args.steps not in (2, 10):
         raise ValueError("Formal comparisons require two or ten policy steps.")
     if args.stage == "comparison" and (args.profile is None or args.acceptance is None):
@@ -267,7 +289,8 @@ def main(args):
     prepare_common(args)
     root = args.output.resolve()
     source = root / "source"
-    selections = partition_dataset(root / "datasets", args.stage == "calibration")
+    common_protocol = json.loads((root / "protocol.json").read_text())
+    selections = partition_dataset(root / "datasets", args.stage == "calibration", common_protocol["benchmarks"])
     for name in MODULES:
         shutil.copy2(SCRIPTS / name, source / name)
     install_backend(source)
@@ -327,6 +350,9 @@ def main(args):
         config = yaml.safe_load((arm / "config.yaml").read_text())
         config["cluster"].update(auto_scheduler=False, use_pre_process_policy=False)
         config["cluster"]["component_placement"]["rollout"] = "1-2,4-7"
+        config["cluster"]["component_placement"]["reward"] = (
+            "all" if reward_workers == 8 else "0" if reward_workers == 1 else f"0-{reward_workers - 1}"
+        )
         config["data"]["rollout_batch_size"] = args.groups
         config["rollout"]["vllm"]["enable_prefix_caching"] = True
         config["runner"].update(output_dir=str(arm), experiment_name=name)
@@ -355,6 +381,7 @@ def main(args):
             pool_slots=8,
             slots_per_gpu=1,
             groups=args.groups,
+            policy_steps=args.steps,
             generation_devices=list(ResourceTopology().generation_devices),
             integration_probe=args.stage == "integration",
             runtime_fingerprint=fingerprint,
@@ -394,7 +421,12 @@ def main(args):
         source_manifest=frozen_manifest,
         tasks_sha256=task_hash,
         dataset_selections=selections,
+        reward_workers=reward_workers,
         dataset_manifest=manifest(root / "datasets"),
+        workload_assets={
+            "nlp_assets": str(args.nlp_assets.resolve()) if getattr(args, "nlp_assets", None) else None,
+            "fineweb_source": str(args.fineweb_source.resolve()) if getattr(args, "fineweb_source", None) else None,
+        },
         source_commit=COMMIT,
         generation_devices=list(ResourceTopology().generation_devices),
         feasible_allocations=ResourceTopology().allocations(True),
@@ -433,6 +465,10 @@ def main(args):
     lines = [
         "#!/usr/bin/env bash",
         "set -euo pipefail",
+        "test -x " + shlex.quote(str(native / "native311/bin/python")),
+        "test -f " + shlex.quote(str(native / "cpython311/Include/Python.h")),
+        "test -d " + shlex.quote(str(native / "megatron/megatron")),
+        "test -d " + shlex.quote(str(native / "reshard")),
         "source /apdcephfs_zwfy10/share_303541817/lhy/env/psrl.sh >/dev/null",
         "export PSRL_WORKSPACE=" + shlex.quote(str(REPO)),
         "export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 "
@@ -444,6 +480,11 @@ def main(args):
         "export PYTHONPATH="
         + shlex.quote(":".join(map(str, [source / "rlinf-author", source, native / "megatron", native / "reshard"]))),
         "unset DOCKER_CONTEXT RAY_ADDRESS DYNA_RL_PRIORITY_TRACE",
+        shlex.join([
+            str(native / "native311/bin/python"), str(source / "check_science_token_contract.py"),
+            "--model", yaml.safe_load((root / arms[0] / "config.yaml").read_text())["rollout"]["model"]["model_path"],
+            "--output", str(root / "token-contract-preflight.json"),
+        ]),
         "exec " + shlex.join(command),
         "",
     ]
@@ -472,4 +513,7 @@ if __name__ == "__main__":
     parser.add_argument("--profile", type=Path)
     parser.add_argument("--acceptance", type=Path)
     parser.add_argument("--frozen-round", type=Path)
+    parser.add_argument("--workload", choices=("vision", "language", "heterogeneous"), default="vision")
+    parser.add_argument("--nlp-assets", type=Path)
+    parser.add_argument("--fineweb-source", type=Path)
     main(parser.parse_args())

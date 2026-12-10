@@ -46,6 +46,10 @@ class ResourceEnvService(common.CommonEnvService):
         self.seen_command_devices = set()
         self.probe_stage = 0
         self.grpc = None
+        self.monitor_lock = asyncio.Lock()
+        self.monitor_completed_version = None
+        if type(settings["policy_steps"]) is not int or settings["policy_steps"] < 1:
+            raise ValueError("Resource monitoring requires a positive policy step count.")
 
     def gpu(self, rank):
         return self.topology.generation_devices[rank]
@@ -239,6 +243,28 @@ class ResourceEnvService(common.CommonEnvService):
             ),
         }
 
+    async def poll_statuses(self):
+        """Fence endpoint queries against acknowledgement of the final rollout barrier."""
+        async with self.monitor_lock:
+            if self.monitor_completed_version is not None:
+                return None
+
+            async def observe(rank):
+                try:
+                    return await self.engine(rank, "status")
+                except Exception as error:
+                    self.events.append(dict(at=time.time(), controller_rpc_failed=rank, method="status",
+                                            version=self.version, finished_version=self.finished_version,
+                                            error=repr(error)))
+                    self.save()
+                    raise
+
+            outcomes = await asyncio.gather(*(observe(rank) for rank in self.loads), return_exceptions=True)
+            for outcome in outcomes:
+                if isinstance(outcome, BaseException):
+                    raise outcome
+            return outcomes
+
     async def controller(self):
         try:
             await self._bind_training()
@@ -250,7 +276,9 @@ class ResourceEnvService(common.CommonEnvService):
                     if not all(path.exists() for path in files):
                         continue
                     self.endpoints = {rank: json.loads(p.read_text()) for rank, p in enumerate(files)}
-                statuses = await asyncio.gather(*(self.engine(rank, "status") for rank in self.loads))
+                statuses = await self.poll_statuses()
+                if statuses is None:
+                    return
                 if self.ready.is_set() and any(row.get("closed") for row in statuses):
                     raise RuntimeError("A generation endpoint closed before the version barrier.")
                 if not self.ready.is_set():
@@ -326,11 +354,27 @@ class ResourceEnvService(common.CommonEnvService):
         except Exception as error:
             self.failed = repr(error)
             self.ready.clear()
+            self.events.append(dict(at=time.time(), controller_failed=repr(error), version=self.version,
+                                    finished_version=self.finished_version))
             self.save()
             raise
 
     def record_service(self, role, row, revision, allocation):
-        if self.transitioning or revision != self.revision:
+        stable = not self.transitioning and revision == self.revision
+        self.events.append(
+            dict(
+                at=time.time(),
+                component_execution=role,
+                before=allocation,
+                after=self.allocation(),
+                started_revision=revision,
+                finished_revision=self.revision,
+                throughput_eligible=stable,
+                **row,
+            )
+        )
+        if not stable:
+            self.save()
             return
         event = dict(at=time.time(), component_service=role, before=allocation, after=self.allocation(), **row)
         self.events.append(event)
@@ -431,7 +475,7 @@ class ResourceEnvService(common.CommonEnvService):
         raise RuntimeError("Generation exhausted the bounded migration budget.")
 
     async def barrier(self, rank, version):
-        if rank not in self.loads or version != self.version:
+        if rank not in self.loads or version != self.version or version > self.settings["policy_steps"]:
             raise ValueError("Unexpected native rollout barrier identity.")
         event = self.barriers.setdefault(version, asyncio.Event())
         arrived = self.arrivals.setdefault(version, set())
@@ -439,7 +483,9 @@ class ResourceEnvService(common.CommonEnvService):
         if len(arrived) == len(self.loads) and not event.is_set():
             self.ready.clear()
             self.finished_version = version
-            async with self.change:
+            async with self.change, self.monitor_lock:
+                if self.failed:
+                    raise RuntimeError(self.failed)
                 self.change_epoch()
                 for replica, state in tuple(self.states.items()):
                     if state == "borrowed":
@@ -448,6 +494,9 @@ class ResourceEnvService(common.CommonEnvService):
                     await self.role(replica, "restoring")
                 self.policy.invalidate()
                 self.events.append(dict(at=time.time(), barrier_version=version))
+                if version == self.settings["policy_steps"]:
+                    self.monitor_completed_version = version
+                    self.events.append(dict(at=time.time(), monitoring_complete_version=version))
                 self.save()
                 event.set()
         async with asyncio.timeout(900):
@@ -582,6 +631,7 @@ async def serve(settings):
         await asyncio.gather(controller, return_exceptions=True)
         try:
             # Command cleanup still needs the training endpoint to acknowledge ownership returns.
+            await service.tool_jobs.close()
             await service.tools.close()
             await router.close_gpu_control_clients.remote()
         finally:

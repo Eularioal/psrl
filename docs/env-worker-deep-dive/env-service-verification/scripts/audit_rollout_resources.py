@@ -11,7 +11,7 @@ from rollout_resource_topology import ResourceTopology
 
 def audit_policy_events(name, events, stage, steps):
     """Reject nominal policy wiring without its measurable execution effects."""
-    generations = [e for e in events if e.get("component_service") == "rollout"]
+    generations = [e for e in events if e.get("component_execution") == "rollout"]
     used = sorted({e["gpu"] for e in generations})
     updates = [e for e in events if "online_observation" in e]
     probes = [e["migration_probe"] for e in events if "migration_probe" in e]
@@ -79,6 +79,9 @@ def audit(root):
         if control["error"]:
             raise ValueError(f"Resource controller failed for {name!r}.")
         events = control["events"]
+        completion = [e["monitoring_complete_version"] for e in events if "monitoring_complete_version" in e]
+        if completion != [protocol["steps"]]:
+            raise ValueError(f"Resource monitoring did not finish at the final rollout barrier for {name!r}.")
         policy_evidence = audit_policy_events(name, events, protocol["stage"], protocol["steps"])
         if name == "dynarl_rollout":
             policy_evidence["priority"] = audit_priority(arm)

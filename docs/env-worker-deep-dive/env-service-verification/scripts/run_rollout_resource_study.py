@@ -104,6 +104,8 @@ def main(args):
         collect(args.calibration, profile)
         state["completed"].append("calibration")
         acceptance = None
+        calibration_protocol = json.loads((args.calibration[0] / "protocol.json").read_text())
+        assets = calibration_protocol["workload_assets"]
         # The five-arm two-step acceptance also supplies the bounded short comparison.
         for stage, steps in (("policy_acceptance", 2), ("comparison", 10)):
             check()
@@ -121,6 +123,9 @@ def main(args):
                     profile=profile,
                     acceptance=acceptance,
                     frozen_round=args.calibration[0],
+                    workload=calibration_protocol["workload"],
+                    nlp_assets=Path(assets["nlp_assets"]) if assets["nlp_assets"] else None,
+                    fineweb_source=Path(assets["fineweb_source"]) if assets["fineweb_source"] else None,
                 )
             )
             limit = json.loads((destination / "protocol.json").read_text())["max_queue_s"] + 180

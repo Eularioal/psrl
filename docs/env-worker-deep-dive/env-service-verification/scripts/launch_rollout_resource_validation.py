@@ -61,6 +61,40 @@ def start(root, node):
     return dict(process=process, node=node, root=root, deadline=time.time() + limit + 90)
 
 
+def validate_completed_integration(integration, calibrations):
+    """Reuse completed GPU evidence only for unchanged execution sources and workload."""
+    from experiment_source import manifest
+
+    protocol = json.loads((integration / "protocol.json").read_text())
+    receipt = json.loads((integration / "resource-acceptance.json").read_text())
+    queue = json.loads((integration / "queue.json").read_text())
+    if (protocol["stage"] != "integration" or receipt["stage"] != "integration"
+            or not receipt["accepted"] or queue["status"] != "complete"
+            or not receipt["rows"] or receipt["expected"] != protocol["expected"]):
+        raise ValueError("Integration evidence is incomplete.")
+    for row in receipt["rows"]:
+        status = json.loads((integration / row["arm"] / "status.json").read_text())
+        if (not row["complete"] or not row["workload"]["physical_release"]
+                or status["status"] != "complete" or status["exit_code"] != 0
+                or not status["physical_release"]):
+            raise ValueError("Integration physical cleanup was not accepted.")
+    if manifest(integration / "source") != protocol["source_manifest"]:
+        raise ValueError("Accepted integration source changed.")
+    for calibration in calibrations:
+        candidate = json.loads((calibration / "protocol.json").read_text())
+        if candidate["stage"] != "calibration":
+            raise ValueError("Expected a calibration protocol.")
+        for key in ("runtime_fingerprint", "policy_fingerprint"):
+            if candidate[key] != receipt[key] or protocol[key] != receipt[key]:
+                raise ValueError("Calibration differs from accepted execution or policy code.")
+        for key in ("groups_per_step", "workload", "benchmarks", "source_manifest"):
+            if candidate[key] != protocol[key]:
+                raise ValueError("Calibration differs from the accepted integration contract.")
+        if manifest(calibration / "source") != candidate["source_manifest"]:
+            raise ValueError("Prepared calibration source changed.")
+    return str(integration / "resource-acceptance.json")
+
+
 def main(args):
     if args.wait_s <= 0:
         raise ValueError("Node waiting must have a positive finite budget.")
@@ -91,7 +125,11 @@ def main(args):
     signal.signal(signal.SIGTERM, terminate)
     try:
         state["preparation_host"] = validate_preparation_host(args.author_repo)
-        for phase, queues in (("integration", [args.integration]), ("calibration", args.calibration)):
+        phases = [("integration", [args.integration]), ("calibration", args.calibration)]
+        if args.reuse_completed_integration:
+            state["reused_integration"] = validate_completed_integration(args.integration, args.calibration)
+            phases = phases[1:]
+        for phase, queues in phases:
             pending = {path.resolve(): node_for(path) for path in queues}
             if len(set(pending.values())) != len(pending):
                 raise ValueError("Concurrent calibration queues require distinct nodes.")
@@ -178,6 +216,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--integration", type=Path, required=True)
+    parser.add_argument("--reuse-completed-integration", action="store_true")
     parser.add_argument("--calibration", nargs="+", type=Path, required=True)
     parser.add_argument("--wait-s", type=int, default=7200)
     parser.add_argument("--groups", type=int, default=16)

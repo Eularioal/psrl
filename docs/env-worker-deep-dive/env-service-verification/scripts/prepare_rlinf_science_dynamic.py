@@ -16,12 +16,14 @@ from experiment_source import freeze_current, manifest
 from prepare_vision_fleet import replace_once
 
 COMMIT = "0488c53be432f76233f83d6429bd4bd65a732138"
+DEFAULT_TOOL_EPOCHS = 32
 SCRIPTS = Path(__file__).resolve().parent
 REPO = SCRIPTS.parents[3]
 RESULTS = SCRIPTS.parent / "results"
 REFERENCE = RESULTS / "psrl-command-pool-training-20261207-r2/g20-2/command_elastic_pool"
 FILES = ["science_multiturn_state.py", "science_rollout_result.py", "rlinf_science_rollout.py", "rlinf_vision_pool.py",
-         "rlinf_science_tool_worker.py", "compare_rlinf_science_tools.py", "run_rlinf_science_dynamic.py"]
+         "rlinf_science_tool_worker.py", "compare_rlinf_science_tools.py", "run_rlinf_science_dynamic.py",
+         "science_native_generation.py", "science_env_bridge.py", "author_cost_probe.py"]
 
 
 def write(path, value):
@@ -32,6 +34,9 @@ def main(args):
     steps = args.steps
     if steps < 1:
         raise ValueError("Policy steps must be positive.")
+    tool_epochs = getattr(args, "tool_epochs", DEFAULT_TOOL_EPOCHS)
+    if not 1 <= tool_epochs <= 1024:
+        raise ValueError("Science tool training epochs must be between 1 and 1024.")
     root = args.output.resolve()
     root.mkdir(exist_ok=False)
     source = root / "source"
@@ -56,7 +61,7 @@ def main(args):
     namespace = {"__name__": "vision_preflight"}
     exec(compile(vision.read_text(), str(vision), "exec"), namespace)
     inspect.signature(namespace["evaluate"]).bind(
-        "train", Path("public"), Path("model.pt"), Path("private"), epochs=32, learning_rate=0.001
+        "train", Path("public"), Path("model.pt"), Path("private"), epochs=tool_epochs, learning_rate=0.001
     )
     for name in FILES:
         shutil.copy2(SCRIPTS / name, source / name)
@@ -98,14 +103,25 @@ def main(args):
                            timeout=60)
             checked.add(assignment["index"])
         requests = Channel.create(f"{settings['tag']}-requests")''')
-    benchmarks = ["imageClassificationCifar10", "imageCaptioningCOCO"]
+    workload = getattr(args, "workload", "vision")
+    visual = ["imageClassificationCifar10", "imageCaptioningCOCO"]
+    language = ["languageModelingFineWeb", "naturalLanguageInferenceMNLI"]
+    benchmarks = {"vision": visual, "language": language, "heterogeneous": visual + language}[workload]
+    if workload != "vision":
+        if args.nlp_assets is None or args.fineweb_source is None:
+            raise ValueError("Language tasks require explicit assets and FineWeb source.")
+        for task in language:
+            shutil.copytree(args.nlp_assets / task, root / "datasets" / task)
+        shutil.copytree(args.nlp_assets / "bert", root / "datasets/bert")
+        shutil.copy2(args.fineweb_source, root / "datasets/languageModelingFineWeb/upstream.py")
+        shutil.copy2(args.nlp_assets / "model.json", root / "datasets/nlp-model-provenance.json")
     dataset = root / "tasks.jsonl"
     with dataset.open("w") as out:
         for i in range(16 * steps):
-            benchmark = benchmarks[i % 2]
+            benchmark = benchmarks[i % len(benchmarks)]
             row = {"prompt": f"Science task {i}: train {benchmark}. Choose one learning rate from "
                    "0.0003, 0.001, 0.003. Give the number first, then a brief explanation.\nAssistant:",
-                   "solutions": [json.dumps({"benchmark": benchmark, "epochs": 32})]}
+                   "solutions": [json.dumps({"benchmark": benchmark, "epochs": tool_epochs})]}
             out.write(json.dumps(row) + "\n")
     template = RESULTS / "rlinf-original-dynamic-20261207/author-model-legacy-wake/probe.yaml"
     cfg = yaml.safe_load(template.read_text())
@@ -147,6 +163,7 @@ def main(args):
         "author_commit": COMMIT, "scheduler_files": scheduler, "scheduler_unchanged": True,
         "source_manifest": manifest(source), "data_manifest": manifest(root / "datasets"),
         "steps": steps, "groups_per_step": 16, "trajectories_per_group": 2,
+        "workload": workload, "benchmarks": benchmarks, "tool_epochs": tool_epochs,
         "expected": {"trajectories": 32 * steps, "commands": 64 * steps, "logical_model_requests": 96 * steps},
         "gpu_roles": {"initial_actor": [0], "initial_rollout": [1, 2], "inference": [3], "tools": [4, 5, 6, 7]},
         "max_arm_s": 2850 if steps <= 2 else 3600, "attempts_per_arm": 1, "stop_on_first_failure": True,

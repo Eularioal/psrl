@@ -52,7 +52,7 @@ class MeasuredEngineBridge(NativeEngineBridge):
         record = dict(
             started=time.monotonic(),
             prompt_tokens=len(request["ids"]),
-            max_tokens=request["remaining"],
+            max_tokens=params.max_tokens,
             generated_tokens=0,
             migrating=False,
         )
@@ -68,15 +68,15 @@ class MeasuredEngineBridge(NativeEngineBridge):
 
         task = asyncio.create_task(consume())
         record["task"] = task
+        record["cancel_signal"] = asyncio.Event()
         self.streams[identity] = record
         try:
             try:
-                await task
+                await self.await_stream(task, record)
             except asyncio.CancelledError:
                 if not record["migrating"]:
                     raise
-            if self.version != version:
-                raise RuntimeError("Weights changed during a migrated generation request.")
+            await self.check_version(version)
             return dict(
                 tokens=list(latest.token_ids) if latest else [],
                 finished=latest is not None and latest.finish_reason not in (None, "abort"),
@@ -85,7 +85,4 @@ class MeasuredEngineBridge(NativeEngineBridge):
                 migrated=record["migrating"],
             )
         finally:
-            task.cancel()
-            await asyncio.gather(task, return_exceptions=True)
-            await self.worker._async_engine.abort(identity)
-            self.streams.pop(identity, None)
+            await self.finish_stream(identity, task)

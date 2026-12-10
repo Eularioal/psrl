@@ -15,7 +15,9 @@ NativeEngineBridge = importlib.import_module("science_env_bridge").NativeEngineB
 
 def make_bridge(engine=None):
     worker = SimpleNamespace(_async_engine=engine, _rank=1,
-                             _sampling_params=SimpleNamespace(max_tokens=256, min_tokens=256))
+                             _tokenizer=SimpleNamespace(get_vocab=lambda: {str(i): i for i in range(32)}),
+                             _sampling_params=SimpleNamespace(max_tokens=256, min_tokens=256, allowed_token_ids=None),
+                             _cfg=SimpleNamespace(runner=SimpleNamespace(seq_length=4096)))
     bridge = NativeEngineBridge(worker)
     bridge.ready = bridge._gpu_weights_valid = True
     bridge.version = 2

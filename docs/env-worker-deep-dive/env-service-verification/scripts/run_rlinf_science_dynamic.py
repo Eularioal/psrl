@@ -166,6 +166,7 @@ def run_arm(root, name):
                       steps=training["steps"], optimizer_updates=training["optimizer_updates"])
     except BaseException as error:
         status.update(status="failed", error=repr(error))
+        write(status_file, status)
         raise
     finally:
         stop_process(child)
@@ -200,6 +201,14 @@ def run_arm(root, name):
         raise RuntimeError("The experiment did not complete physical cleanup.")
 
 
+def queue_preflight(root):
+    """Save the resource observation before deciding whether the queue can start."""
+    before = sample()
+    write(root / "queue-preflight-gpu.json", before)
+    if not before["idle"]:
+        raise RuntimeError("Node resource preflight did not pass. See queue-preflight-gpu.json.")
+
+
 def main(args):
     if args.serve:
         from rlinf_vision_pool import serve
@@ -219,8 +228,7 @@ def main(args):
     with lock_path.open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         try:
-            if not sample()["idle"]:
-                raise RuntimeError("The node has external GPU work before Docker setup.")
+            queue_preflight(root)
             subprocess.run([sys.executable, str(root / "poll-runtime.py"), "prepare"], check=True, timeout=150)
             for arm in args.arms:
                 queue["active_arm"] = arm

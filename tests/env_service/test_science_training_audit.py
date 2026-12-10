@@ -33,3 +33,11 @@ def test_long_protocol_requires_all_ten_steps():
     assert MODULE.audit_training(log(steps=10), expected_steps=10)["optimizer_updates"] == 40
     with pytest.raises(ValueError, match="all policy steps"):
         MODULE.audit_training(log(steps=2), expected_steps=10)
+
+
+def test_rejected_resource_probe_preserves_the_actual_observation(tmp_path, monkeypatch):
+    observation = {"idle": False, "processes": [], "devices": [["0", "gpu-a", "0", "1"]]}
+    monkeypatch.setattr(MODULE, "sample", lambda: observation)
+    with pytest.raises(RuntimeError, match="queue-preflight-gpu.json"):
+        MODULE.queue_preflight(tmp_path)
+    assert json.loads((tmp_path / "queue-preflight-gpu.json").read_text()) == observation
