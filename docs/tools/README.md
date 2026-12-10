@@ -38,6 +38,12 @@
 | [Codex 会话故障恢复](codex/session-management/03-Codex故障_会话数据库与SIGBUS排查.md) | 按故障定位，再查会话数据库、SIGBUS、日志与修复验收证据 |
 | [Codex配置：备份与按需恢复](codex/02-Codex配置_备份与按需恢复.md) | 定位 `CODEX_HOME`（未设置时默认 `~/.codex`），用备份与差异选择恢复范围 |
 
+## IDE 语言服务
+
+| 文档 | 内容 |
+|---|---|
+| [语言服务：PET 环境发现与 Python 修复](vscode/01-语言服务_PET环境发现与Python修复.md) | 解释器选择背后的 `configure` 请求为何同步阻塞并超时，附实测数字、修复与适用边界 |
+
 ## Shell / Python 基础
 
 | 文档 | 内容 |
@@ -68,5 +74,6 @@
 
 - [Claude Code 使用](claude-code/README.md)
 - [Codex 使用、规则与故障](codex/README.md)
+- [IDE 语言服务与环境发现故障](vscode/README.md)
 - [Linux 系统基础与故障](linux/README.md)
 - [计算机系统基础：环境、进程、文件、网络与GPU](系统基础/README.md)

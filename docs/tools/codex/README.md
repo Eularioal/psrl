@@ -16,7 +16,7 @@
 
 ## 文件与子目录
 
-- [智能体配置：Rule与Memory及Skill](01-智能体配置_Rule与Memory及Skill.md)
+- [智能体配置：Rule与Memory及Skill](01-智能体配置_Rule与Memory及Skill.md)，含[长期记忆何时读取](01-智能体配置_Rule与Memory及Skill.md#长期记忆是否每条消息都会重读)。
 - [Codex配置：备份与按需恢复](02-Codex配置_备份与按需恢复.md)
 - [辅助脚本](scripts/README.md)
 - [Codex 会话归档](session-archives/README.md)
