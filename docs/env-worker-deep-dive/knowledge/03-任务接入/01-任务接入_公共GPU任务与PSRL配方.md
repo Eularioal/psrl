@@ -6,7 +6,7 @@
 
 **按任务选择路径：** 公共 Harbor 六类共 476 题，使用下方准备命令；[AIRS 的 19 题](03-AIRSBench_接入流程与有界验收.md)走独立 Coordinator/sandbox；[RE 聊天训练](05-REBench_聊天模型训练接入.md)另需裁判桥接；[MLGym / SWE-Serve](04-MLGym与SWE及Serve_任务协议与评分训练.md)分别交付模型权重和推理代码。完整题目数量、逐题快检与代表题训练闭环统一维护在[当前路线图](../../milestones/02-Science现状_任务覆盖与接入路线.md)。
 
-实测结论看[接入验证](../../experiments/gpu-benchmarks/01-任务验收_结果与证据导航.md)，六类代表任务的策略更新与后续评分看[完整接入](../../milestones/03-Science验收_接入流程与环境隔离.md)。11-10 后的提交物、CSV、来源和清理修复经过针对性 CPU 回归；新准备资产及相应 RE verifier 镜像才携带这些修复，详见[回归与产物边界](../../milestones/03-Science验收_接入流程与环境隔离.md#本轮边界修复与回归)。官方协议与本地小样本协议按各命令的标记分别使用。
+实测结论看[接入验证](../../experiments/gpu-benchmarks/01-任务验收_结果与证据导航.md)，六类代表任务的策略更新与后续评分看[完整接入](../../milestones/03-Science验收_接入流程与环境隔离.md)。11-10 后的提交物、CSV、来源和清理修复经过针对性 CPU 回归；新准备资产及相应 RE verifier 镜像才携带这些修复，详见[回归与产物边界](../../milestones/03-Science验收_接入流程与环境隔离.md#验收相关修复与回归)。官方协议与本地小样本协议按各命令的标记分别使用。
 
 
 ## 目录
@@ -149,7 +149,7 @@ timeout 1800 python "$BENCH_REPO/containers/download_hf_cache/download_resources
 )
 ```
 
-模型访问权限以实际下载结果为准。官方资源清单含 `Mistral-7B-Instruct-v0.3`、`TIGER-Lab/MMLU-Pro`、`THUDM/LongBench-v2`，样本缓存写入上游已忽略的 `baselines/samples`。下载完成仍不等于任务可运行：还需真实计算质量及速度基线，具备 judge 凭据，并满足官方任务的 GPU 类型要求。不能用伪造基线或关闭 judge 获得通过。完整说明见 [官方准备流程](https://github.com/aisa-group/InferenceBench#download-models-and-datasets)。
+模型访问权限以实际下载结果为准。官方资源清单含 `Mistral-7B-Instruct-v0.3`、`TIGER-Lab/MMLU-Pro`、`THUDM/LongBench-v2`，样本缓存写入上游已忽略的 `baselines/samples`。下载完成只解决资产获取；任务可运行还需真实计算质量及速度基线、judge 凭据，并满足官方 GPU 类型要求。用伪造基线或关闭 judge 得到的通过不计入验收。完整说明见 [官方准备流程](https://github.com/aisa-group/InferenceBench#download-models-and-datasets)。
 
 ## H20 与框架内资源调度对照
 

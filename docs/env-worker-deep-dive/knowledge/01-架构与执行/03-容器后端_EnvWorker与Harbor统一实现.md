@@ -237,9 +237,9 @@ volumes:
 
 [![会话网络、主容器、网络sidecar与GPU准入的关系](../../experiments/docker-network-admission.png)](../../experiments/docker-network-admission.svg)
 
-图中网络sidecar是一个辅助容器，负责设置网络访问规则。**本次使用的Harbor实现让main共享sidecar的网络命名空间**，即共用网络接口、地址与规则。因此不能机械地认为每个会话的两个容器一定各占一个IP，更不能把“两种容器”算成“两张GPU”。本次失败按项目网络数触发。
+图中网络sidecar是一个辅助容器，负责设置网络访问规则。**本次使用的Harbor实现让main共享sidecar的网络命名空间**，即共用网络接口、地址与规则。因此每个会话的两个容器共享同一个 IP；“两种容器”是同一张 GPU 上的两组进程，并非两张 GPU。本次失败按项目网络数触发。
 
-这里的`no-network`表示任务的网络访问被策略限制，具体实现仍创建了网络、sidecar和共享网络空间。它不同于Docker原生的`--network none`，后者直接选择另一种网络驱动。配置里写“不允许联网”，并不能推出“部署过程不需要网络资源”。当前安装的Harbor在`_write_egress_control_services_compose_file`中设置`network_mode: service:harbor-docker-egress-control-sidecar`，这是本次图示的依据，不代表所有容器提供者都这样实现。[Docker共享网络空间](https://docs.docker.com/engine/network/#container-networks) · [Compose默认网络](https://docs.docker.com/compose/how-tos/networking/)
+这里的`no-network`表示任务的网络访问被策略限制，具体实现仍创建了网络、sidecar和共享网络空间。它不同于Docker原生的`--network none`（后者直接选择另一种网络驱动）。配置写成“不允许联网”时，部署过程仍会占用网络资源。当前安装的Harbor在`_write_egress_control_services_compose_file`中设置`network_mode: service:harbor-docker-egress-control-sidecar`，这是本次图示的依据，其他容器提供者的实现可能不同。[Docker共享网络空间](https://docs.docker.com/engine/network/#container-networks) · [Compose默认网络](https://docs.docker.com/compose/how-tos/networking/)
 
 **地址池、子网、IP分别是什么。** 地址池是Docker可用于分配的一大片地址范围；子网是划给某个网络的一段；IP是容器在该网络中的地址。可以把它理解为先给每个项目划一个独立小区，再给小区里的容器分门牌。一个小区只住两户，也仍占用了整块划给它的地址范围。这个类比只解释分配关系，网络地址不是实际占用一块显存或磁盘。
 
@@ -475,7 +475,7 @@ CUDA_VISIBLE_DEVICES='' timeout --signal=INT --kill-after=30 240 \
 | 真实 Harbor | oracle → verifier → 产物收集完整结束，1 个 trial、0 错误、0 重试、reward=1 |
 | 收尾 | 清理错误列表为空，脚本与独立后检均未发现本轮所属容器，后台实验进程已退出 |
 
-原始证据位于本地 `env-service-verification/results/native-harbor-20261028/`，包含入口提交、脚本快照、导入来源、源码 SHA256、原始 Job/Trial 结果和退出码。结果目录默认不发布。这是接口可行性验证，**不是 science 训练，不是 Ray 远程派发，不是 GPU 租约验收，也不是 Harbor 两种后端的性能对照**。4.54 秒不能拿来声称新后端更快。
+原始证据位于本地 `env-service-verification/results/native-harbor-20261028/`，包含入口提交、脚本快照、导入来源、源码 SHA256、原始 Job/Trial 结果和退出码。结果目录默认不发布。本轮只验证单容器后端接口闭环（4.54 秒为接口路径耗时）；science 训练、Ray 远程派发、GPU 租约与后端性能对照都不在范围内，需另设实验。
 
 ## 6. 自主管理的自由度、成本与后续边界
 
@@ -490,7 +490,7 @@ CUDA_VISIBLE_DEVICES='' timeout --signal=INT --kill-after=30 240 \
 | 跨节点放置 | 后端 API 可以作为远程调用契约 | 远程文件传输、回调流量、重试幂等性和统一资源账本，远程部分尚未接入，CPU 整次任务预算已接入 |
 | 更自由的网络和挂载 | 由后端明确决定执行参数 | 精确兑现白名单、阶段切换、代理 sidecar、多服务卷语义，而不是“能启动就算支持” |
 
-因此可继续沿“保留 Harbor 任务层、由 PSRL 管理执行后端”的方向推进。CPU science 接线、GPU 租约接线及两种提供者共用托管执行层已经完成对应验证，远程 worker 池和更广泛生命周期仍需单独推进。默认提供者仍由配置显式选择。不能因为 CPU oracle 通过就删除仍然承担 GPU、网络与 Compose 能力的已有后端。
+因此可继续沿“保留 Harbor 任务层、由 PSRL 管理执行后端”的方向推进。CPU science 接线、GPU 租约接线及两种提供者共用托管执行层已经完成对应验证，远程 worker 池和更广泛生命周期仍需单独推进。默认提供者仍由配置显式选择。CPU oracle 只覆盖 CPU 路径；GPU、网络与 Compose 能力仍由现有后端承担，因此保留这些后端。
 
 这与[执行路径审查](../../experiments/11-历史审阅_低负载配对与GateAB设计.md)及 [GPU 统一执行后端](02-统一执行_EnvRouter与容器及预算策略.md)是不同层面的统一：GPU 作业协议统一解决 submit/wait/cancel；本文解决 Harbor 环境接口到 EnvWorker 容器实现的复用。二者已经通过 `ManagedGpuExecution` 接起来。第 5 节保留的是早期 CPU 验证，不能用它单独证明 GPU 能力，GPU 证据见[统一执行层第 9 节](02-统一执行_EnvRouter与容器及预算策略.md#9-两种容器创建方式共用托管执行层)。
 

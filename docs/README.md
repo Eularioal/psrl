@@ -10,7 +10,7 @@
 
 ## Env快速回顾：现状、优势、实验与下一步
 
-想回顾 Env，固定从[Env专题首页](env-worker-deep-dive/README.md)进入。也可以直接按问题打开以下主文档，不必先找历史阶段报告。
+想回顾 Env，固定从[Env专题首页](env-worker-deep-dive/README.md)进入。也可以直接按问题打开以下主文档，不必先找历史阶段报告。 新的作者五组比较已统一容器预算和复用，DynaRL工具执行与轨迹迁移分离，三个真实GPU先导均通过；见[统一原理、证据及后台进度](env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#统一执行基础与工具迁移解耦)。
 
 | 想知道什么 | 直接阅读 |
 |---|---|
@@ -238,7 +238,7 @@
 
 - [集群预检与运行故障](psrl/psrl-run-guide/README.md)（目录导航）
 - [01 · PSRL运行：准备启动与监控](psrl/psrl-run-guide/01-PSRL运行_准备启动与监控.md)，可直达 [Ray 在 PSRL 中的职责与通用概念](psrl/psrl-run-guide/01-PSRL运行_准备启动与监控.md#ray-角色与-rollout-流程)。
-- [02 · 集群预检：依赖地址与GPU资源核验](psrl/psrl-run-guide/02-集群预检_依赖地址与GPU资源核验.md)
+- [02 · 集群预检：依赖地址与GPU资源核验](psrl/psrl-run-guide/02-集群预检_依赖地址与GPU资源核验.md)，含[连续失败复盘与启动前检查](psrl/psrl-run-guide/02-集群预检_依赖地址与GPU资源核验.md#171-近期连续失败暴露的启动检查缺口)。
 - [03 · 启动排障：单机与多机故障复盘](psrl/psrl-run-guide/03-启动排障_单机与多机故障复盘.md)：先看近期Env实验的Ray注册超时、批量预启动和依赖错误，再查旧IP、数据和上下文故障。
 
 **`psrl/psrl-run-guide/incidents`**
@@ -543,6 +543,12 @@
 - [文档维护：组织规范与历史巡检](tools/文档维护/README.md)（目录导航）
 - [01 · 文档组织：阅读结构与维护规范](tools/文档维护/01-文档组织_阅读结构与维护规范.md)
 - [02 · 文档时效：2026年11月历史巡检](tools/文档维护/02-文档时效_2026年11月历史巡检.md)
+
+
+**`tools/vscode`**
+
+- [IDE 语言服务：环境发现与 Python 故障](tools/vscode/README.md)（目录导航）
+- [01 · 语言服务：PET 环境发现与 Python 修复](tools/vscode/01-语言服务_PET环境发现与Python修复.md)
 
 
 ### 站点资源

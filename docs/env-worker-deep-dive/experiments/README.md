@@ -12,7 +12,7 @@ DynaRL Algorithm 1 与完整方案的两步、十步 GPU 对照已完成，结�
 
 | 查什么 | 阅读入口 |
 |---|---|
-| 对外分享系统设计、优化后主结果与提速案例 | [论文式 PDF](psrl-env-gpu-scheduling-paper.pdf) · [论文源稿](14-论文稿_面向GPU工具的智能体强化学习调度.md) · [论文训练对照表](14-论文稿_面向GPU工具的智能体强化学习调度.md#附录-b-完整训练对照表) |
+| 对外分享系统设计、优化后主结果与提速案例 | [论文式 PDF](psrl-env-gpu-scheduling-paper.pdf) · [Science 七轮五方法对照](14-论文稿_面向GPU工具的智能体强化学习调度.md#55-science-五方法对照) · [其他训练对照表](14-论文稿_面向GPU工具的智能体强化学习调度.md#附录-b-完整训练对照表) |
 | 核对优化前数据、消融和失败记录 | [历史证据 PDF](psrl-env-gpu-scheduling-report.pdf) · [历史源稿](12-研究报告_PSRL环境GPU调度的设计与评估.md) |
 | 当前设计为什么提供这些动作 | [架构能力对照](../knowledge/01-架构与执行/01-Env架构_现状与完整执行流程.md#先看结论现有能力与主基线) |
 | 共享、静态并发和整卡借用的效果 | [当前训练结果表](01-实验总览_调度收益与证据范围.md#当前训练实验有哪些结果) |
@@ -58,15 +58,15 @@ DynaRL Algorithm 1 与完整方案的两步、十步 GPU 对照已完成，结�
 
 ## 功能验收与当前机制
 
-本目录还保存[Docker 基础与查询修复](../knowledge/01-架构与执行/03-容器后端_EnvWorker与Harbor统一实现.md#0-docker-基础一次会话怎样找到并使用容器)的九张教学图：`docker-objects-explained`、`docker-lookup-paths-explained`、`docker-state-lifetimes-explained`、`docker-web-roles`、`docker-web-network`、`docker-build-volume`、`docker-readiness-timeline`、`docker-network-admission`、`docker-subnet-capacity`（PNG与SVG）。它们解释机制，不是新增实验；[生成方法](../env-service-verification/scripts/README.md)与绘图脚本一起维护。
+本目录还保存[Docker 基础与查询修复](../knowledge/01-架构与执行/03-容器后端_EnvWorker与Harbor统一实现.md#0-docker-基础一次会话怎样找到并使用容器)的九张教学图：`docker-objects-explained`、`docker-lookup-paths-explained`、`docker-state-lifetimes-explained`、`docker-web-roles`、`docker-web-network`、`docker-build-volume`、`docker-readiness-timeline`、`docker-network-admission`、`docker-subnet-capacity`（PNG与SVG）。它们是机制图解，由已有的[生成方法](../env-service-verification/scripts/README.md)与绘图脚本一起维护。
 
 | 报告 | 验收范围 |
 |---|---|
 | [GPU任务验收证据](gpu-benchmarks/01-任务验收_结果与证据导航.md) | 按问题定位固定运行；[任务路线图](../milestones/02-Science现状_任务覆盖与接入路线.md)维护当前完整数量与缺口 |
-| [MPS 修复后配对](04-MPS训练_并行执行与控制修复对照.md) | 真实计算并发与控制修复，两组都开 Router，不是固定 OFF/ON |
-| [原生后端 lifecycle 修复](05-容器后端_原生实现修复与Science验证.md) | 当时 CPU LAPS oracle 接线的有限对照，不代表原生 GPU 仍未完成 |
+| [MPS 修复后配对](04-MPS训练_并行执行与控制修复对照.md) | 真实计算并发与控制修复，两组都开 Router，为变量对照而非固定 OFF/ON |
+| [原生后端 lifecycle 修复](05-容器后端_原生实现修复与Science验证.md) | 当时 CPU LAPS oracle 接线的有限对照，原生 GPU 进度见对应文档 |
 | [Worker 重试与监督](../knowledge/01-架构与执行/05-EnvRouter_配置恢复与Worker重试.md#7-可运行验证与-results) | Ray worker 死亡、错误传播和所属容器回收 |
-| [进程归属部署条件](10-进程归属_Procfs挂载障碍与处理.md) | procfs 条件与可选 eBPF 归属，不将历史节点故障推广到所有部署 |
+| [进程归属部署条件](10-进程归属_Procfs挂载障碍与处理.md) | procfs 条件与可选 eBPF 归属，适用范围随部署而定 |
 | [AIRS GPU 接入](../knowledge/03-任务接入/03-AIRSBench_接入流程与有界验收.md)、[接入审计](../airs-bench-audit/01-AIRS审计_修复状态与验证范围.md)与[APPS 隔离](../airs-bench-audit/02-APPS判题_代码隔离与验证边界.md) | 19 个非 Kaggle 任务的有界 GPU 与代表闭环证据、当前 CPU 回归及剩余缺口，历史回放保留原条件 |
 
 ## 研究探索

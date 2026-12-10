@@ -1,6 +1,16 @@
 # 辅助脚本
 
+- [render_borrow_use_window.py](render_borrow_use_window.py)将借卡使用时间线的可编辑 SVG 生成为 PNG。激活有 CairoSVG 和 Pillow 的项目环境，在仓库根目录运行 `python docs/env-worker-deep-dive/env-service-verification/scripts/render_borrow_use_window.py --font <中文字体文件路径>`。字体须含中文字符，显式加载可避免 SVG 渲染器选中同名字体的西文版本而出现方框字。脚本只生成图片，证据与方案解释见[借卡使用审计正文](../../milestones/05-调度研究_研究全景与证据详解.md#老方案十步复跑与有界并发校准)。
+
 [上级导航](../README.md) · [总导航](../../../README.md)
+
+作者GPU策略验证使用[prepare_author_gpu_comparison.py](prepare_author_gpu_comparison.py)冻结共同后端，[author_gpu_policy.py](author_gpu_policy.py)校验作者源码并执行放置搜索，[author_cost_probe.py](author_cost_probe.py)记录作者原有计时器，[finish_author_profile.py](finish_author_profile.py)从已完成的独立校准生成计划。[observe_author_gpu_validation.py](observe_author_gpu_validation.py)独立记录各阶段轨迹／命令数及控制错误，读取失败只记录、不停止训练。[run_author_gpu_validation.py](run_author_gpu_validation.py)串联可选的一步接口验收、一步独立校准与五组正式比较，`--steps 2`为默认短档，`--steps 10`为长档，自动重试为0，支持结果目录`STOP`。如需改变环境工具训练压力，在准备校准及启动监督器时同时指定`--tool-epochs <轮数>`，默认32，范围1至1024。正式比较继承相同轮数，RLinf搜索画像也按该条件匹配。前提是已固定作者源码、隔离依赖、空闲节点、模型与任务资源。`--reuse-completed-calibration`只复用通过工作量与物理清理审计的既有校准，运行文件须匹配，离线验收器的变化单独记录。原理、能力边界和实际结果见[作者基线接入](../../milestones/05-调度研究_研究全景与证据详解.md#作者开源基线与本地重建的边界)。[science_native_generation.py](science_native_generation.py)保留原生生成的词表、上下文与版本保护。[plot_author_gpu_boundary.py](plot_author_gpu_boundary.py)生成该节资源图，只用CPU。[author_common_backend.py](author_common_backend.py)安装分离的作者／Env入口并检查共同配置；[science_tool_jobs.py](science_tool_jobs.py)保留在途工具请求和结果；[science_episode_pool.py](science_episode_pool.py)分开容器复用和Episode持卡。[plot_science_portable_tools.py](plot_science_portable_tools.py)只用CPU生成工具迁移时间线。
+
+作者五组后台比较支持 `--workload heterogeneous --nlp-assets <数据目录> --fineweb-source <任务源码>`，校准与评估使用同一任务组合及独立样本。监督器在启动前检查校准工作负载，避免异质校准后误准备视觉评估。先在实际节点激活环境并显式设置项目 `PYTHONPATH`，再执行准备器。
+
+已有空闲私有节点时，为独立场景分别准备对应节点的校准并直接启动监督器，保留每场景同节点五方法对照。节点变化后重新核验实际依赖、CUDA、Docker与数据并测量校准成本，无需等待另一场景结束。
+
+长档用准备器 `--stage comparison --steps 10 --plan <已完成的独立校准计划>` 生成五组协议，默认短档仍为2步。[run_author_followups.py](run_author_followups.py) 接收含 `plan.json` 的新结果目录，等待前置短档通过，核对对应短档与长档的源码和条件，现场确认八卡与启动锁空闲后串行执行准备好的队列。计划显式列出等待、每套及总预算，自动重试为0，目录内 `STOP` 触发本次任务收尾。已有运行证据的目录会被拒绝。独立观察器可用 `--stages <队列一> <队列二> --budget-s <秒数>` 观察任意已声明阶段。[三项CPU启动保护测试](../../../../tests/env_service/test_author_followups.py)覆盖前置失败、清理与源码检查、损坏进度和STOP。[长档协议与当前状态](../../milestones/05-调度研究_研究全景与证据详解.md#统一执行基础与工具迁移解耦)。
 
 配套正文说明研究问题、运行条件和证据边界：
 
@@ -361,7 +371,7 @@ python "$study/scripts/plot_external_partition_policies.py" \
 
 ### 完整 Env 与 RLinf 的共同训练底座
 
-`prepare_science_common_backend.py` 从当前工作树冻结 Env 与 Science 代码，保留作者原生动态调度目录，生成完整 Env、Episode 静态、Command 静态和原生 RLinf 四组。训练模型、任务、每步工作量及八卡预算共同固定；准备参数 `--steps 2` 为短档，`--steps 10` 为长档，数据行数和验收计数一起更新。`science_env_bridge.py` 连接原生引擎与正式 GPU 控制门，`science_env_service.py` 连接 EnvRouter、容器池和逐次生成分发；`science_episode_owners.py` 保留 Episode 预约直到最后回复与清理完成。
+`prepare_science_common_backend.py` 从当前工作树冻结 Env 与 Science 代码，保留作者原生动态调度目录，生成完整 Env、Episode 静态、Command 静态和原生 RLinf 四组。训练模型、任务、每步工作量及八卡预算共同固定；准备参数 `--steps 2` 为短档，`--steps 10` 为长档，数据行数和验收计数一起更新。`science_env_bridge.py` 连接原生引擎与正式 GPU 控制门，`science_env_service.py` 连接 EnvRouter、容器池和逐次生成分发；`science_episode_pool.py` 在复用容器上保留一个GPU阶段准入直到最后回复，再归还并重置。`science_episode_owners.py` 保留历史接口及实际准入记录校验。
 
 [![共同底座与各组职责](../../../_static/img/science-common-backend.png)](../../../_static/img/science-common-backend.svg)
 
@@ -564,7 +574,34 @@ python "$study/scripts/probe_firepool_native_pool.py" --output /tmp/firepool-doc
 
 `plot_science_warm_overlap.py` 绘制 CPU 容器预热与模型启动重叠的教学时间线，示例秒数属于假设。已有短档证据与后续候选设计见[RLinf 借鉴与瓶颈复盘](../../milestones/05-调度研究_研究全景与证据详解.md#从早期慢于-rlinf-的结果继续借鉴什么)。
 
+`plot_science_cpu_gpu_pipeline.py` 绘制相同两条命令在整条准入与先 CPU 准备后 GPU 准入下的时间线，标明 GPU 许可区间、主存等待与累计工作量，示例为教学假设。
+
+### Science 三项优化消融
+
+`prepare_science_common_backend.py --todo-study --steps 2 --output <新目录>` 生成七组同版本对照。`science_command_service.py` 的 `warm_size`、`cpu_prepare` 控制预热与 CPU 准备，`science_env_service.py` 的 `migration` 配置控制生成交接。`partition_prepared_worker.py` 复用同一视觉计算代码，`science_migration_policy.py` 计算显式代价。完成组用 `audit_science_todos.py <结果目录>` 分账，原始准备时间因采样边界不同而分阶段比较。
+
+`probe_science_migration.py` 用两个真实 vLLM 副本对比自然排空与生成续接，再在腾出的卡运行固定视觉工具；需要预检通过的空闲节点、冻结源码、模型与数据，最多一次有界运行。`plot_science_version_fence.py` 解释关闭旧版本入口与物理归还的先后关系。机制、资源配置与失败经验统一见[本轮报告](../../milestones/05-调度研究_研究全景与证据详解.md#三个-todo-的实现与真实-gpu-验证)。
+
+- `plot_science_todo_results.py <实验根目录>`：从 `todo-comparison.json` 画三个 TODO 的整组时间、GPU 持卡和导入时长对照；对应研究全景中的真实验证章节。
+
+- `plot_science_migration_result.py <探针根目录>`：从 `comparison.json` 画自然排空与真实续接的同起点时间线；图中保留工具完成后的等待与模型恢复。
+
+- `prepare_science_common_backend.py --workload language|heterogeneous --nlp-assets <资产目录> --fineweb-source <作者模型文件> ...`：准备多样任务四组。默认关闭新预热、CPU 分阶段和 Env 生成迁移，保留 RLinf 原生动态策略。
+- `run_science_matrix.py <矩阵目录>`：依次运行冻结场景，核对每档源码、执行脚本与清理，受总时限和 STOP 标记约束。首档由配置记录的已启动进程负责。
+- `plot_science_diversity_results.py`：从四份完成审计生成总时间对照图和结果摘要；保留同机顺序单次、每组启动至清理的口径。
+- `plot_science_diversity_protocol.py`：生成多样任务的 GPU 分区和原生／适配范围解释图。
+- `analyze_science_capacity.py <短校准目录>`：读取完成的真实点和两步验证，拟合固定批次模型、核验留出点并生成 `capacity-model.json` 和两幅解释图。仅使用 CPU，分析入口见[并发模型](../../knowledge/02-资源与调度/05-训推共享_vLLM余量与容量调度.md#实测建模从单卡并发到整机借卡)。
+- `probe_science_cpu_prepare.py`：真实工具 Python 的 CPU 准备探针，记录墙钟／进程 CPU、cgroup v1/v2 可读指标、缺页和调度等待；可用短屏障供宿主跟踪，始终验证 CUDA 未初始化。
+- `run_science_cpu_attribution.py --root <新冻结目录>`、`run_science_cpu_trace.py --root <新冻结目录>`、`run_science_cpu_local.py --root <新冻结目录>`：分别进行八／十六准备并发与 CPU 配额干预、单进程系统调用采样、共享／本地包 ABBA 对照。需按已有协议准备 `settings.json`、当前源码与私有 `poll-runtime.py`；每项 600 秒、启动锁与 GPU 空闲预检，仅清理自有容器和 daemon。复制依赖逐文件校验内容，动态库保持共享；局部副本在清理后删除，保留清单。正式 GPU 默认不变。
+- `analyze_science_cpu_attribution.py`：核对三项完成结果与 CUDA 未初始化，按导入边界聚合 CPU／墙钟及主线程系统调用，生成 `attribution-analysis.json` 和 `science-cpu-attribution.png/.svg`。跟踪样本只定位等待，正式时长使用未跟踪轮次。见[解释与证据范围](../../knowledge/02-资源与调度/05-训推共享_vLLM余量与容量调度.md#准备变慢怎样定位与分开限额)。
+- `plot_science_preparation_batch.py`：解释十六份独立 CPU 准备与八／十六并发上限，画出正在准备、入口等待与完成后补位；接续顺序为教学示意，工作量与实际诊断一致。
+- `plot_science_preparation_limits.py`：绘制相同四条命令在两份 GPU 许可下的准备／执行时间线，说明准备、就绪等待与 GPU 三种额度；数字为教学假设，仅 CPU 绘图。
+- `analyze_science_capacity_repeats.py <纯语言目录> <混合目录>`：读取完成且物理清理通过的九点扫描，核对每档三次、实际并发与评分一致性，生成阶段分析、反比例留出误差及重复曲线／尾部解释图。仅使用 CPU。
+- `calibrate_science_capacity.py --root <共同实验目录>`：独立卡并发 1／2／4 的有界真实工具校准；至多五点、相同八条命令，选择近最佳的较高实测档。加 `--extended-scan` 时，固定八条轨迹／十六命令，2／4／8 各三次交错，最多 1200 秒；同样八个预建容器，16 CPU、64 GiB，准备单列，零策略训练步。每档三点齐备后才推荐。
+- `run_science_capacity_followup.py --root <短档目录> --wait-root <十步目录>`：十步成功后校准，配置改变再执行两个静态池及完整方案两步验证；遇错停止，保留物理清理证据。
+
 原生论文策略与完整 Env 对照由 [prepare_native_dynarl_study.py](prepare_native_dynarl_study.py) 准备独立校准与两步／十步四组快照，[prepare_native_dynarl.py](prepare_native_dynarl.py) 保留驻留 Science 工具池并接入受限 Algorithm 1，[native_dynarl_policy.py](native_dynarl_policy.py) 与 [native_dynarl_runtime.py](native_dynarl_runtime.py) 提供决策和实测采样，[native_owned_cleanup.py](native_owned_cleanup.py) 核验本实验残留。[run_native_dynarl_study.py](run_native_dynarl_study.py) 在后台按覆盖、失败和预算检查推进，[summarize_native_dynarl.py](summarize_native_dynarl.py) 在结束时生成效果报告。准备脚本需要含固定提交的作者 Git 仓库，运行节点的已导出源码目录不能代替 Git 仓库。历史逐轨迹建删接口 [native_trajectory_lifecycle.py](native_trajectory_lifecycle.py) 属于 r3 关闭复用实验，当前主对照不启用。完整条件与故障原理见[研究主文档](../../milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。解释图使用 [plot_native_dynarl_boundary.py](plot_native_dynarl_boundary.py) 生成。
+
 
 论文方法重建模块：`paper_rlinf_scheduler.py` 搜索工作流计划，`paper_dynarl_scheduler.py` 实现跨组件规划与请求排序，`paper_schedule_execution.py` 提供迁移和预算契约，`paper_profile_coverage.py` 检查独立分档采样。`paper_request_context.py` 与 `paper_vllm_priority.py` 连接 Science 进度与实际引擎缓存。CPU 回归运行 `python -m pytest -q tests/env_service/test_paper_scheduling.py`。`probe_paper_priority.py --model <模型目录> --gpu-uuid <现场UUID> --output <新目录>` 是单卡功能验收，需固定 vLLM 0.8.5、空闲预检和启动锁。`prepare_paper_priority_training.py --output <新目录> --author-repo <含固定提交的Git仓库> --node <私有节点地址>` 冻结两步 Science 接线验收，准备前激活项目环境并显式设置当前仓库 `PYTHONPATH`；它不启动正式五组性能对照。`plot_paper_baseline_acceptance.py` 生成规划算例与真实队列验收解释图。实现和待接线范围见[同一研究主文档](../../milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。
 
@@ -572,4 +609,49 @@ python "$study/scripts/probe_firepool_native_pool.py" --output /tmp/firepool-doc
 
 `prepare_paper_gpu_comparison.py --output <新目录> --author-repo <固定作者Git仓库> --node <私有节点>` 冻结可运行的五组两步／十步对照，统一八个工具容器；`run_paper_gpu_comparison.py <结果目录>` 后台顺序执行，短档通过后才运行长档，失败即停并保存已有结果。`paper_gpu_comparison_runtime.py` 采样 Docker 真实 CPU／主存限制，三项针对性回归位于 `tests/env_service/test_paper_comparison_budget.py`。第五项策略为 RLinf＋DynaRL Algorithm 2 请求排序消融，Algorithm 1 联合分卡与 RLinf 完整计划应用不在这轮内。完整条件和后台目录见[论文基线主文档](../../milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。
 
+- `replay_rollout_feedback.py <两步策略验收目录> --output <新JSON路径> --figure <可选图文件名前缀>`：从真实 Science 日志匹配评分与后续回复。用第一步估计、第二步评估，比较吞吐、借还成本与依赖模型。显式加 `--guarded-feedback` 可追加九种四分位时长组合及退化分账，默认关闭。仅运行 CPU 回放。[实验条件与结果](../../milestones/05-调度研究_研究全景与证据详解.md#从-rlinf-与-dynarl-继续吸收什么)。
 - 固定工作流的三方 GPU 资源接入：`prepare_rollout_resource_comparison.py` 支持 integration、calibration、policy_acceptance、comparison。`rollout_resource_topology.py` 定义可执行卡数，`rollout_resource_service.py` 执行设备交接，`rollout_training_adapter.py` 处理训练释放与召回，`rollout_resource_policies.py` 调用 RLinf 循环均分和 DynaRL Algorithm 1。`rollout_service_metrics.py` 分组件更新观测，`rollout_engine_adapter.py` 与 `probe_rollout_resource_migration.py` 处理真实部分请求迁移。`rollout_local_rendezvous.py` 为单机生成副本创建独立FileStore会合目录，准备器只修改冻结作者执行器的初始化调用，消除空闲TCP端口查询与监听之间的竞争；原论文调度源码保持相同。准备前激活项目环境，并将 `PSRL_WORKSPACE`、`PYTHONPATH` 显式指回当前仓库。`launch_rollout_resource_validation.py --output <新目录> --integration <已准备的新验收目录> --calibration <校准A目录> <校准B目录> --wait-s 7200` 有界等待私有节点空闲，依次验收、并行校准并进入策略比较，失败即停，创建 `<输出目录>/STOP` 可停止。后台监督器放入具备固定版本作者仓库的准备机独立 `tmux` 会话，通过SSH向私有GPU节点派发；`--author-repo` 在监督机本地解析，入口会先检查目录和固定提交。已完成校准可直接传给 `run_rollout_resource_study.py` 续跑，旧输出目录保留，新输出另建。冻结快照复制保留目录软链接并核对完整清单。重连后核对会话存活和输出心跳。两个校准目录须分配不同节点且源码、数据一致。`collect_rollout_resource_profiles.py` 合并实测画像，`audit_rollout_resources.py` 验收真实设备、工作量、在线更新与排序，`probe_rollout_tool_contract.py` 在集成验收前运行真实工具短链路，检查Episode和Command的设备字段与持有生命周期。`run_rollout_resource_study.py` 先跑五策略两步验收，成功结果直接作为短档对比，再进入十步五组对照。同轮后续组保留校准快照，记录主目录漂移并检查训练配置。范围、条件和故障经验见[研究主文档](../../milestones/05-调度研究_研究全景与证据详解.md#dynarl-论文分卡策略怎样接入-psrl)。
+
+### 两步论文基线的离线阶段分析
+
+[analyze_author_batch_timing.py](analyze_author_batch_timing.py)读取当前作者版已验收的两步或十步 `comparison` 目录。激活项目环境，传入一个或多个目录和 `--output <JSON>`，即可生成按策略更新对齐的工具窗口和最后交付轨迹。可选参数 `--vision-step-figure <输出图路径前缀>` 使用视觉十步目录的第2步。可选参数 `--heterogeneous-step-figure <输出图路径前缀>` 使用163四任务十步目录的第2步，扩卡标注来自相同批次作者驱动日志。绘图需 Matplotlib 和 Droid Sans Fallback。分析只读取已完成的CPU侧记录。[结果与读法](../../milestones/05-调度研究_研究全景与证据详解.md#完整env快在哪一段)
+
+[analyze_rollout_short_stages.py](analyze_rollout_short_stages.py)只读取完成的五组结果，核对64轨迹／128命令、物理清理及时间区间加和，保存输入SHA256，生成阶段JSON和两张解释图。它不调用GPU、不改变运行快照。
+
+```bash
+python docs/env-worker-deep-dive/env-service-verification/scripts/analyze_rollout_short_stages.py \
+  docs/env-worker-deep-dive/env-service-verification/results/rollout-contract-repair-20261209-r3/supervisor/study/policy_acceptance-2 \
+  docs/env-worker-deep-dive/env-service-verification/results/rollout-contract-repair-20261209-r3/short-stage-analysis.json \
+  --figures docs/_static/img
+```
+
+在仓库根目录、项目Python环境中运行；绘图需要Matplotlib及DroidSansFallback字体。计时边界与优化取舍见[研究主文档](../../milestones/05-调度研究_研究全景与证据详解.md#两步五组的阶段拆分与优化顺序)。
+
+### 准备前移负收益的离线复查
+
+[analyze_preparation_tradeoff.py](analyze_preparation_tradeoff.py)读取旧两步前移消融、CPU归因记录与当前完整组，核对逐命令执行槽分账和同窗口占用。它不启动容器、GPU或训练，也不改输入文件。项目Python环境中从仓库根目录运行，绘图使用Matplotlib与DroidSansFallback字体。
+
+```bash
+python docs/env-worker-deep-dive/env-service-verification/scripts/analyze_preparation_tradeoff.py \
+  docs/env-worker-deep-dive/env-service-verification/results \
+  docs/env-worker-deep-dive/env-service-verification/results/rollout-contract-repair-20261209-r3/preparation-tradeoff.json \
+  --figure docs/_static/img/science-preparation-slot-cost
+```
+
+输出记录输入SHA256、两路径不同的程序计时边界及未细分控制余量。解释与后续验证见[准备竞争主文档](../../knowledge/02-资源与调度/05-训推共享_vLLM余量与容量调度.md#准备变慢怎样定位与分开限额)。
+
+- `plot_rollout_monitor_lifecycle.py`：绘制最终监控握手的前后时序；运行后生成 `docs/_static/img/rollout-monitor-lifecycle.{png,svg}`。[修复原理与异质验证](../../milestones/05-调度研究_研究全景与证据详解.md#控制服务为何拒绝连接以及怎样安全结束监控)。
+
+- `plot_experiment_batch_contract.py`：绘制4题组先导的奖励接收额度及修复。生成：`python docs/env-worker-deep-dive/env-service-verification/scripts/plot_experiment_batch_contract.py --output docs/_static/img`。详细检查见[连续失败复盘](../../../psrl/psrl-run-guide/02-集群预检_依赖地址与GPU资源核验.md#171-近期连续失败暴露的启动检查缺口)。
+
+执行证据与吞吐样本的区别见[异质验证故障解释](../../milestones/05-调度研究_研究全景与证据详解.md#异质任务怎样检验分卡策略)。解释图由 `python docs/env-worker-deep-dive/env-service-verification/scripts/plot_rollout_execution_evidence.py --output docs/_static/img` 生成。
+
+- [check_science_token_contract.py](check_science_token_contract.py)：`--model <本地模型目录> --output <JSON>`，用实际解释器核对模型输出行、完整词表编号与特殊token；准备器自动加入最终launch的GPU工作之前。运行时屏蔽与回归边界见[异质验证故障解释](../../milestones/05-调度研究_研究全景与证据详解.md#异质任务怎样检验分卡策略)。
+- [plot_science_token_contract.py](plot_science_token_contract.py)：`--output docs/_static/img` 生成800×540的PNG及SVG。图中词表数量为实测，采样分数是CPU故障构造；仅绘图，不启动训练。
+
+- [plot_science_request_guards.py](plot_science_request_guards.py)：使用 `--output docs/_static/img` 生成旧缺口与修复后状态两张PNG及SVG，分别为800×560和800×540。CPU故障证据、修复和实机边界见[边界审查](../../milestones/05-调度研究_研究全景与证据详解.md#原生接入边界审查)。
+
+- [observe_rollout_resource_study.py](observe_rollout_resource_study.py)：`--root <本轮目录> --budget-s 25200 --interval-s 60` 启动独立的只读观察进程，读取缺失/不完整进度时记录错误并继续，终态或预算结束退出。它不控制实验子进程。`launch_rollout_resource_validation.py --reuse-completed-integration` 仅在已完成先导的源码、策略、工作量和物理清理都一致时复用验收，仍需现场预检。故障与验证见[工程保护](../../milestones/05-调度研究_研究全景与证据详解.md#原生接入边界审查)。
+- [plot_rollout_heterogeneous_results.py](plot_rollout_heterogeneous_results.py)：使用 `--study <已完成的study目录> --output docs/_static/img` 生成异质两步/十步结果图与观察器隔离示意，输出PNG和SVG。前者读取实际验收文件，后者为教学时间线，见[异质完整结果](../../milestones/05-调度研究_研究全景与证据详解.md#异质五方法完整结果)。
+
+- [RLinf分卡与逐命令归还图解](plot_rlinf_allocation_explanation.py)：从仓库根目录用项目Python运行该脚本，生成`docs/_static/img/rlinf-command-allocation.png/.svg`；上半部为r7适配分区，下半部为明确标注的10秒教学例，解释见[研究正文](../../milestones/05-调度研究_研究全景与证据详解.md#RLinf适配为什么慢于Episode)。

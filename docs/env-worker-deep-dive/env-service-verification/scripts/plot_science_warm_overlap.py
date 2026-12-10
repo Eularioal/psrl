@@ -1,4 +1,4 @@
-"""Explain proposed CPU container warmup overlap with explicit teaching timings."""
+"""Explain CPU container warmup overlap with explicit teaching timings."""
 
 from pathlib import Path
 
@@ -31,7 +31,7 @@ def main():
     ax.spines[["top", "right", "left"]].set_visible(False)
     ax.grid(axis="x", alpha=.18)
     ax.set_axisbelow(True)
-    fig.text(.04, .94, "下一项候选：模型启动时，把 CPU 容器也准备好", fontproperties=FONT, fontsize=17)
+    fig.text(.04, .94, "容器预热：模型启动时，把 CPU 容器也准备好", fontproperties=FONT, fontsize=17)
     fig.text(.04, .86, "教学假设：模型准备 100 秒、环境准备 12 秒，两者的 CPU／I/O 互不拖慢。",
              fontproperties=FONT, fontsize=11)
     fig.text(.04, .80, "两行一组，模型与容器都就绪后才能执行首条 GPU 工具。", fontproperties=FONT, fontsize=11)
@@ -39,7 +39,7 @@ def main():
              fontproperties=FONT, fontsize=11)
     fig.text(.04, .12, "Command 容器先保留 CPU／主存，GPU 额度在实际命令执行时再申请。",
              fontproperties=FONT, fontsize=11)
-    fig.text(.04, .05, "实现状态：已有有界预热接口；共同底座当前 warm_size＝0，重叠方案待验证。",
+    fig.text(.04, .05, "实现状态：Science 实验已接入有界预热，warm_size＝4；图中收益为教学假设。",
              fontproperties=FONT, fontsize=10)
     for suffix in ("png", "svg"):
         fig.savefig(OUT / f"science-warm-overlap.{suffix}")

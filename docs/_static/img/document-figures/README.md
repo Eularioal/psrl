@@ -28,7 +28,7 @@
 
 ## 所有解释图的屏幕显示
 
-本目录187张自绘或历史证据解释图都提供屏幕版，覆盖201篇文档的310处登记引用。长图拆成连续编号的小图，共498张，每张800像素宽、高度不超过600像素。文档按编号依次显示，点击任一分图都能打开对应完整图。
+本目录188张自绘或历史证据解释图都提供屏幕版，覆盖209篇文档的310处登记引用。长图拆成连续编号的小图，共500张，每张800像素宽、高度不超过600像素。文档按编号依次显示，点击任一分图都能打开对应完整图。
 
 对应论文的作者原图另在[论文原图目录](../literature-reviews/README.md#论文与官方原图)维护，共22张、24张屏幕分图，配有中文读图说明。它们按来源清单独立登记，既有187张图及其复核记录保留原核对范围。
 
@@ -38,7 +38,7 @@
 
 五张历史条形图与两张固定完成量实验图按已有数值重排，改善标签边距和子图分隔；Roofline的上界图与合批曲线分开显示，保留坐标和教学假设。这些是显示调整，没有新增实验。
 
-完整PNG、SVG和66份原始证据不变。屏幕版SVG有两种：四张已有回顾图保留对应矢量布局，其他分图以PNG嵌入SVG保存显示布局，修改对象和数据时仍使用完整SVG及原始绘图脚本。[布局与来源记录](screen-layout.json)保留源图哈希、面板位置和分页顺序，[屏幕版复核](screen-review.json)记录本轮实际检查范围。498张屏幕分图是187张解释图的显示形式，不增加独立图或实验的数量。
+完整PNG、SVG和66份原始证据不变。屏幕版SVG有两种：四张已有回顾图保留对应矢量布局，其他分图以PNG嵌入SVG保存显示布局，修改对象和数据时仍使用完整SVG及原始绘图脚本。[布局与来源记录](screen-layout.json)保留源图哈希、面板位置和分页顺序，[屏幕版复核](screen-review.json)记录本轮实际检查范围。500张屏幕分图是188张解释图的显示形式，不增加独立图或实验的数量。
 
 在已安装Pillow、NumPy、CairoSVG、Matplotlib并具备中文字体的Python环境中，从仓库根目录运行：
 
@@ -64,7 +64,7 @@ python -I docs/_static/img/document-figures/check.py
 
 ## 新版章节解释图
 
-当前图集共有187张独立解释图，在201篇维护中文档中引用310次。此前152张图完成全量排版；本轮进一步为24篇长文补充35张局部图，新增65个引用位置，并改写或删除与图重复的段落。以下八张是机制讲解的代表，完整图表在后文分类列出。每张围绕一个具体阅读任务组织，把起始条件、对象或资源布局、策略差异、状态变化和数值结论放在连续的阅读路径中。编号说明从哪里开始读，颜色和刻度在同一图内保持一致。信息量以能回答哪些问题衡量，避免靠增加名词和小字获得表面密度。
+当前图集共有188张独立解释图，在209篇维护中文档中引用310次。此前152张图完成全量排版；本轮进一步为24篇长文补充35张局部图，新增65个引用位置，并改写或删除与图重复的段落。以下八张是机制讲解的代表，完整图表在后文分类列出。每张围绕一个具体阅读任务组织，把起始条件、对象或资源布局、策略差异、状态变化和数值结论放在连续的阅读路径中。编号说明从哪里开始读，颜色和刻度在同一图内保持一致。信息量以能回答哪些问题衡量，避免靠增加名词和小字获得表面密度。
 
 | 主图 | 单看图与图注应能回答什么 |
 |---|---|
@@ -77,7 +77,7 @@ python -I docs/_static/img/document-figures/check.py
 | [GPU并发：装得下，不等于一起跑就划算](gpu-capacity-and-compute-screen.png)（[全部4张](screen-gallery.html#gpu-capacity-and-compute)） | 显存容量和SM计算能力分别限制什么？<br>MPS能否保证任务互不减速？<br>哪些条件下10并发胜过5加5，哪些条件下相反？<br>应该测哪些指标才能决定是否限流？ |
 | [Roofline：从硬件上界走到并发调度](roofline-capacity-decision-screen.png)（[全部4张](screen-gallery.html#roofline-capacity-decision)） | 计算和搬运为何同时给出时间下界？<br>Roofline的坐标、斜线和平台分别是什么？<br>合批如何提高权重搬运的复用程度？<br>硬件拐点为何还需要映射到真实服务曲线？ |
 
-图解分为49张机制与操作主图、35张章节局部图、5张历史表格重绘、32张目录地图，以及66张保留原始机制或实验面板的完整解释图。后者在原始证据周围补充本图问题、条件、动作、结果与边界；原文件保留用于追溯。各图要回答的三至六个问题保存在[catalog.json](catalog.json)的`explanation_review`中，逐图替换对应关系见[全量清单](upgrade-manifest.json)。
+图解分为50张机制与操作主图、35张章节局部图、5张历史表格重绘、32张目录地图，以及66张保留原始机制或实验面板的完整解释图。后者在原始证据周围补充本图问题、条件、动作、结果与边界；原文件保留用于追溯。各图要回答的三至六个问题保存在[catalog.json](catalog.json)的`explanation_review`中，逐图替换对应关系见[全量清单](upgrade-manifest.json)。
 
 以显存准入为例，自上而下按①至④读：先区分外部占用和已给A的承诺，再看旧算法如何错误放行B，接着看新公式怎样只补未兑现部分，最后判断B何时可以获准。图既呈现状态，也给出导致决定的算术。
 
@@ -143,7 +143,7 @@ python -I docs/_static/img/document-figures/check.py
 
 ## 查看与复现
 
-当前图集的187张图覆盖201篇维护中的文档、310个引用位置。相同概念在适合的段落复用；原始输出、冻结baseline、缓存与构建产物通过所属目录导航。完整对应关系见[catalog.json](catalog.json)，原图与新版图的哈希对应见[替换清单](upgrade-manifest.json)。
+当前图集的188张图覆盖209篇维护中的文档、310个引用位置。相同概念在适合的段落复用；原始输出、冻结baseline、缓存与构建产物通过所属目录导航。完整对应关系见[catalog.json](catalog.json)，原图与新版图的哈希对应见[替换清单](upgrade-manifest.json)。
 
 机制图用真实对象布局、状态变化与算例解释原因；实验图保留实际曲线，并明确对照、计时范围和可支持的结论；目录图列出各入口实际讲解的问题。五张表格重绘和其余实验面板均沿用历史条件，本次没有运行GPU实验。PNG用于直接显示，SVG可放大；其中复用的原始栅格面板保留原分辨率，不会自动成为矢量。
 
@@ -203,6 +203,7 @@ gdk-pixbuf-thumbnailer -s 800 docs/_static/img/document-figures/ssh-connection-e
 | 性能反馈：同一段代码，在不同竞争条件下会得到不同计时 | [PNG](measurement-contention-screen.png)（[全部2张](screen-gallery.html#measurement-contention)） / [SVG](measurement-contention.svg) | [正文入口](../../../env-worker-deep-dive/env-service-verification/scripts/feedback_pressure/README.md)，另用于2篇 |
 | 显存准入：从漏算风险到安全放行 | [PNG](memory-promises-screen.png)（[全部4张](screen-gallery.html#memory-promises)） / [SVG](memory-promises.svg) | [正文入口](../../../env-worker-deep-dive/experiments/gpu-benchmarks/06-显存压力_提前排队与失败重试.md)，另用于4篇 |
 | 训练并行：复制模型、切分张量与切分层是三种不同分工 | [PNG](parallel-model-shards-screen.png)（[全部2张](screen-gallery.html#parallel-model-shards)） / [SVG](parallel-model-shards.svg) | [正文入口](../../../psrl/推理与训练/02-训练并行_模型切分与通信带宽.md) |
+| PET configure：环境发现为什么在通配目录上卡死 | [PNG](pet-configure-screen.png)（[全部2张](screen-gallery.html#pet-configure)） / [SVG](pet-configure.svg) | [正文入口](../../../tools/vscode/01-语言服务_PET环境发现与Python修复.md) |
 | 进程归属：容器内编号与宿主编号可能不同 | [PNG](pid-namespace-identity-screen.png)（[全部2张](screen-gallery.html#pid-namespace-identity)） / [SVG](pid-namespace-identity.svg) | [正文入口](../../../env-worker-deep-dive/experiments/10-进程归属_Procfs挂载障碍与处理.md)，另用于1篇 |
 | PPO裁剪：优势符号决定哪一侧的更新收益受到限制 | [PNG](ppo-clipped-objective-screen.png)（[全部3张](screen-gallery.html#ppo-clipped-objective)） / [SVG](ppo-clipped-objective.svg) | [正文入口](../../../examples/rlvr/ppo.md)，另用于1篇 |
 | 统一执行：容器创建提供者与GPU执行协议分开 | [PNG](provider-execution-boundary-screen.png)（[全部2张](screen-gallery.html#provider-execution-boundary)） / [SVG](provider-execution-boundary.svg) | [正文入口](../../../env-worker-deep-dive/archive/03-Env历史_早期Router执行流程.md)，另用于2篇 |
@@ -463,6 +464,7 @@ gdk-pixbuf-thumbnailer -s 800 docs/_static/img/document-figures/ssh-connection-e
 ## 文件与子目录
 
 - [绘图入口](render.py)、[对象与证据组合绘图](compose.py)、[多面板机制图](detailed.py)与[章节局部图](chapters.py)
+- [PET configure 解释图](pet_configure.py)与[登记脚本](register_pet_configure.py)
 - [机制场景输入](explanations.json)与[原始面板的专项解释](evidence-explanations.json)
 - [覆盖与链接检查](check.py)
 - [绘图和配文输入](catalog.json)

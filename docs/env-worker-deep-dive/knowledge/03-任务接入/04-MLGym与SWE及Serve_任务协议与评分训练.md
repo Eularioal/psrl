@@ -60,7 +60,7 @@ MLGym 在任务环境内训练模型并交付权重；SWE-Serve 修改服务代�
 |---|---|---|
 | 1 | `prepare_rl` / `prepare` 生成完整任务封装 | [RL 准备器](../../../../examples/mlgym_bench/prepare.py#L18)、[视觉准备器](../../../../examples/mlgym_bench/prepare_vision.py#L17)、[NLP 准备器](../../../../examples/mlgym_bench/prepare_nlp.py#L18)、[SWE 导入器](../../../../examples/swe_serve/prepare.py#L24) |
 | 2–3 | `_run_harbor_in_thread` 创建资源请求并调用 Harbor；未启用 EnvRouter 时拒绝运行 | [GpuBenchmarkAgentLoop](../../../../examples/gpu_benchmarks/agent_loop.py#L32)、[run_harbor_episode](../../../../examples/sciaccel_rl/runner.py#L275) |
-| 4–5 | `execute` / `evaluate` 分别处理训练与独立验证，CUDA 不可用则失败 | [JAX RL](../../../../examples/mlgym_bench/rl.py#L19)、[PyTorch 视觉](../../../../examples/mlgym_bench/vision.py#L14)、[NLP](../../../../examples/mlgym_bench/nlp.py#L11)、[SWE 快速协议](../../../../examples/swe_serve/quick_profile.py#L17) |
+| 4–5 | `execute` / `evaluate` 分别处理训练与独立验证，CUDA 不可用则失败 | [JAX RL](../../../../examples/mlgym_bench/rl.py#L19)、[PyTorch 视觉](../../../../examples/mlgym_bench/vision.py#L14)、[NLP](../../../../examples/mlgym_bench/nlp.py#L105)、[SWE 快速协议](../../../../examples/swe_serve/quick_profile.py#L17) |
 | 6 | `compute_score` 检查有效性；`_update_actor` 更新外层语言模型 | [奖励适配](../../../../examples/gpu_benchmarks/reward.py#L6)、[策略更新](../../../../psrl/trainer/ppo/ray_trainer.py#L3222) |
 | 7 | `run_harbor_episode` 在返回前清理任务容器与租约，独立快检另核对物理快照 | [任务 finally](../../../../examples/sciaccel_rl/runner.py#L610)、[有界验证器](../../../../examples/gpu_benchmarks/run.py#L33) |
 
@@ -172,7 +172,10 @@ Agent 参数 θ 更新 → 发布给采样引擎 → 新一轮探索
 | MNLI 句对分类 | 加载固定 BERT 与候选分类头，判断句对关系 | 准确率 |
 | 游戏强化学习 | 恢复候选游戏策略，在独立种子的环境中行动 | 平均游戏回报经本地映射得到奖励 |
 
-语言分支见 [nlp.execute](../../../../examples/mlgym_bench/nlp.py#L11)。游戏分支见 [rl.execute](../../../../examples/mlgym_bench/rl.py#L19)：训练种子为 42、43，验证种子为 109、211。游戏内的“状态、动作、回报”轨迹训练游戏策略 φ；外层的“Agent 写代码、运行程序、读结果”轨迹训练语言模型 θ。这里的确有两层强化学习，但内层视觉分类采用监督学习，并非每类任务内层都是 RL。
+语言分支见 [nlp.execute](../../../../examples/mlgym_bench/nlp.py#L105)。游戏分支见 [rl.execute](../../../../examples/mlgym_bench/rl.py#L19)：训练种子为 42、43，验证种子为 109、211。游戏内的“状态、动作、回报”轨迹训练游戏策略 φ；外层的“Agent 写代码、运行程序、读结果”轨迹训练语言模型 θ。这里的确有两层强化学习，但内层视觉分类采用监督学习，并非每类任务内层都是 RL。
+
+共同调度实验另通过同文件的 `evaluate` 接口显式传入公开／私有数据、模型根目录、检查点、学习率、epoch 与阶段记录函数，复用同一模型和评分实现。CLI 的已有两次更新协议保留原默认，2026-12-07 四组实验则明确使用两条公开样本重复 32 epoch。三个新增调度开关关闭，比较范围见[多样任务协议](../../milestones/05-调度研究_研究全景与证据详解.md#多样任务四组对照与-rlinf-原生范围)。
+
 
 ### 外层训练拿到哪些数据
 

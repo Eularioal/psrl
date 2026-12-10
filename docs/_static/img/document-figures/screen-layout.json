@@ -37037,6 +37037,287 @@
         "png": "5d2131b4dcf26d180922ce3ce2586bea292a1c6a5e2ea8e077a08035f56dbb21",
         "svg": "e3411d2da5408586810cf184c5aa75c0859cc4c3f53b389329809e83ada91495"
       }
+    },
+    {
+      "id": "pet-configure",
+      "pages": [
+        {
+          "png": "pet-configure-screen.png",
+          "svg": "pet-configure-screen.svg",
+          "width": 800,
+          "height": 493
+        },
+        {
+          "png": "pet-configure-screen-02.png",
+          "svg": "pet-configure-screen-02.svg",
+          "width": 800,
+          "height": 464
+        }
+      ],
+      "source_records": [
+        {
+          "axis": "axes_1",
+          "role": "header_reflowed",
+          "source_box": [
+            68,
+            15,
+            1444,
+            127
+          ]
+        },
+        {
+          "axis": "axes_2",
+          "role": "source_panel",
+          "source_box": [
+            68,
+            187,
+            1851,
+            592
+          ],
+          "blank_row_compaction": [
+            [
+              0,
+              19
+            ],
+            [
+              19,
+              36
+            ],
+            [
+              36,
+              110
+            ],
+            [
+              110,
+              124
+            ],
+            [
+              124,
+              140
+            ],
+            [
+              140,
+              152
+            ],
+            [
+              152,
+              167
+            ]
+          ],
+          "legend_rows": 0,
+          "audit_values_replotted": false
+        },
+        {
+          "axis": "axes_3",
+          "role": "source_panel",
+          "source_box": [
+            68,
+            652,
+            1851,
+            1052
+          ],
+          "blank_row_compaction": [
+            [
+              0,
+              19
+            ],
+            [
+              19,
+              34
+            ],
+            [
+              34,
+              59
+            ],
+            [
+              59,
+              63
+            ],
+            [
+              63,
+              78
+            ],
+            [
+              78,
+              86
+            ],
+            [
+              86,
+              110
+            ],
+            [
+              110,
+              114
+            ],
+            [
+              114,
+              130
+            ],
+            [
+              130,
+              139
+            ],
+            [
+              143,
+              152
+            ],
+            [
+              152,
+              166
+            ]
+          ],
+          "legend_rows": 0,
+          "audit_values_replotted": false
+        },
+        {
+          "axis": "axes_4",
+          "role": "source_panel",
+          "source_box": [
+            68,
+            1113,
+            1820,
+            1425
+          ],
+          "blank_row_compaction": [
+            [
+              0,
+              130
+            ]
+          ],
+          "legend_rows": 0,
+          "audit_values_replotted": false
+        },
+        {
+          "axis": "axes_5",
+          "role": "source_panel",
+          "source_box": [
+            68,
+            1574,
+            1913,
+            1978
+          ],
+          "blank_row_compaction": [
+            [
+              0,
+              17
+            ],
+            [
+              17,
+              21
+            ],
+            [
+              21,
+              45
+            ],
+            [
+              45,
+              54
+            ],
+            [
+              63,
+              72
+            ],
+            [
+              72,
+              89
+            ],
+            [
+              89,
+              99
+            ],
+            [
+              99,
+              116
+            ],
+            [
+              116,
+              125
+            ],
+            [
+              137,
+              146
+            ],
+            [
+              146,
+              161
+            ]
+          ],
+          "legend_rows": 0,
+          "audit_values_replotted": false
+        },
+        {
+          "axis": "axes_6",
+          "role": "source_panel",
+          "source_box": [
+            68,
+            2153,
+            1851,
+            2343
+          ],
+          "blank_row_compaction": [
+            [
+              0,
+              73
+            ]
+          ],
+          "legend_rows": 0,
+          "audit_values_replotted": false
+        },
+        {
+          "role": "diagram",
+          "display_slices": [
+            [
+              0,
+              167
+            ]
+          ],
+          "resized_width": 768
+        },
+        {
+          "role": "diagram",
+          "display_slices": [
+            [
+              0,
+              162
+            ]
+          ],
+          "resized_width": 768
+        },
+        {
+          "role": "diagram",
+          "display_slices": [
+            [
+              0,
+              130
+            ]
+          ],
+          "resized_width": 768
+        },
+        {
+          "role": "diagram",
+          "display_slices": [
+            [
+              0,
+              140
+            ]
+          ],
+          "resized_width": 768
+        },
+        {
+          "role": "diagram",
+          "display_slices": [
+            [
+              0,
+              73
+            ]
+          ],
+          "resized_width": 768
+        }
+      ],
+      "source_sha256": {
+        "png": "dcfbdef64cd39d43e0136a7f856a9789a9e9b395510fd555061aa16d02f5c56c",
+        "svg": "a16e6fefde20385f13f2e11c7458e4031b12c1a19d3fda18ece37b2360c86904"
+      }
     }
   ]
 }

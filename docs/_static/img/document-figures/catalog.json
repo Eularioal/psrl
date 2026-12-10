@@ -14011,6 +14011,59 @@
           "svg": "4479121fc7029f02d7c3a50559494bf9627a3b7c2d0f4abd9bbdeb50187995fb"
         }
       }
+    },
+    {
+      "id": "pet-configure",
+      "kind": "pet",
+      "title": "IDE 语言服务：PET configure 为什么卡住",
+      "caption": "例子：打开远程工作区后，Python 扩展把「去哪里找解释器」交给 pet server。configure 返回前必须把 environmentDirectories 的通配走成真实目录，网络盘上走不完，于是 30 秒超时、重启三次后放弃。清空该字段后同样的请求 0.00 秒返回。数据为 2026-12-08 本机实测，教学分图按编号阅读。",
+      "status": "reported",
+      "documents": [
+        "docs/tools/vscode/01-语言服务_PET环境发现与Python修复.md"
+      ],
+      "reading_question": "为什么只是打开工作区，选解释器就报 PET 失败？",
+      "explanation_review": {
+        "target_questions": [
+          "PET 与扩展宿主之间是什么关系，configure 只是什么？",
+          "configure 里的四个字段分别从哪里来？",
+          "为什么这个请求会阻塞到超时？",
+          "超时之后发生了什么，修复为什么只需清空一个字段？"
+        ],
+        "reading_order": [
+          "两个进程与 JSON-RPC 通道",
+          "configure 的字段与来源",
+          "通配展开要遍历文件树",
+          "超时连锁与修复前后对比"
+        ],
+        "source": "pet_configure.py"
+      },
+      "screen_preview": {
+        "png": "pet-configure-screen.png",
+        "svg": "pet-configure-screen.svg",
+        "layout": "panels",
+        "width": 800,
+        "max_height": 600,
+        "source": "screen.py",
+        "scope": "Numbered screen panels. Original objects, evidence and editable full figure retained.",
+        "pages": [
+          {
+            "png": "pet-configure-screen.png",
+            "svg": "pet-configure-screen.svg",
+            "width": 800,
+            "height": 493
+          },
+          {
+            "png": "pet-configure-screen-02.png",
+            "svg": "pet-configure-screen-02.svg",
+            "width": 800,
+            "height": 464
+          }
+        ],
+        "source_sha256": {
+          "png": "dcfbdef64cd39d43e0136a7f856a9789a9e9b395510fd555061aa16d02f5c56c",
+          "svg": "a16e6fefde20385f13f2e11c7458e4031b12c1a19d3fda18ece37b2360c86904"
+        }
+      }
     }
   ],
   "placements": [
@@ -15741,6 +15794,12 @@
     {
       "document": "docs/env-worker-deep-dive/research-proposals/05-状态调度_主存受限时的准备状态保留.md",
       "figure": "chapter-process-reuse"
+    },
+    {
+      "document": "docs/tools/vscode/01-语言服务_PET环境发现与Python修复.md",
+      "figure": "pet-configure",
+      "section": null,
+      "actual_section": "机制解释小节之后"
     }
   ],
   "provenance": "Self-authored educational diagrams and reading maps. Historical charts copy the cited source article tables. No new GPU experiment was run.",

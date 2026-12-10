@@ -1,5 +1,6 @@
 """Draw the paper planner example and measured request priority evidence."""
 
+import json
 from pathlib import Path
 
 import matplotlib
@@ -8,6 +9,40 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.font_manager import FontProperties
 from matplotlib.patches import FancyBboxPatch
+
+
+def rollout_comparison_results(receipt):
+    """Plot completed same-round timings with explicit execution and lifecycle boundaries."""
+    data = json.loads(Path(receipt).read_text())
+    if not data["accepted"] or data["steps"] != 2 or len(data["rows"]) != 5:
+        raise ValueError("The short comparison requires all five accepted two-step arms.")
+    root = Path(__file__).resolve().parents[3]
+    font = FontProperties(fname="/usr/share/fonts/google-droid/DroidSansFallback.ttf")
+    labels = ["Episode 静态", "Command 静态", "RLinf 适配", "DynaRL 适配", "完整方案"]
+    active = [sum(row["step_rollout_ready_to_update_s"]) for row in data["rows"]]
+    totals = [row["total_s"] for row in data["rows"]]
+    other = [total - duration for total, duration in zip(totals, active)]
+    fig, ax = plt.subplots(figsize=(8, 4.9), dpi=100)
+    fig.patch.set_facecolor("#f5f8fc")
+    ax.barh(range(5), active, color="#3b82b6", label="两步 rollout＋训练执行")
+    ax.barh(range(5), other, left=active, color="#f0bd68", label="其余启动、同步及收尾")
+    ax.set_yticks(range(5), labels, fontproperties=font, fontsize=12)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 590)
+    ax.set_xlabel("入口至物理清理时间（秒，越短越好）", fontproperties=font, fontsize=12)
+    ax.tick_params(axis="x", labelsize=11)
+    ax.spines[["top", "right"]].set_visible(False)
+    for index, total in enumerate(totals):
+        ax.text(total + 7, index, f"{total:.2f}", va="center", fontsize=12)
+    ax.legend(prop=font, loc="lower right", bbox_to_anchor=(1.0, 1.02), frameon=False)
+    fig.text(.03, .95, "两步五组已通过：完整方案全程最短", fontproperties=font, fontsize=17)
+    fig.text(.03, .88, "1.5B · 8×H20 · CIFAR/COCO · 每组64轨迹/128命令 · 各一次", fontproperties=font, fontsize=11)
+    fig.text(.03, .12, "完整方案比 DynaRL 少7.64%，比 Command 少18.40%。", fontproperties=font, fontsize=12)
+    fig.text(.03, .06, "Episode按轨迹建删容器，其余复用8个。共同Docker准备不计入。", fontproperties=font, fontsize=11)
+    fig.subplots_adjust(left=.23, right=.97, top=.75, bottom=.28)
+    for suffix in ("png", "svg"):
+        fig.savefig(root / f"_static/img/rollout-policy-short-results.{suffix}")
+    plt.close(fig)
 
 
 def main():

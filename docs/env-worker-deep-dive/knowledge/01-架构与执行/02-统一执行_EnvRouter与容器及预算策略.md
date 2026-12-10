@@ -31,7 +31,7 @@
 
 [![统一执行：容器创建提供者与GPU执行协议分开（2/2）](../../../_static/img/document-figures/provider-execution-boundary-screen-02.png)](../../../_static/img/document-figures/provider-execution-boundary.png)
 
-同一条 GPU 命令可能来自 Compose 创建的容器，也可能来自 native 路径。 统一执行与资源语义可以减少重复，同时保留容器创建方式的差异。统一不等于删成一个类。 图解释职责边界。哪些接口已接入正式路径、哪些仍是研究模块，以正文核对为准。 [查看矢量图](../../../_static/img/document-figures/provider-execution-boundary.svg)。
+同一条 GPU 命令可能来自 Compose 创建的容器，也可能来自 native 路径。 统一执行与资源语义可以减少重复，同时保留容器创建方式的差异：各提供者仍是独立类，只共享执行协议。 图解释职责边界；哪些接口已接入正式路径、哪些仍是研究模块，以正文核对为准。 [查看矢量图](../../../_static/img/document-figures/provider-execution-boundary.svg)。
 <!-- /figure:provider-execution-boundary -->
 
 ```text

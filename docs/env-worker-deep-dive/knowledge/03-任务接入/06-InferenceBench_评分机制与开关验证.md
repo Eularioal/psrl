@@ -111,7 +111,7 @@ A、B、D 取 burst 性能记录。C 的 burst 是集中到达，poisson 是随�
 |---|---|---|
 | 官方 Harbor `reward` | 性能和质量通过后按场景公式计算，judge 标记另存 | 不能仅凭正分推断 judge 没有检测到违规 |
 | 本地 PSRL `score` | 读取官方 reward，再要求 `judge_valid`、`quality_pass`、`eval_valid` 为 1，污染及禁用行为标记明确为 0 | 不能因 H20 得分较低就判断 Env 接入失败 |
-| 常驻 workload `reward=1` | [固定实验 verifier](../../../../examples/inference_bench/resident_ab.py#L64) 只检查两次非空响应及相同服务 PID，即同一进程 | 不代表答案全对，不代表官方速度分，也不代表完成 agent 自主优化 |
+| 常驻 workload `reward=1` | [固定实验 verifier](../../../../examples/inference_bench/resident_ab.py#L64) 只检查两次非空响应及相同服务 PID，即同一进程 | 只证明服务驻留且两次响应非空；不覆盖答案正确性、官方速度分与 agent 自主优化 |
 
 本地 `compute_score` 不单独再次检查 `speed_pass`，因为上游写 reward 已处理它。对裁判字段则采用明确通过才接受的条件，缺失也会归零。因此同一份上游 `reward=5`，若污染标记为 1，本地 score 为 0。这个额外门槛是 PSRL 当前实现，不能反过来说上游 Harbor 本身也这样算。
 

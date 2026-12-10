@@ -128,7 +128,7 @@
 
 ## 完整方案能否自动识别Episode任务
 
-**结论：局部能力已经有，当前完整方案还没有形成端到端自动选择闭环。** 不能把“有Auto决策函数”理解为最新三策略实验已经会识别所有任务。12月4日再次核对源码并运行现有11项CPU回归，全部通过，同时用实际决策函数执行了能力、配置与成本案例，证据见[核验结果](../env-service-verification/results/reservation-boundary-audit-20261204/results.json)与[可复跑脚本](../env-service-verification/results/reservation-boundary-audit-20261204/probe.py)。本次没有新GPU性能测量，没有修改生产调度或运行快照。
+**结论：局部能力已经有，当前完整方案还没有形成端到端自动选择闭环。** Auto 决策函数只按适配器声明在准入时选择一次，并不覆盖任务识别；端到端自动选择闭环尚未形成。12月4日再次核对源码并运行现有11项CPU回归，全部通过，同时用实际决策函数执行了能力、配置与成本案例，证据见[核验结果](../env-service-verification/results/reservation-boundary-audit-20261204/results.json)与[可复跑脚本](../env-service-verification/results/reservation-boundary-audit-20261204/probe.py)。本次没有新GPU性能测量，没有修改生产调度或运行快照。
 
 | 层次 | 当前实际行为 | 还缺什么 |
 |---|---|---|
@@ -138,11 +138,11 @@
 | 资源范围 | Auto宿主unit只支持独立GPU、direct执行。解析为Command后，同机候选池可包含显式绑定的共享推理卡 | 共享unit本身不能配置Auto，MPS Auto也被拒绝。混合模式的完整实机矩阵尚缺 |
 | 论文完整方案 | 现有实验明确配置Command，叠加共享及整卡借用 | 不会因为恢复很贵就自动退回Episode，也未用这些实验验证Auto最优性 |
 
-源码：[能力和显式配置优先级](../../../psrl/workers/env_service/reservation_policy.py#L16)、[账本消费决策](../../../psrl/workers/env_service/ledger.py#L405)、[共享与Auto约束](../../../psrl/workers/env_service/types.py#L108)、[任务元数据读取](../../../psrl/workers/env_service/harbor_resources.py#L62)。显式command配置先于能力分支返回command，这是保持显式实验策略的现状，不代表这个任务已通过可归还审计。后续混合任务入口应在候选设备选择前核验能力，不能只靠切换配置，也不能简单删除共享Auto限制。
+源码：[能力和显式配置优先级](../../../psrl/workers/env_service/reservation_policy.py#L16)、[账本消费决策](../../../psrl/workers/env_service/ledger.py#L405)、[共享与Auto约束](../../../psrl/workers/env_service/types.py#L108)、[任务元数据读取](../../../psrl/workers/env_service/harbor_resources.py#L62)。显式 command 配置先于能力分支返回 command，这是保持显式实验策略的现状；该任务是否可归还仍以审计结果为准。后续混合任务入口应在候选设备选择前核验能力，不能仅靠切换配置或删除共享 Auto 限制。
 
-**Command目前不会自动搬迁活着的CUDA进程。** 正常协议是本条GPU命令完成、物理归还确认后，下一条受管命令才重新准入。宿主容器、CPU主存与工作文件可继续存在，进程已经退出的模型对象则不会因为Episode保留预算而自动留存。归还确认失败会隔离并阻止预算复用，不能把账本清零当成保存恢复。参见[归还实现](../../../psrl/workers/env_service/command_gpu.py#L312)。
+**Command目前不会自动搬迁活着的CUDA进程。** 正常协议是本条GPU命令完成、物理归还确认后，下一条受管命令才重新准入。宿主容器、CPU主存与工作文件可继续存在，进程已经退出的模型对象则不会因为Episode保留预算而自动留存。归还确认失败会隔离并阻止预算复用；账本清零只表示预算释放，与保存/恢复无关。参见[归还实现](../../../psrl/workers/env_service/command_gpu.py#L312)。
 
-补充沿候选路径的CPU核验：独立Auto宿主解析成Command后，租约候选列表确实包含独立卡和共享卡，实际执行还要经过模型绑定、遥测及余量门禁。故不能把“共享unit不可配置Auto”推广成“Auto会话永远不能共享推理卡”。[候选池检查](../env-service-verification/results/reservation-boundary-audit-20261204/shared-candidate-check.json) · [候选选择源码](../../../psrl/workers/env_service/ledger.py#L424)。
+补充沿候选路径的 CPU 核验：独立 Auto 宿主解析成 Command 后，租约候选列表包含独立卡和共享卡，实际执行还要经过模型绑定、遥测及余量门禁。因此“共享 unit 暂不支持配置 Auto”只约束配置入口；Auto 会话的候选池仍包含显式绑定的共享推理卡。[候选池检查](../env-service-verification/results/reservation-boundary-audit-20261204/shared-candidate-check.json) · [候选选择源码](../../../psrl/workers/env_service/ledger.py#L424)。
 
 因此“迁移恢复成本”必须拆成三类：双方每次启动进程都要付出的共同准备，Command额外引入的设备归还与重新准入，以及只有合作式保存恢复协议才会产生的状态搬运。当前前两类可以测量，第三类不能假定系统已经支持。若两组都执行新Python进程，模型加载时间不能全部计为Command独有损失。
 
