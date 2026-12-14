@@ -1,5 +1,23 @@
 # 辅助脚本
 
+<a id="science-startup"></a>
+
+**Science 启动开关。** [配置定义](science_tool_profiles.py)同时供 [prepare_author_gpu_comparison.py](prepare_author_gpu_comparison.py) 和 [run_author_gpu_validation.py](run_author_gpu_validation.py) 使用。校准和对照传入相同的公共参数，避免误混不同容量或容器分配方式。
+
+| 参数 | 哪些组生效 | 作用 |
+|---|---|---|
+| `--tool-profile ready16` | 语言与混合任务的校准及对照 | 16 容器上限，全组预导入 BERT，外部工具按序找容量，完整组先就绪先用、按压力选卡。保留公开动态调度，关闭论文补充排序。见[结果和适用范围](../../milestones/05-调度研究_研究全景与证据详解.md#ready16) |
+| 默认 classic | 全部 | 8 个容器，每环境卡并发 1，不启动常驻的 Python 导入进程 |
+| `--tool-profile capacity16` | 全部 | 最多 16 个容器，独立环境卡按显存准入。静态池依次检查，作者外接工具轮转，Env 优先独立卡并比较压力 |
+| `--late-bind-containers` | 全部 | 等到创建名额可用再绑定新容器。若已有容器完成重置，优先复用。保持最多同时创建两个 |
+| `--env-binding default / late / first_ready` | 完整方案 | 选一个值。默认沿用公共规则，late 有启动名额再绑定，first_ready 由池启动，命令可以取先重置好的容器。见[实测](../../milestones/05-调度研究_研究全景与证据详解.md#first-ready) |
+| `--env-preload-bert` | 完整方案 | [父进程](science_import_parent.py)在 CUDA 隐藏时导入 BERT 定义，子进程独立构建模型 |
+| `--env-local-transformers` | 完整方案 | [节点临时副本](science_tf_local.py)依据安装清单复制，每组校验与清理，容器只读挂载 |
+
+ready16 校准和正式组都指定相同档位，已包含共同预导入和容器策略，单独指定 `--env-preload-bert` 或 `--late-bind-containers` 会被拒绝。账本模拟压力留在实验快照。节点本地依赖仍可单独启用。独立预导入要求 capacity16 和语言或混合任务，默认关闭，限可信 Science 工具。
+
+[共享反馈回放](replay_science_sharing.py)仅使用标准库，在本目录执行 `python replay_science_sharing.py ../results/ready16-20261214/pressure_steps.json`，比较不同等待阈值和折扣的模式切换数。[实验说明](../../milestones/05-调度研究_研究全景与证据详解.md#pressure-feedback)。
+
 - [render_borrow_use_window.py](render_borrow_use_window.py)将借卡使用时间线的可编辑 SVG 生成为 PNG。激活有 CairoSVG 和 Pillow 的项目环境，在仓库根目录运行 `python docs/env-worker-deep-dive/env-service-verification/scripts/render_borrow_use_window.py --font <中文字体文件路径>`。字体须含中文字符，显式加载可避免 SVG 渲染器选中同名字体的西文版本而出现方框字。脚本只生成图片，证据与方案解释见[借卡使用审计正文](../../milestones/05-调度研究_研究全景与证据详解.md#老方案十步复跑与有界并发校准)。
 
 [上级导航](../README.md) · [总导航](../../../README.md)

@@ -1,0 +1,44 @@
+{
+  "Mixenv": {
+    "offered_training": 0,
+    "tool_occupancy": 440.34,
+    "inference": 275.87,
+    "overlap": 148.86,
+    "requests": 513.0
+  },
+  "Mixgrace": {
+    "offered_training": 173.92,
+    "tool_occupancy": 89.15,
+    "inference": 293.31,
+    "overlap": 29.31,
+    "requests": 86.0
+  },
+  "Mixsplit": {
+    "offered_training": 0,
+    "tool_occupancy": 291.42,
+    "inference": 312.75,
+    "overlap": 126.21,
+    "requests": 326.0
+  },
+  "Langenv": {
+    "offered_training": 0,
+    "tool_occupancy": 512.24,
+    "inference": 277.41,
+    "overlap": 157.23,
+    "requests": 494.0
+  },
+  "Langgrace": {
+    "offered_training": 201.07,
+    "tool_occupancy": 111.19,
+    "inference": 266.83,
+    "overlap": 33.57,
+    "requests": 99.0
+  },
+  "Langsplit": {
+    "offered_training": 0,
+    "tool_occupancy": 388.64,
+    "inference": 326.26,
+    "overlap": 148.93,
+    "requests": 359.0
+  }
+}

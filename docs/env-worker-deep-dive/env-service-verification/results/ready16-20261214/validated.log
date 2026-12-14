@@ -1,0 +1,6 @@
+fairReadyLang10 ['episode_static', 'command_static', 'rlinf_author', 'dynarl_author', 'env_full']
+fairReadyLang2 ['episode_static', 'command_static', 'rlinf_author', 'dynarl_author', 'env_full']
+fairReadyLang2-calibration ['rlinf_author_profile']
+fairReadyMix10 ['episode_static', 'command_static', 'rlinf_author', 'dynarl_author', 'env_full']
+fairReadyMix2 ['episode_static', 'command_static', 'rlinf_author', 'dynarl_author', 'env_full']
+fairReadyMix2-calibration ['rlinf_author_profile']

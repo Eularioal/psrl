@@ -1,5 +1,7 @@
 # 站点图片
 
+[排队程度与收益](science-queue-feedback.png)、[首步和后九步](science-author-pool-audit.png)与[实际跨角色用卡](science-resident-wait-audit.png)使用[绘图脚本](../../env-worker-deep-dive/env-service-verification/results/ready16-20261214/plot.py)。在带 Pillow 和 DroidSansFallback 字体的项目环境中执行该脚本。
+
 - `science-common-results.png/.svg`：同一冻结底座四组全程时间，以第一步训练完成的共同回调分段。图源 `../../env-worker-deep-dive/env-service-verification/scripts/plot_science_common_results.py`，输入为 r5 的 `common-comparison.json`。
 
 - `science-common-backend.png/.svg`、`science-common-handoff.png/.svg`：共同训练底座、八卡分区和临时借卡的状态保存。图源 `../../env-worker-deep-dive/env-service-verification/scripts/plot_science_common_backend.py`。

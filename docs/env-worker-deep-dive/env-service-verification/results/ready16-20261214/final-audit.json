@@ -1,0 +1,316 @@
+{
+  "Mix2": {
+    "episode_static": {
+      "steps": 2,
+      "trajectories": 64,
+      "logical_model_requests": 192,
+      "gpu_commands": 128,
+      "model_tokens": 17866,
+      "score_mean": 0.16626489310007883,
+      "group_entry_to_cleanup_s": 402.3928117752075,
+      "actual_gpu_commands": {
+        "gpu-4": 62,
+        "gpu-5": 30,
+        "gpu-7": 16,
+        "gpu-6": 20
+      }
+    },
+    "command_static": {
+      "steps": 2,
+      "trajectories": 64,
+      "logical_model_requests": 192,
+      "gpu_commands": 128,
+      "model_tokens": 17688,
+      "score_mean": 0.17178996520504503,
+      "group_entry_to_cleanup_s": 374.30124950408936,
+      "actual_gpu_commands": {
+        "gpu-4": 67,
+        "gpu-5": 30,
+        "gpu-7": 16,
+        "gpu-6": 15
+      }
+    },
+    "rlinf_author": {
+      "steps": 2,
+      "trajectories": 64,
+      "logical_model_requests": 192,
+      "gpu_commands": 128,
+      "model_tokens": 17805,
+      "score_mean": 0.16665722587221068,
+      "group_entry_to_cleanup_s": 369.7145481109619,
+      "actual_gpu_commands": {
+        "gpu-4": 70,
+        "gpu-5": 28,
+        "gpu-6": 16,
+        "gpu-7": 14
+      }
+    },
+    "dynarl_author": {
+      "steps": 2,
+      "trajectories": 64,
+      "logical_model_requests": 192,
+      "gpu_commands": 128,
+      "model_tokens": 18122,
+      "score_mean": 0.16647008925996928,
+      "group_entry_to_cleanup_s": 377.49636483192444,
+      "actual_gpu_commands": {
+        "gpu-6": 16,
+        "gpu-5": 29,
+        "gpu-7": 17,
+        "gpu-4": 66
+      }
+    },
+    "env_full": {
+      "steps": 2,
+      "trajectories": 64,
+      "logical_model_requests": 192,
+      "gpu_commands": 128,
+      "model_tokens": 16947,
+      "score_mean": 0.16466215658655173,
+      "group_entry_to_cleanup_s": 283.4202663898468,
+      "actual_gpu_commands": {
+        "gpu-4": 39,
+        "gpu-6": 27,
+        "gpu-5": 32,
+        "gpu-7": 30
+      }
+    }
+  },
+  "Mix10": {
+    "episode_static": {
+      "steps": 10,
+      "trajectories": 320,
+      "logical_model_requests": 960,
+      "gpu_commands": 640,
+      "model_tokens": 90320,
+      "score_mean": 0.16854200192282426,
+      "group_entry_to_cleanup_s": 757.3569030761719,
+      "actual_gpu_commands": {
+        "gpu-6": 146,
+        "gpu-7": 142,
+        "gpu-4": 198,
+        "gpu-5": 154
+      }
+    },
+    "command_static": {
+      "steps": 10,
+      "trajectories": 320,
+      "logical_model_requests": 960,
+      "gpu_commands": 640,
+      "model_tokens": 88899,
+      "score_mean": 0.16771089493072908,
+      "group_entry_to_cleanup_s": 694.8188633918762,
+      "actual_gpu_commands": {
+        "gpu-4": 201,
+        "gpu-5": 163,
+        "gpu-6": 141,
+        "gpu-7": 135
+      }
+    },
+    "rlinf_author": {
+      "steps": 10,
+      "trajectories": 320,
+      "logical_model_requests": 960,
+      "gpu_commands": 640,
+      "model_tokens": 90390,
+      "score_mean": 0.16673660071576582,
+      "group_entry_to_cleanup_s": 667.4209370613098,
+      "actual_gpu_commands": {
+        "gpu-4": 204,
+        "gpu-6": 139,
+        "gpu-5": 157,
+        "gpu-7": 140
+      }
+    },
+    "dynarl_author": {
+      "steps": 10,
+      "trajectories": 320,
+      "logical_model_requests": 960,
+      "gpu_commands": 640,
+      "model_tokens": 89879,
+      "score_mean": 0.16892384327445048,
+      "group_entry_to_cleanup_s": 704.2397825717926,
+      "actual_gpu_commands": {
+        "gpu-7": 142,
+        "gpu-4": 197,
+        "gpu-6": 149,
+        "gpu-5": 152
+      }
+    },
+    "env_full": {
+      "steps": 10,
+      "trajectories": 320,
+      "logical_model_requests": 960,
+      "gpu_commands": 640,
+      "model_tokens": 91722,
+      "score_mean": 0.16828961504404846,
+      "group_entry_to_cleanup_s": 593.6869263648987,
+      "actual_gpu_commands": {
+        "gpu-2": 93,
+        "gpu-1": 95,
+        "gpu-5": 118,
+        "gpu-6": 112,
+        "gpu-4": 119,
+        "gpu-7": 103
+      }
+    }
+  },
+  "Lang2": {
+    "episode_static": {
+      "steps": 2,
+      "trajectories": 64,
+      "logical_model_requests": 192,
+      "gpu_commands": 128,
+      "model_tokens": 17138,
+      "score_mean": 0.2672963140469568,
+      "group_entry_to_cleanup_s": 402.72767639160156,
+      "actual_gpu_commands": {
+        "gpu-4": 62,
+        "gpu-6": 20,
+        "gpu-5": 32,
+        "gpu-7": 14
+      }
+    },
+    "command_static": {
+      "steps": 2,
+      "trajectories": 64,
+      "logical_model_requests": 192,
+      "gpu_commands": 128,
+      "model_tokens": 17666,
+      "score_mean": 0.26611391351470787,
+      "group_entry_to_cleanup_s": 385.07554268836975,
+      "actual_gpu_commands": {
+        "gpu-4": 65,
+        "gpu-5": 30,
+        "gpu-6": 18,
+        "gpu-7": 15
+      }
+    },
+    "rlinf_author": {
+      "steps": 2,
+      "trajectories": 64,
+      "logical_model_requests": 192,
+      "gpu_commands": 128,
+      "model_tokens": 17455,
+      "score_mean": 0.26554531424187633,
+      "group_entry_to_cleanup_s": 382.1056053638458,
+      "actual_gpu_commands": {
+        "gpu-6": 16,
+        "gpu-4": 70,
+        "gpu-5": 27,
+        "gpu-7": 15
+      }
+    },
+    "dynarl_author": {
+      "steps": 2,
+      "trajectories": 64,
+      "logical_model_requests": 192,
+      "gpu_commands": 128,
+      "model_tokens": 17937,
+      "score_mean": 0.26697811292060164,
+      "group_entry_to_cleanup_s": 409.1912920475006,
+      "actual_gpu_commands": {
+        "gpu-4": 66,
+        "gpu-5": 28,
+        "gpu-7": 15,
+        "gpu-6": 19
+      }
+    },
+    "env_full": {
+      "steps": 2,
+      "trajectories": 64,
+      "logical_model_requests": 192,
+      "gpu_commands": 128,
+      "model_tokens": 17725,
+      "score_mean": 0.26731891504024974,
+      "group_entry_to_cleanup_s": 293.30815720558167,
+      "actual_gpu_commands": {
+        "gpu-6": 28,
+        "gpu-5": 35,
+        "gpu-4": 34,
+        "gpu-7": 29,
+        "gpu-1": 1,
+        "gpu-2": 1
+      }
+    }
+  },
+  "Lang10": {
+    "episode_static": {
+      "steps": 10,
+      "trajectories": 320,
+      "logical_model_requests": 960,
+      "gpu_commands": 640,
+      "model_tokens": 90833,
+      "score_mean": 0.2677282350278783,
+      "group_entry_to_cleanup_s": 835.3257641792297,
+      "actual_gpu_commands": {
+        "gpu-7": 148,
+        "gpu-5": 154,
+        "gpu-6": 148,
+        "gpu-4": 190
+      }
+    },
+    "command_static": {
+      "steps": 10,
+      "trajectories": 320,
+      "logical_model_requests": 960,
+      "gpu_commands": 640,
+      "model_tokens": 85259,
+      "score_mean": 0.26732795543756693,
+      "group_entry_to_cleanup_s": 742.609377861023,
+      "actual_gpu_commands": {
+        "gpu-6": 147,
+        "gpu-7": 141,
+        "gpu-5": 158,
+        "gpu-4": 194
+      }
+    },
+    "rlinf_author": {
+      "steps": 10,
+      "trajectories": 320,
+      "logical_model_requests": 960,
+      "gpu_commands": 640,
+      "model_tokens": 89996,
+      "score_mean": 0.26643211464106303,
+      "group_entry_to_cleanup_s": 743.2705454826355,
+      "actual_gpu_commands": {
+        "gpu-6": 145,
+        "gpu-7": 141,
+        "gpu-4": 199,
+        "gpu-5": 155
+      }
+    },
+    "dynarl_author": {
+      "steps": 10,
+      "trajectories": 320,
+      "logical_model_requests": 960,
+      "gpu_commands": 640,
+      "model_tokens": 91867,
+      "score_mean": 0.2679918363262796,
+      "group_entry_to_cleanup_s": 762.7596395015717,
+      "actual_gpu_commands": {
+        "gpu-5": 156,
+        "gpu-4": 201,
+        "gpu-6": 144,
+        "gpu-7": 139
+      }
+    },
+    "env_full": {
+      "steps": 10,
+      "trajectories": 320,
+      "logical_model_requests": 960,
+      "gpu_commands": 640,
+      "model_tokens": 90957,
+      "score_mean": 0.2674917549214285,
+      "group_entry_to_cleanup_s": 637.1675708293915,
+      "actual_gpu_commands": {
+        "gpu-6": 98,
+        "gpu-5": 108,
+        "gpu-1": 104,
+        "gpu-4": 108,
+        "gpu-7": 114,
+        "gpu-2": 108
+      }
+    }
+  }
+}

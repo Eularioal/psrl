@@ -1,5 +1,7 @@
 # PSRL 文档总览
 
+[高压排队与共享决策](env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#pressure-feedback)以自研 Command 为消融参照，RLinf 和 DynaRL 为外部基线。[五方对照和历史慢例](env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#ready16)中，混合与语言十步 Env 比同池 Command 少用 2.33% 和 6.03%，混合两步多用 4.06%。Science 对照新增可选 `ready16`，所有组共用 BERT 预导入，完整组先用已就绪容器。
+
 - [完整 Env 与原生 RLinf 的共同底座](env-worker-deep-dive/milestones/05-调度研究_研究全景与证据详解.md#完整-env-接入共同底座接线补了什么)：Science 多轮协议、控制接口适配、GPU 分区与同后端四组比较。
 
 后台实验的有界轮询、成功组跳过与终止留证见[集群预检指南](psrl/psrl-run-guide/02-集群预检_依赖地址与GPU资源核验.md#1616-独立-ray-不等于物理-gpu-独占)和[辅助脚本入口](env-worker-deep-dive/env-service-verification/scripts/README.md)。

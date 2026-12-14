@@ -1,0 +1,370 @@
+{
+  "Mix2": {
+    "episode_static": {
+      "total": 454.2,
+      "entry": 134.01,
+      "first": 243.76,
+      "rest": 59.81,
+      "tail": 16.62,
+      "other": 0,
+      "pool": 16
+    },
+    "command_static": {
+      "total": 402.03,
+      "entry": 131.21,
+      "first": 211.39,
+      "rest": 44.11,
+      "tail": 15.33,
+      "other": 0,
+      "pool": 16
+    },
+    "rlinf_author": {
+      "total": 406.29,
+      "entry": 120.72,
+      "first": 223.93,
+      "rest": 48.09,
+      "tail": 13.55,
+      "other": 0,
+      "pool": 16
+    },
+    "dynarl_author": {
+      "total": 424.34,
+      "entry": 137.55,
+      "first": 225.91,
+      "rest": 46.27,
+      "tail": 14.61,
+      "other": 0,
+      "pool": 16
+    },
+    "env_full": {
+      "total": 425.18,
+      "entry": 136.38,
+      "first": 231.49,
+      "rest": 42.02,
+      "tail": 15.27,
+      "other": 27,
+      "pool": 16
+    },
+    "released": {
+      "total": 393.13,
+      "entry": 127.81,
+      "first": 208.25,
+      "rest": 42.86,
+      "tail": 14.21,
+      "other": 0,
+      "pool": 16
+    },
+    "delayed": {
+      "total": 306.25,
+      "entry": 138.14,
+      "first": 104.39,
+      "rest": 48.89,
+      "tail": 14.83,
+      "other": 0,
+      "pool": 10
+    },
+    "adaptive": {
+      "total": 318.89,
+      "entry": 131.52,
+      "first": 132.54,
+      "rest": 42.29,
+      "tail": 12.54,
+      "other": 0,
+      "pool": 7
+    },
+    "rlfit": {
+      "total": 386.74,
+      "entry": 121.58,
+      "first": 208.59,
+      "rest": 42.95,
+      "tail": 13.63,
+      "other": 0,
+      "pool": 16
+    },
+    "dyfit": {
+      "total": 380.51,
+      "entry": 127.3,
+      "first": 197.56,
+      "rest": 41.48,
+      "tail": 14.17,
+      "other": 0,
+      "pool": 16
+    }
+  },
+  "Mix10": {
+    "episode_static": {
+      "total": 850.48,
+      "entry": 132.08,
+      "first": 224.47,
+      "rest": 477.0,
+      "tail": 16.93,
+      "other": 0,
+      "pool": 16
+    },
+    "command_static": {
+      "total": 710.06,
+      "entry": 132.47,
+      "first": 204.81,
+      "rest": 356.22,
+      "tail": 16.57,
+      "other": 0,
+      "pool": 16
+    },
+    "rlinf_author": {
+      "total": 751.57,
+      "entry": 118.91,
+      "first": 214.52,
+      "rest": 403.14,
+      "tail": 14.99,
+      "other": 0,
+      "pool": 16
+    },
+    "dynarl_author": {
+      "total": 760.17,
+      "entry": 135.14,
+      "first": 212.63,
+      "rest": 397.55,
+      "tail": 14.84,
+      "other": 0,
+      "pool": 16
+    },
+    "env_full": {
+      "total": 753.33,
+      "entry": 138.55,
+      "first": 207.91,
+      "rest": 388.77,
+      "tail": 18.1,
+      "other": 246,
+      "pool": 16
+    },
+    "released": {
+      "total": 735.74,
+      "entry": 134.14,
+      "first": 209.85,
+      "rest": 377.31,
+      "tail": 14.44,
+      "other": 0,
+      "pool": 16
+    },
+    "delayed": {
+      "total": 621.23,
+      "entry": 131.26,
+      "first": 99.19,
+      "rest": 374.48,
+      "tail": 16.3,
+      "other": 190,
+      "pool": 16
+    },
+    "adaptive": {
+      "total": 678.75,
+      "entry": 123.84,
+      "first": 115.8,
+      "rest": 422.68,
+      "tail": 16.42,
+      "other": 35,
+      "pool": 10
+    },
+    "rlfit": {
+      "total": 730.0,
+      "entry": 117.23,
+      "first": 223.32,
+      "rest": 375.31,
+      "tail": 14.14,
+      "other": 0,
+      "pool": 16
+    },
+    "dyfit": {
+      "total": 743.94,
+      "entry": 144.51,
+      "first": 213.94,
+      "rest": 370.73,
+      "tail": 14.75,
+      "other": 0,
+      "pool": 16
+    }
+  },
+  "Lang2": {
+    "episode_static": {
+      "total": 474.28,
+      "entry": 139.09,
+      "first": 266.02,
+      "rest": 54.48,
+      "tail": 14.69,
+      "other": 0,
+      "pool": 16
+    },
+    "command_static": {
+      "total": 420.83,
+      "entry": 141.51,
+      "first": 219.4,
+      "rest": 46.42,
+      "tail": 13.5,
+      "other": 0,
+      "pool": 16
+    },
+    "rlinf_author": {
+      "total": 418.69,
+      "entry": 127.47,
+      "first": 223.55,
+      "rest": 55.28,
+      "tail": 12.4,
+      "other": 0,
+      "pool": 16
+    },
+    "dynarl_author": {
+      "total": 423.63,
+      "entry": 132.36,
+      "first": 226.5,
+      "rest": 50.94,
+      "tail": 13.82,
+      "other": 0,
+      "pool": 16
+    },
+    "env_full": {
+      "total": 436.0,
+      "entry": 145.33,
+      "first": 232.38,
+      "rest": 43.92,
+      "tail": 14.37,
+      "other": 30,
+      "pool": 16
+    },
+    "released": {
+      "total": 420.34,
+      "entry": 143.56,
+      "first": 211.4,
+      "rest": 52.06,
+      "tail": 13.32,
+      "other": 0,
+      "pool": 16
+    },
+    "delayed": {
+      "total": 326.57,
+      "entry": 138.36,
+      "first": 105.81,
+      "rest": 69.27,
+      "tail": 13.13,
+      "other": 2,
+      "pool": 12
+    },
+    "adaptive": {
+      "total": 321.24,
+      "entry": 142.98,
+      "first": 116.62,
+      "rest": 49.35,
+      "tail": 12.28,
+      "other": 0,
+      "pool": 8
+    },
+    "rlfit": {
+      "total": 395.29,
+      "entry": 126.1,
+      "first": 208.7,
+      "rest": 47.89,
+      "tail": 12.6,
+      "other": 0,
+      "pool": 16
+    },
+    "dyfit": {
+      "total": 398.18,
+      "entry": 137.01,
+      "first": 202.14,
+      "rest": 44.49,
+      "tail": 14.54,
+      "other": 0,
+      "pool": 16
+    }
+  },
+  "Lang10": {
+    "episode_static": {
+      "total": 905.26,
+      "entry": 135.76,
+      "first": 218.85,
+      "rest": 535.48,
+      "tail": 15.17,
+      "other": 0,
+      "pool": 16
+    },
+    "command_static": {
+      "total": 811.04,
+      "entry": 132.6,
+      "first": 243.57,
+      "rest": 418.82,
+      "tail": 16.05,
+      "other": 0,
+      "pool": 16
+    },
+    "rlinf_author": {
+      "total": 834.04,
+      "entry": 124.09,
+      "first": 213.39,
+      "rest": 483.07,
+      "tail": 13.48,
+      "other": 0,
+      "pool": 16
+    },
+    "dynarl_author": {
+      "total": 831.1,
+      "entry": 138.29,
+      "first": 226.08,
+      "rest": 452.84,
+      "tail": 13.88,
+      "other": 0,
+      "pool": 16
+    },
+    "env_full": {
+      "total": 830.4,
+      "entry": 137.79,
+      "first": 271.66,
+      "rest": 404.71,
+      "tail": 16.24,
+      "other": 257,
+      "pool": 16
+    },
+    "released": {
+      "total": 809.54,
+      "entry": 135.57,
+      "first": 216.98,
+      "rest": 442.99,
+      "tail": 14.01,
+      "other": 0,
+      "pool": 16
+    },
+    "delayed": {
+      "total": 689.29,
+      "entry": 137.43,
+      "first": 105.32,
+      "rest": 430.44,
+      "tail": 16.1,
+      "other": 214,
+      "pool": 16
+    },
+    "adaptive": {
+      "total": 731.82,
+      "entry": 141.71,
+      "first": 114.95,
+      "rest": 460.58,
+      "tail": 14.59,
+      "other": 94,
+      "pool": 10
+    },
+    "rlfit": {
+      "total": 793.99,
+      "entry": 120.45,
+      "first": 228.19,
+      "rest": 430.62,
+      "tail": 14.73,
+      "other": 0,
+      "pool": 16
+    },
+    "dyfit": {
+      "total": 813.42,
+      "entry": 133.6,
+      "first": 237.19,
+      "rest": 427.64,
+      "tail": 15.0,
+      "other": 0,
+      "pool": 16
+    }
+  }
+}

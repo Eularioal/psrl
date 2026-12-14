@@ -1,0 +1,334 @@
+{
+  "Mix2": {
+    "episode_static": {
+      "total": 402.39,
+      "entry": 142.11,
+      "first": 195.98,
+      "rest": 48.91,
+      "tail": 15.39,
+      "other": 0,
+      "pool": 16
+    },
+    "same_episode_static": {
+      "total": 299.6,
+      "entry": 133.95,
+      "first": 97.06,
+      "rest": 50.64,
+      "tail": 17.94,
+      "other": 0,
+      "pool": 10
+    },
+    "command_static": {
+      "total": 374.3,
+      "entry": 129.27,
+      "first": 187.56,
+      "rest": 41.45,
+      "tail": 16.02,
+      "other": 0,
+      "pool": 16
+    },
+    "same_command_static": {
+      "total": 272.36,
+      "entry": 129.47,
+      "first": 83.01,
+      "rest": 42.8,
+      "tail": 17.06,
+      "other": 0,
+      "pool": 8
+    },
+    "rlinf_author": {
+      "total": 369.71,
+      "entry": 117.2,
+      "first": 198.55,
+      "rest": 40.05,
+      "tail": 13.92,
+      "other": 0,
+      "pool": 16
+    },
+    "dynarl_author": {
+      "total": 377.5,
+      "entry": 127.13,
+      "first": 196.13,
+      "rest": 39.34,
+      "tail": 14.9,
+      "other": 0,
+      "pool": 16
+    },
+    "env_full": {
+      "total": 283.42,
+      "entry": 139.45,
+      "first": 83.82,
+      "rest": 46.34,
+      "tail": 13.81,
+      "other": 0,
+      "pool": 8
+    },
+    "grace": {
+      "total": 285.67,
+      "entry": 129.03,
+      "first": 94.3,
+      "rest": 49.79,
+      "tail": 12.55,
+      "other": 0,
+      "pool": 8
+    },
+    "split": {
+      "total": 279.51,
+      "entry": 134.73,
+      "first": 86.78,
+      "rest": 43.03,
+      "tail": 14.97,
+      "other": 0,
+      "pool": 8
+    }
+  },
+  "Mix10": {
+    "episode_static": {
+      "total": 757.36,
+      "entry": 128.88,
+      "first": 186.72,
+      "rest": 424.49,
+      "tail": 17.27,
+      "other": 0,
+      "pool": 16
+    },
+    "same_episode_static": {
+      "total": 708.44,
+      "entry": 138.79,
+      "first": 100.01,
+      "rest": 455.17,
+      "tail": 14.46,
+      "other": 0,
+      "pool": 16
+    },
+    "command_static": {
+      "total": 694.82,
+      "entry": 137.54,
+      "first": 185.94,
+      "rest": 355.27,
+      "tail": 16.07,
+      "other": 0,
+      "pool": 16
+    },
+    "same_command_static": {
+      "total": 607.84,
+      "entry": 130.83,
+      "first": 91.2,
+      "rest": 370.4,
+      "tail": 15.41,
+      "other": 0,
+      "pool": 16
+    },
+    "rlinf_author": {
+      "total": 667.42,
+      "entry": 114.52,
+      "first": 193.81,
+      "rest": 345.34,
+      "tail": 13.75,
+      "other": 0,
+      "pool": 16
+    },
+    "dynarl_author": {
+      "total": 704.24,
+      "entry": 140.23,
+      "first": 197.27,
+      "rest": 351.66,
+      "tail": 15.08,
+      "other": 0,
+      "pool": 16
+    },
+    "env_full": {
+      "total": 593.69,
+      "entry": 134.03,
+      "first": 82.16,
+      "rest": 361.41,
+      "tail": 16.08,
+      "other": 188,
+      "pool": 16
+    },
+    "grace": {
+      "total": 580.54,
+      "entry": 128.4,
+      "first": 81.58,
+      "rest": 355.67,
+      "tail": 14.89,
+      "other": 166,
+      "pool": 16
+    },
+    "split": {
+      "total": 589.52,
+      "entry": 133.39,
+      "first": 84.37,
+      "rest": 356.18,
+      "tail": 15.58,
+      "other": 95,
+      "pool": 16
+    }
+  },
+  "Lang2": {
+    "episode_static": {
+      "total": 402.73,
+      "entry": 138.85,
+      "first": 197.15,
+      "rest": 52.16,
+      "tail": 14.58,
+      "other": 0,
+      "pool": 16
+    },
+    "same_episode_static": {
+      "total": 323.61,
+      "entry": 143.61,
+      "first": 107.03,
+      "rest": 58.87,
+      "tail": 14.09,
+      "other": 0,
+      "pool": 10
+    },
+    "command_static": {
+      "total": 385.08,
+      "entry": 135.64,
+      "first": 190.36,
+      "rest": 45.66,
+      "tail": 13.42,
+      "other": 0,
+      "pool": 16
+    },
+    "same_command_static": {
+      "total": 315.02,
+      "entry": 138.62,
+      "first": 102.32,
+      "rest": 56.1,
+      "tail": 17.99,
+      "other": 0,
+      "pool": 10
+    },
+    "rlinf_author": {
+      "total": 382.11,
+      "entry": 124.24,
+      "first": 198.24,
+      "rest": 46.9,
+      "tail": 12.73,
+      "other": 0,
+      "pool": 16
+    },
+    "dynarl_author": {
+      "total": 409.19,
+      "entry": 151.58,
+      "first": 197.97,
+      "rest": 46.15,
+      "tail": 13.5,
+      "other": 0,
+      "pool": 16
+    },
+    "env_full": {
+      "total": 293.31,
+      "entry": 135.85,
+      "first": 89.81,
+      "rest": 48.9,
+      "tail": 18.75,
+      "other": 2,
+      "pool": 10
+    },
+    "grace": {
+      "total": 289.89,
+      "entry": 125.79,
+      "first": 92.84,
+      "rest": 49.02,
+      "tail": 22.23,
+      "other": 2,
+      "pool": 10
+    },
+    "split": {
+      "total": 297.17,
+      "entry": 133.04,
+      "first": 92.03,
+      "rest": 51.55,
+      "tail": 20.54,
+      "other": 2,
+      "pool": 10
+    }
+  },
+  "Lang10": {
+    "episode_static": {
+      "total": 835.33,
+      "entry": 137.3,
+      "first": 193.81,
+      "rest": 488.39,
+      "tail": 15.83,
+      "other": 0,
+      "pool": 16
+    },
+    "same_episode_static": {
+      "total": 771.74,
+      "entry": 140.81,
+      "first": 108.9,
+      "rest": 505.38,
+      "tail": 16.65,
+      "other": 0,
+      "pool": 16
+    },
+    "command_static": {
+      "total": 742.61,
+      "entry": 136.73,
+      "first": 195.73,
+      "rest": 395.37,
+      "tail": 14.78,
+      "other": 0,
+      "pool": 16
+    },
+    "same_command_static": {
+      "total": 678.07,
+      "entry": 139.25,
+      "first": 92.63,
+      "rest": 430.69,
+      "tail": 15.49,
+      "other": 0,
+      "pool": 16
+    },
+    "rlinf_author": {
+      "total": 743.27,
+      "entry": 126.58,
+      "first": 201.58,
+      "rest": 401.23,
+      "tail": 13.88,
+      "other": 0,
+      "pool": 16
+    },
+    "dynarl_author": {
+      "total": 762.76,
+      "entry": 146.95,
+      "first": 205.23,
+      "rest": 396.69,
+      "tail": 13.89,
+      "other": 0,
+      "pool": 16
+    },
+    "env_full": {
+      "total": 637.17,
+      "entry": 132.34,
+      "first": 94.0,
+      "rest": 396.11,
+      "tail": 14.72,
+      "other": 212,
+      "pool": 16
+    },
+    "grace": {
+      "total": 631.77,
+      "entry": 136.22,
+      "first": 92.5,
+      "rest": 386.25,
+      "tail": 16.8,
+      "other": 192,
+      "pool": 16
+    },
+    "split": {
+      "total": 647.89,
+      "entry": 141.85,
+      "first": 91.78,
+      "rest": 399.31,
+      "tail": 14.96,
+      "other": 117,
+      "pool": 16
+    }
+  }
+}
