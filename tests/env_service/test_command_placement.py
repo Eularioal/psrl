@@ -91,6 +91,46 @@ def setup():
 
 
 @pytest.mark.asyncio
+async def test_initial_environment_role_beats_lower_numbered_borrow_then_allows_spill():
+    _, scheduler, _, (a, b, _), _ = setup()
+    scheduler.environment_units = frozenset({"u1"})
+    scheduler.partition_states.update(u0="borrowed", u1="borrowed")
+    assert (await scheduler.acquire(a.lease_id, "a", "r1"))["unit_id"] == "u1"
+    assert (await scheduler.acquire(b.lease_id, "b", "r2"))["unit_id"] == "u0"
+
+
+@pytest.mark.asyncio
+async def test_only_failed_capacity_check_signals_demand():
+    ledger, scheduler, node, (a, b, _), _ = setup()
+    scheduler.environment_units = frozenset({"u0", "u1"})
+    ledger._blocked_units.add("u1")
+    node.external[0] = 80
+    assert (await scheduler.acquire(a.lease_id, "a", "r1"))["status"] == "wait"
+    assert not scheduler.requests["r1"].capacity_wait
+    ledger._blocked_units.remove("u1")
+    node.external[1] = 80
+    assert (await scheduler.acquire(a.lease_id, "a", "r1"))["status"] == "wait"
+    assert (await scheduler.acquire(b.lease_id, "b", "r2"))["status"] == "wait"
+    assert scheduler.partition_snapshot(True)["u0"]["capacity_wait"] == 1
+    node.external[1] = 0
+    assert (await scheduler.acquire(a.lease_id, "a", "r1"))["unit_id"] == "u1"
+    assert scheduler.partition_snapshot(True)["u0"]["capacity_wait"] == 0
+
+
+@pytest.mark.asyncio
+async def test_rotation_preserves_one_target_over_retries():
+    _, scheduler, node, (a, b, _), _ = setup()
+    scheduler.placement_policy = "fixed_rotation"
+    node.external[0] = 90
+    for _ in range(2):
+        assert (await scheduler.acquire(a.lease_id, "a", "r1"))["status"] == "wait"
+        assert scheduler.requests["r1"].fixed_target == "u0"
+    node.external[0] = 0
+    assert (await scheduler.acquire(a.lease_id, "a", "r1"))["unit_id"] == "u0"
+    assert (await scheduler.acquire(b.lease_id, "b", "r2"))["unit_id"] == "u1"
+
+
+@pytest.mark.asyncio
 async def test_next_command_moves_without_changing_host_charges_or_workspace_binding():
     ledger, scheduler, node, (a, b, _), _ = setup()
     before = [(s.cpu_used, s.memory_used_mb, s.leases_active) for s in ledger.snapshot()]

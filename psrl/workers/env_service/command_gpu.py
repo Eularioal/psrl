@@ -24,6 +24,8 @@ class CommandRequest:
     shared_mode: str | None = None
     baseline: dict | None = None
     gpu_uuids: tuple[str, ...] = ()
+    fixed_target: str | None = None
+    capacity_wait: bool = False
 
 
 class GpuCommandScheduler:
@@ -44,6 +46,8 @@ class GpuCommandScheduler:
         self.resident_enabled = True
         self.shared_margin_mb = 1024
         self.placement_policy = "least_pressure"
+        self.environment_units = frozenset()
+        self.rotation = defaultdict(int)
         self.partition_states = {}
         self.borrowed_command_cap = 0
         self.partition_returns = defaultdict(int)
@@ -70,6 +74,7 @@ class GpuCommandScheduler:
             lock = self._lock(unit_id)
             peers = [r for r in self.requests.values() if self._lock(r.unit_id) is lock]
             result[unit_id] = {
+                "capacity_wait": sum(r.state == "waiting" and r.capacity_wait for r in peers),
                 "state": self.partition_states.get(unit_id, "resident"),
                 "waiting": sum(r.state == "waiting" for r in peers),
                 "shared_active": sum(r.shared_owner is not None and r.state in ("active", "returning") for r in peers),
@@ -143,9 +148,22 @@ class GpuCommandScheduler:
             head = next(k for k, r in self.requests.items() if r.state == "waiting" and self._lock(r.unit_id) is lock)
             if head != request_id:
                 return {"status": "wait"}
+            request.capacity_wait = False
+            if self.placement_policy == "fixed_rotation":
+                # Bare Science adapter. Once assigned, the request waits for exactly this device.
+                devices = sorted(u.unit_id for u in candidates if u.shared_rollout_replica_rank is None)
+                if not devices:
+                    raise RuntimeError("Fixed tool placement requires a dedicated device.")
+                if request.fixed_target is None:
+                    request.fixed_target = devices[self.rotation[lock] % len(devices)]
+                    self.rotation[lock] += 1
+                candidates = tuple(u for u in candidates if u.unit_id == request.fixed_target)
+            primary = self.environment_units
+            refused = set()
             candidates = sorted(
                 candidates,
                 key=lambda u: (
+                    u.unit_id not in primary,
                     (
                         0
                         if u.shared_rollout_replica_rank is None
@@ -163,9 +181,13 @@ class GpuCommandScheduler:
                 ),
             )
             for unit in candidates:
+                if primary and unit.unit_id not in primary and refused != primary:
+                    break
                 if unit.unit_id in self.ledger._blocked_units:
                     continue
                 role = self.partition_states.get(unit.unit_id, "resident")
+                if unit.unit_id in primary and unit.shared_rollout_replica_rank is not None and role != "borrowed":
+                    continue
                 if role not in ("resident", "draining_shared", "borrowed"):
                     continue
                 if unit.shared_rollout_replica_rank is not None and not self.resident_enabled and role != "borrowed":
@@ -176,8 +198,10 @@ class GpuCommandScheduler:
                 )
                 cap = self.borrowed_command_cap if role == "borrowed" else unit.max_gpu_commands
                 if cap and active >= cap:
+                    refused.add(unit.unit_id)
                     continue
                 if self.ledger._declared_gpu_mb(unit) + lease.demand.gpu_memory_mb > unit.gpu_memory_mb:
+                    refused.add(unit.unit_id)
                     continue
                 request.unit_id = unit.unit_id
                 try:
@@ -191,11 +215,13 @@ class GpuCommandScheduler:
                     result = await self._grant(lease, request, request_id, unit, lease_id, container_id)
                     if result["status"] == "granted":
                         return result
+                    refused.add(unit.unit_id)
                     await self._release_model(request)
                 except BaseException:
                     request.state = "quarantined"
                     self.ledger.block_gpu_cleanup(lease_id, unit.unit_id)
                     raise
+            request.capacity_wait = bool(primary) and primary.issubset(refused)
             return {"status": "wait"}
 
     async def _grant(self, lease, request, request_id, unit, lease_id, container_id):
@@ -211,7 +237,11 @@ class GpuCommandScheduler:
         readings = memory["devices"]
         request.baseline = readings
         self.ledger.report_measurement(lease.node_ip, {i: r["used_mb"] for i, r in readings.items()})
-        used = self.ledger._effective_gpu_mb(unit, self.ledger._clock(), memory["owned_mb"])
+        if self.placement_policy == "fixed_rotation":
+            # Plain conservative bound for the external tool: no attribution credits or ranking.
+            used = sum(readings[i]["used_mb"] for i in unit.gpu_indices) + self.ledger._declared_gpu_mb(unit)
+        else:
+            used = self.ledger._effective_gpu_mb(unit, self.ledger._clock(), memory["owned_mb"])
         headroom = max(0, unit.model_headroom_mb - self.shared_margin_mb) if request.shared_mode == "sleeping" else 0
         used -= headroom * len(unit.gpu_indices)
         request.admission_memory = {

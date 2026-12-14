@@ -14,6 +14,7 @@ class Node:
     """Model independently acknowledged GPU permission changes."""
 
     def __init__(self):
+        self.used_per_lease = 50
         self.active = set()
         self.busy = False
         self.gate = None
@@ -23,12 +24,12 @@ class Node:
 
     async def gpu_lending_snapshot(self, indices):
         self.snapshots += 1
-        return {0: {"used_mb": len(self.active) * 50, "total_mb": 95, "uuid": "gpu", "pids": []}}
+        return {0: {"used_mb": len(self.active) * self.used_per_lease, "total_mb": 95, "uuid": "gpu", "pids": []}}
 
     async def gpu_command_memory_snapshot(self, indices, commands):
         return {
             "devices": await self.gpu_lending_snapshot(indices),
-            "owned_mb": {lease_id: 50 for lease_id, _, _ in commands if lease_id in self.active},
+            "owned_mb": {lease_id: self.used_per_lease for lease_id, _, _ in commands if lease_id in self.active},
             "attribution_errors": {},
         }
 
@@ -58,11 +59,11 @@ class Remote:
         return SimpleNamespace(remote=getattr(self.node, name))
 
 
-def setup():
+def setup(demand_mb=51, count_cap=0):
     clock = [0.0]
-    unit = EnvUnit("u", "node", 8, 32, (0,), 4, 80, gpu_reservation="command")
+    unit = EnvUnit("u", "node", 8, 32, (0,), 4, 80, gpu_reservation="command", max_gpu_commands=count_cap)
     ledger = EnvUnitLedger([unit], NodeRules.build(policy="any"), clock=lambda: clock[0], lease_ttl_s=10)
-    demand = EnvDemand(2, 8, True, 51)
+    demand = EnvDemand(2, 8, True, demand_mb)
     leases = [ledger.try_admit(str(i), demand, "node").lease for i in range(3)]
     node = Node()
 
@@ -70,6 +71,17 @@ def setup():
         return Remote(node)
 
     return ledger, GpuCommandScheduler(ledger, get_node), node, leases, clock
+
+
+@pytest.mark.parametrize("cap, expected", [(1, "wait"), (0, "granted")])
+def test_unit_c_count_limit_and_memory_are_independent(cap, expected):
+    async def run():
+        ledger, scheduler, node, leases, _ = setup(30, cap)
+        node.used_per_lease = 30
+        results = [await scheduler.acquire(lease.lease_id, str(i), f"r{i}") for i, lease in enumerate(leases)]
+        assert [r["status"] for r in results] == ["granted", expected, "wait"]
+        assert ledger.snapshot()[0].declared_gpu_memory_mb == (30 if cap else 60)
+    asyncio.run(run())
 
 
 def test_cpu_work_survives_gpu_return_and_fifo_reacquisition():

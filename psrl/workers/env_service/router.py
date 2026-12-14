@@ -68,7 +68,10 @@ class EnvRouterCore:
         self._prepared_gpu_bindings = None
         self._gpu_commands = GpuCommandScheduler(self._ledger, self._gpu_command_node)
         self._gpu_commands.placement_policy = config.get("command_placement_policy", "least_pressure")
-        if self._gpu_commands.placement_policy not in ("least_pressure", "first_fit"):
+        self._gpu_commands.environment_units = frozenset(config.get("environment_units", ()))
+        if not self._gpu_commands.environment_units.issubset(self._ledger._units):
+            raise ValueError("Unknown dedicated environment unit.")
+        if self._gpu_commands.placement_policy not in ("least_pressure", "first_fit", "fixed_rotation"):
             raise ValueError("Unknown GPU command placement policy.")
         sharing = dict(config.get("gpu_sharing") or {})
         self._sharing_margin_mb = int(sharing.get("safety_margin_mb", 1024))
@@ -231,8 +234,8 @@ class EnvRouterCore:
 
     def configure_partition_commands(self, borrowed_command_cap):
         """Enable sleeping capacity only after the coordinator validates the topology."""
-        if borrowed_command_cap <= 0:
-            raise ValueError("Borrowed command capacity must be positive.")
+        if type(borrowed_command_cap) is not int or borrowed_command_cap < 0:
+            raise ValueError("Use a positive command cap or zero for capacity-based admission.")
         self._gpu_commands.borrowed_command_cap = borrowed_command_cap
         self._gpu_commands.reuse_sleeping = True
 

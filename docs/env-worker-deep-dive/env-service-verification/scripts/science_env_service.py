@@ -275,7 +275,7 @@ def router_config(settings):
         units.append(unit)
     return {"router_name": settings["router_name"], "node_policy": "any",
                                "slot_ttl_s": 1200, "gpu_identity_backend": "ebpf", "units": units,
-                               "command_placement_policy": "first_fit",
+                               "command_placement_policy": settings.get("command_placement_policy", "first_fit"),
                                "gpu_sharing": {"max_command_s": 285, "safety_margin_mb": 1024}}
 
 

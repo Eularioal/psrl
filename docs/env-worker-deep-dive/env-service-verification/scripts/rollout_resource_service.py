@@ -28,6 +28,8 @@ class ResourceEnvService(common.CommonEnvService):
         self.resource_name = settings["resource_policy"]
         self.resource_policy = None
         if self.resource_name in ("rlinf_fixed_workflow", "dynarl_rollout"):
+            if settings["slots_per_gpu"] <= 0:
+                raise ValueError("The reconstructed slot models require a positive slot count.")
             self.resource_policy = RolloutResourcePolicy(
                 self.resource_name, settings["resource_profile"], groups=settings["groups"], topology=self.topology
             )
@@ -316,9 +318,7 @@ class ResourceEnvService(common.CommonEnvService):
                         )
                     else:
                         pressure = await self.router.partition_snapshot.remote()
-                        demand = self.queued_tools > 0 and any(
-                            row["waiting"] or row["shared_active"] for row in pressure.values()
-                        )
+                        demand = self.queued_tools > 0 and any(row["capacity_wait"] for row in pressure.values())
                         target = dict(allocation)
                         if demand and self.training.offered and not self.training.borrowed:
                             target.update(training=0, tool=target["tool"] + 1)
@@ -331,13 +331,14 @@ class ResourceEnvService(common.CommonEnvService):
                                 self.backlog,
                                 demand,
                             )
-                            if action:
+                            if action and (action != "borrow" or demand):
                                 delta = -1 if action == "borrow" else 1
                                 target["rollout"] += delta
                                 target["tool"] -= delta
                             if target not in self.topology.allocations(self.training.offered):
                                 target = dict(allocation)
-                        decision = dict(allocation=target, reason="env_policy")
+                        decision = dict(allocation=target, reason="env_policy", capacity_wait=demand,
+                                        active={k: v["active"] for k, v in pressure.items()})
                     self.events.append(
                         dict(
                             at=time.time(),
@@ -577,12 +578,14 @@ def router_config(settings):
         memory_mb=1,
         shared_rollout_replica_rank=len(settings["generation_devices"]),
         model_headroom_mb=8192,
-        max_gpu_commands=1,
+        max_gpu_commands=settings["slots_per_gpu"],
         gpu_reservation="command",
         command_gpu_pool=settings["tag"],
     )
     config["units"].append(training)
     config["gpu_sharing"]["resident_enabled"] = settings["resource_policy"] == "env_full"
+    if settings["resource_policy"] == "env_full":
+        config["environment_units"] = [f"gpu-{i}" for i in settings["gpus"]]
     return config
 
 
