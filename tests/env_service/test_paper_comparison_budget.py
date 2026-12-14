@@ -27,5 +27,13 @@ def test_unlimited_cpu_or_memory_cannot_pass_budget_audit():
 
 
 def test_ninth_live_container_violates_fixed_host_budget():
-    with pytest.raises(ValueError, match="eight-slot"):
+    with pytest.raises(ValueError, match="capacity 8"):
         audit_limits([container(index, NanoCpus=2_000_000_000) for index in range(9)])
+
+
+def test_capacity_profile_keeps_a_hard_host_limit():
+    rows = [container(index, NanoCpus=2_000_000_000) for index in range(17)]
+    assert len(audit_limits(rows[:16], 16)) == 16
+    for invalid in (16, None, 0, -1, "16", True, 16.0):
+        with pytest.raises(ValueError, match="capacity"):
+            audit_limits(rows if invalid == 16 and type(invalid) is int else [], invalid)

@@ -9,6 +9,7 @@ import subprocess
 from pathlib import Path
 
 import yaml
+from science_tool_profiles import PROFILES, add_tool_arguments
 from author_common_backend import install, validate_conditions
 from author_gpu_policy import apply_static, verify_sources
 from experiment_source import manifest
@@ -24,16 +25,38 @@ def main(args):
     args.steps = getattr(args, "steps", 2) if args.stage == "comparison" else 1
     if args.stage == "comparison" and args.steps not in (2, 10):
         raise ValueError("Formal comparisons require two or ten policy steps.")
+    max_arm_s = getattr(args, "max_arm_s", None)
+    if max_arm_s is None:
+        max_arm_s = 3600 if args.steps == 10 else 1500
+    if max_arm_s <= 150:
+        raise ValueError("The arm budget must cover the 150-second cleanup reserve.")
     max_new_tokens = getattr(args, "max_new_tokens", 96)
     seq_length = getattr(args, "seq_length", 1024)
     if not 1 <= max_new_tokens < seq_length:
         raise ValueError("The generation budget must fit within the sequence length.")
     args.todo_study = False
+    profile_name = getattr(args, "tool_profile", "classic")
+    profile = PROFILES[profile_name]
+    late_bind = getattr(args, "late_bind_containers", False)
+    env_binding = profile.resolve_binding(getattr(args, "env_binding", "default"))
+    bert = getattr(args, "env_preload_bert", False)
+    local_tf = getattr(args, "env_local_transformers", False)
+    if profile.shared_bert and (bert or late_bind):
+        raise ValueError("The ready16 profile already sets shared BERT import and Env-only first-ready binding.")
+    if (bert or local_tf or profile.shared_bert) and (not profile.cpu_import_parent or args.workload == "vision"):
+        raise ValueError("Transformer options require a CPU import parent with a language or mixed workload.")
+    scripts = (
+        "science_tf_local.py", "science_import_parent.py", "science_tool_profiles.py",
+        "author_gpu_policy.py", "author_cost_probe.py", "science_native_generation.py",
+        "native_owned_cleanup.py", "check_science_token_contract.py",
+    )
+    missing = [name for name in scripts if not (SCRIPTS / name).is_file()]
+    if missing:
+        raise FileNotFoundError(f"Incomplete Science snapshot before dataset preparation: {missing}")
     prepare_common(args)
     root = args.output.resolve()
     source = root / "source"
-    for name in ("author_gpu_policy.py", "author_cost_probe.py", "science_native_generation.py",
-                 "native_owned_cleanup.py", "check_science_token_contract.py"):
+    for name in scripts:
         shutil.copy2(SCRIPTS / name, source / name)
     install(source)
     author_files = verify_sources(source / "rlinf-author", root / "author.tar")
@@ -90,17 +113,17 @@ def main(args):
         config["rollout"]["vllm"]["enable_prefix_caching"] = True
         config["science"].update(socket=socket, output=str(arm), env_backend=resource,
                                  resource_backend=resource,
-                                 formal_tools=True, author_profile=args.stage == "calibration")
+                                 formal_tools=True, paper_priority=False, author_profile=args.stage == "calibration")
         if resource:
             config["cluster"].update(auto_scheduler=False, use_pre_process_policy=False)
             config["cluster"]["component_placement"]["rollout"] = "1-2,4-7"
-            config["science"].update(node_ip=args.node, paper_priority=False)
+            config["science"].update(node_ip=args.node)
         elif name == "rlinf_author_profile":
             apply_static(config, {"mode": "collocated", "devices": 4,
                                   "placements": {"actor": list(range(4)), "rollout": list(range(4))}})
         elif name == "rlinf_author":
             apply_static(config, plan["plan"])
-        elif args.wait_before_last_iter:
+        elif args.wait_before_last_iter or profile_name == "ready16":
             config["cluster"]["use_wait_before_last_iter_policy"] = True
         config["cluster"]["component_placement"]["reward"] = "0-3"
         if args.stage == "calibration":
@@ -113,7 +136,7 @@ def main(args):
             config["data"]["train_data_paths"] = [str(tasks)]
         (arm / "config.yaml").write_text(yaml.safe_dump(config, sort_keys=False))
         settings = dict(template_tools, output=str(arm), socket=socket, tag=tag, router_name=tag,
-                        pool_slots=8, slots_per_gpu=1, elastic=False, warm_size=0, cpu_prepare=False,
+                        elastic=False, warm_size=0, cpu_prepare=False,
                         reservation="command", migration={"enabled": False})
         settings.update(resource_backend=resource, elastic=name == "env_full", portable_tools=True,
                         pooled_episode=name == "episode_static",
@@ -121,35 +144,39 @@ def main(args):
                         resource_policy=name, groups=config["data"]["rollout_batch_size"],
                         policy_steps=args.steps, generation_devices=[1, 2, 4, 5, 6, 7],
                         integration_probe=False)
+        settings.update(profile.settings(name, bert=bert, local_tf=local_tf, env_binding=env_binding), late_bind=late_bind)
         write(arm / "tools.json", settings)
-    write(root / "fairness-config-audit.json", validate_conditions(root, arms))
+    write(root / "fairness-config-audit.json", validate_conditions(
+        root, arms, profile_name=profile_name, bert=bert, local_tf=local_tf, env_binding=env_binding
+    ))
     protocol = json.loads((root / "protocol.json").read_text())
-    max_arm_s = 3600 if args.steps == 10 else 1500
     protocol.update(dataset_selections=selections, stage="author_" + args.stage, arms=arms,
                     author_policy_files=author_files,
                     source_manifest=manifest(source), max_arm_s=max_arm_s,
                     max_queue_s=max_arm_s * len(arms) + 180,
                     scope="Released author scheduling on identical Megatron/vLLM and formal Science tools. "
-                          "Four fixed tool GPUs, one command per GPU, eight reusable containers. "
+                          f"Four initial tool GPUs and {profile.pool_slots} reusable containers. "
                           "RLinf executes its searched temporal or spatial placement. DynaRL retains native "
                           "preprocessing, workload migration, actor resizing, inference completion release "
                           "and the configured final-iteration policy. No local equal-card rule.")
     protocol["comparison_conditions"] = {
         "common": {"model": "DeepSeek-R1-Distill-Qwen-1.5B", "precision": "float16",
-                   "benchmarks": template_tools["benchmarks"], "container_pool": 8, "commands_per_gpu": 1,
+                   "benchmarks": template_tools["benchmarks"], "container_pool": profile.pool_slots,
+                   "shared_bert": profile.shared_bert, "commands_per_gpu": profile.slots_per_gpu or None, "tool_profile": profile_name,
                    "model_gpus": [0, 1, 2, 3], "environment_gpus": [4, 5, 6, 7], "mps": False,
                    "tool_epochs": protocol["tool_epochs"], "max_new_tokens": max_new_tokens,
                    "seq_length": seq_length},
         "policy_sources": {name: ("Env policy or static control" if name in
             ("episode_static", "command_static", "env_full") else "Author source, unmodified scheduling modules")
                            for name in arms},
-        "tool_adapter": "All groups use eight reusable containers, identical CPU/RAM/GPU command caps "
+        "env_only_options": {"preload_bert": bert, "local_transformers": local_tf, "binding": env_binding},
+        "tool_adapter": f"All groups use {profile.pool_slots} reusable containers, identical resource limits "
                         "and portable tools. "
                         "Episode retains one GPU phase through trajectory completion. "
-                        "Authors use four external tool GPUs. "
+                        f"External tool placement for author policies is {profile.settings('rlinf_author')['command_placement_policy']}. "
                         "Env full additionally shares and borrows model GPUs through the resource controller.",
     }
-    protocol["profile_contract"] = {"model": config["rollout"]["model"]["model_path"],
+    protocol["profile_contract"] = {"late_bind": late_bind, "tool_profile": profile_name, "model": config["rollout"]["model"]["model_path"],
         "groups": config["data"]["rollout_batch_size"], "group_size": config["algorithm"]["group_size"],
         "tool_epochs": protocol["tool_epochs"],
         "max_new_tokens": max_new_tokens,
@@ -160,6 +187,8 @@ def main(args):
     if plan is not None:
         # The offline audit does not participate in GPU execution or measured costs.
         measured = dict(plan["profile_contract"])
+        measured.setdefault("tool_profile", "classic")
+        measured.setdefault("late_bind", False)
         measured.setdefault("tool_epochs", DEFAULT_TOOL_EPOCHS)
         measured.setdefault("max_new_tokens", 96)
         current = dict(protocol["profile_contract"])
@@ -206,6 +235,8 @@ if __name__ == "__main__":
     parser.add_argument("--node", required=True)
     parser.add_argument("--stage", choices=("calibration", "integration", "comparison"), required=True)
     parser.add_argument("--steps", type=int, choices=(2, 10), default=2)
+    add_tool_arguments(parser)
+    parser.add_argument("--max-arm-s", type=int)
     parser.add_argument("--tool-epochs", type=int, default=DEFAULT_TOOL_EPOCHS)
     parser.add_argument("--max-new-tokens", type=int, default=96)
     parser.add_argument("--seq-length", type=int, default=1024)

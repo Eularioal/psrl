@@ -5,7 +5,7 @@ import subprocess
 import time
 
 
-def audit_limits(containers):
+def audit_limits(containers, capacity=8):
     """Check configured hard limits on live containers, not observed CPU usage."""
     rows = []
     for container in containers:
@@ -17,8 +17,8 @@ def audit_limits(containers):
         if not 0 < cpus <= 2 or not 0 < memory <= 8 * 1024**3:
             raise ValueError("A tool container has missing or excessive CPU/memory limits.")
         rows.append(dict(id=container["Id"], cpus=cpus, memory_bytes=memory))
-    if len(rows) > 8:
-        raise ValueError("The tool container count exceeds the equal eight-slot budget.")
+    if type(capacity) is not int or capacity < 1 or len(rows) > capacity:
+        raise ValueError(f"Invalid tool count {len(rows)} for capacity {capacity!r}.")
     return rows
 
 
@@ -37,7 +37,8 @@ def sample_container_limits(tag, arm):
         containers = []
         if ids:
             containers = json.loads(subprocess.check_output(["docker", "inspect", *sorted(ids)], text=True, timeout=5))
-        record["containers"] = audit_limits(containers)
+        capacity = json.loads((arm / "tools.json").read_text())["pool_slots"]
+        record["containers"] = audit_limits(containers, capacity)
     except (OSError, subprocess.SubprocessError, json.JSONDecodeError) as error:
         record["missing"] = repr(error)
     except ValueError as error:

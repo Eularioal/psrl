@@ -9,7 +9,7 @@ from prepare_rollout_resource_comparison import MODULES
 from prepare_vision_fleet import replace_once
 
 
-def validate_conditions(root, arms):
+def validate_conditions(root, arms, *, profile_name="classic", bert=False, local_tf=False, env_binding="default"):
     """Reject workload or host-budget differences outside the declared GPU policies."""
     shared = None
     evidence = {}
@@ -22,20 +22,60 @@ def validate_conditions(root, arms):
         signature["runner"] = runner
         signature["tool_budget"] = {k: tools[k] for k in (
             "pool_slots", "slots_per_gpu", "container_memory_mb", "env_gpu_memory_mb", "gpus",
-            "gpu_wait_timeout_s", "benchmarks", "warm_size", "cpu_prepare", "image", "python", "data")}
+            "gpu_wait_timeout_s", "benchmarks", "warm_size", "late_bind", "cpu_prepare", "image", "python", "data")}
         if shared is not None and signature != shared:
             raise ValueError(f"Common workload or execution budget differs for {name!r}.")
         shared = signature
         if config["cluster"]["component_placement"]["reward"] != "0-3":
             raise ValueError("All methods need the same four CPU reward workers.")
-        if tools["pool_slots"] != 8 or tools["slots_per_gpu"] != 1:
-            raise ValueError("The common pool requires eight containers and one command per GPU.")
-        evidence[name] = dict(placement=config["cluster"]["component_placement"],
+        from science_tool_profiles import PROFILES
+        for key, expected in PROFILES[profile_name].settings(name, bert=bert, local_tf=local_tf, env_binding=env_binding).items():
+            if type(tools.get(key)) is not type(expected) or tools[key] != expected:
+                raise ValueError(f"Invalid `{key}` for `{name}` in the selected tool profile.")
+        if profile_name == "ready16":
+            validate_ready_policy(name, config, tools)
+        evidence[name] = dict(env_binding=tools["env_binding"], tool_policy=tools["command_placement_policy"], bert_mode=tools["bert_mode"],
+                              placement=config["cluster"]["component_placement"],
                               gpu_holding=tools["reservation"], elastic=tools["elastic"],
                               resource_backend=tools["resource_backend"], portable_tools=tools["portable_tools"])
     return dict(accepted=True, common=shared, policies=evidence,
                 scope="Configuration fairness. Real actions, source identity, workload and cleanup "
                       "are audited after execution.")
+
+
+def validate_ready_policy(name, config, tools):
+    """Check policy ownership independently of the generated profile defaults."""
+    resource = name in {"episode_static", "command_static", "env_full"}
+    dynamic = name == "dynarl_author"
+    full = name == "env_full"
+    expected = {
+        "resource_policy": name,
+        "resource_backend": resource,
+        "elastic": full,
+        "pooled_episode": name == "episode_static",
+        "reservation": "episode" if name == "episode_static" else "command",
+        "command_placement_policy": "least_pressure" if full else "first_fit",
+        "env_binding": "first_ready" if full else "default",
+        "late_bind": False,
+        "cpu_prepare": False,
+        "migration": {"enabled": False},
+        "warm_size": 0,
+        "slots_per_gpu": 0,
+        "pool_slots": 16,
+        "bert_mode": "eager",
+        "gpus": [4, 5, 6, 7],
+    }
+    for key, value in expected.items():
+        if type(tools.get(key)) is not type(value) or tools[key] != value:
+            raise ValueError(f"Unexpected ready16 tool setting `{key}` for `{name}`.")
+    for key in ("env_backend", "resource_backend"):
+        if config["science"].get(key) is not resource:
+            raise ValueError(f"Unexpected Science backend for `{name}`.")
+    if config["science"].get("paper_priority") is not False or tools.get("remaining_seconds"):
+        raise ValueError(f"Unexpected experimental policy for `{name}`.")
+    for key in ("auto_scheduler", "use_pre_process_policy", "use_wait_before_last_iter_policy"):
+        if config["cluster"].get(key) is not dynamic:
+            raise ValueError(f"Unexpected scheduler setting `{key}` for `{name}`.")
 
 
 def install(source):
