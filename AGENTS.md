@@ -5,6 +5,10 @@
 Before a new experiment, an interrupted run continuation, or a repaired retry, read [the launch failure review and preflight requirements](docs/psrl/psrl-run-guide/02-集群预检_依赖地址与GPU资源核验.md#171-近期连续失败暴露的启动检查缺口). Check the generated command and batching contract on the execution host. Record concrete preflight results separately from reading the guide. Related evidence already verified in the current task may be reused within its stated scope.
 
 
+## Science scheduling comparisons
+
+RLinf and DynaRL are the external baselines. Episode, Command and full Env are our methods. Treat Command as the static ablation of cross-role scheduling. Prioritize algorithms under sustained GPU queues. Retain a small low-pressure control for overhead. Report measured pressure on the static reference, including whether the pressure is simulated, separately from throughput.
+
 ## Author baseline identity and comparison gate
 
 Prioritize distinct workload mixes, heterogeneity and resource-pressure scenarios in the current scheduling study. Continue healthy prepared method queues automatically. Do not schedule random-seed-only repetitions in this phase. Preserve independent profiling, the five matched methods, bounded short validation and per-scenario resource fairness. Repetition statistics remain a separately scheduled later task.

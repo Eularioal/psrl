@@ -1,0 +1,468 @@
+{
+  "mixed_pool": {
+    "all_busy_wait_fraction": 0.5493,
+    "mean_waiting_when_counting_only_busy_intervals": 2.948,
+    "tool_seconds": {
+      "command": 389.7,
+      "env": 369.89
+    },
+    "sensitivity": {
+      "0.5": {
+        "0": {
+          "share_steps": [
+            4,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 3,
+          "spliced_tool_seconds": 384.68
+        },
+        "0.5": {
+          "share_steps": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 381.47
+        },
+        "1": {
+          "share_steps": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 381.47
+        }
+      },
+      "1": {
+        "0": {
+          "share_steps": [
+            5,
+            7,
+            9,
+            10
+          ],
+          "switches": 5,
+          "spliced_tool_seconds": 385.22
+        },
+        "0.5": {
+          "share_steps": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 384.94
+        },
+        "1": {
+          "share_steps": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 384.94
+        }
+      },
+      "2": {
+        "0": {
+          "share_steps": [
+            5,
+            7,
+            9
+          ],
+          "switches": 6,
+          "spliced_tool_seconds": 385.04
+        },
+        "0.5": {
+          "share_steps": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 384.94
+        },
+        "1": {
+          "share_steps": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 384.94
+        }
+      }
+    }
+  },
+  "mixed_placement": {
+    "all_busy_wait_fraction": 0.1912,
+    "mean_waiting_when_counting_only_busy_intervals": 0.372,
+    "tool_seconds": {
+      "command": 383.91,
+      "env": 387.68
+    },
+    "sensitivity": {
+      "0.5": {
+        "0": {
+          "share_steps": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 380.36
+        },
+        "0.5": {
+          "share_steps": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 380.36
+        },
+        "1": {
+          "share_steps": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 380.36
+        }
+      },
+      "1": {
+        "0": {
+          "share_steps": [],
+          "switches": 0,
+          "spliced_tool_seconds": 383.91
+        },
+        "0.5": {
+          "share_steps": [],
+          "switches": 0,
+          "spliced_tool_seconds": 383.91
+        },
+        "1": {
+          "share_steps": [],
+          "switches": 0,
+          "spliced_tool_seconds": 383.91
+        }
+      },
+      "2": {
+        "0": {
+          "share_steps": [],
+          "switches": 0,
+          "spliced_tool_seconds": 383.91
+        },
+        "0.5": {
+          "share_steps": [],
+          "switches": 0,
+          "spliced_tool_seconds": 383.91
+        },
+        "1": {
+          "share_steps": [],
+          "switches": 0,
+          "spliced_tool_seconds": 383.91
+        }
+      }
+    }
+  },
+  "language_pool": {
+    "all_busy_wait_fraction": 0.6091,
+    "mean_waiting_when_counting_only_busy_intervals": 3.664,
+    "tool_seconds": {
+      "command": 447.11,
+      "env": 412.67
+    },
+    "sensitivity": {
+      "0.5": {
+        "0": {
+          "share_steps": [
+            4,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 3,
+          "spliced_tool_seconds": 424.98
+        },
+        "0.5": {
+          "share_steps": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 421.53
+        },
+        "1": {
+          "share_steps": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 421.53
+        }
+      },
+      "1": {
+        "0": {
+          "share_steps": [
+            4,
+            6,
+            7,
+            9
+          ],
+          "switches": 6,
+          "spliced_tool_seconds": 429.81
+        },
+        "0.5": {
+          "share_steps": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 421.53
+        },
+        "1": {
+          "share_steps": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 421.53
+        }
+      },
+      "2": {
+        "0": {
+          "share_steps": [
+            4,
+            6,
+            8,
+            10
+          ],
+          "switches": 7,
+          "spliced_tool_seconds": 427.47
+        },
+        "0.5": {
+          "share_steps": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 421.53
+        },
+        "1": {
+          "share_steps": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 421.53
+        }
+      }
+    }
+  },
+  "language_placement": {
+    "all_busy_wait_fraction": 0.7011,
+    "mean_waiting_when_counting_only_busy_intervals": 6.787,
+    "tool_seconds": {
+      "command": 562.99,
+      "env": 396.99
+    },
+    "sensitivity": {
+      "0.5": {
+        "0": {
+          "share_steps": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 440.72
+        },
+        "0.5": {
+          "share_steps": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 440.72
+        },
+        "1": {
+          "share_steps": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 440.72
+        }
+      },
+      "1": {
+        "0": {
+          "share_steps": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "switches": 2,
+          "spliced_tool_seconds": 449.95
+        },
+        "0.5": {
+          "share_steps": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 440.72
+        },
+        "1": {
+          "share_steps": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 440.72
+        }
+      },
+      "2": {
+        "0": {
+          "share_steps": [
+            3,
+            5,
+            7,
+            9
+          ],
+          "switches": 8,
+          "spliced_tool_seconds": 503.42
+        },
+        "0.5": {
+          "share_steps": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 440.72
+        },
+        "1": {
+          "share_steps": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "switches": 1,
+          "spliced_tool_seconds": 440.72
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,746 @@
+{
+  "mixed_pool": {
+    "command": [
+      {
+        "window": 89.69784,
+        "queue": 0,
+        "backlog": 0,
+        "remote": 0.0,
+        "mean_wait": 0.04749,
+        "extra": 0,
+        "elapsed": 222.02831
+      },
+      {
+        "window": 35.53336,
+        "queue": 2.19361,
+        "backlog": 2.42459,
+        "remote": 0.0,
+        "mean_wait": 0.06706,
+        "extra": 0,
+        "elapsed": 45.04929
+      },
+      {
+        "window": 33.94886,
+        "queue": 20.50402,
+        "backlog": 29.11845,
+        "remote": 0.0,
+        "mean_wait": 0.49083,
+        "extra": 0,
+        "elapsed": 40.52701
+      },
+      {
+        "window": 34.4397,
+        "queue": 28.60265,
+        "backlog": 86.39158,
+        "remote": 0.0,
+        "mean_wait": 1.39,
+        "extra": 0,
+        "elapsed": 41.15464
+      },
+      {
+        "window": 33.85543,
+        "queue": 26.78308,
+        "backlog": 131.59037,
+        "remote": 0.0,
+        "mean_wait": 2.10038,
+        "extra": 0,
+        "elapsed": 40.60814
+      },
+      {
+        "window": 31.87715,
+        "queue": 27.56407,
+        "backlog": 179.5139,
+        "remote": 0.0,
+        "mean_wait": 2.83617,
+        "extra": 0,
+        "elapsed": 39.39182
+      },
+      {
+        "window": 35.19923,
+        "queue": 30.43769,
+        "backlog": 205.97421,
+        "remote": 0.0,
+        "mean_wait": 3.29296,
+        "extra": 0,
+        "elapsed": 42.97631
+      },
+      {
+        "window": 32.64909,
+        "queue": 26.37675,
+        "backlog": 172.65714,
+        "remote": 0.0,
+        "mean_wait": 2.7893,
+        "extra": 0,
+        "elapsed": 40.78528
+      },
+      {
+        "window": 30.49107,
+        "queue": 24.52184,
+        "backlog": 159.21121,
+        "remote": 0.0,
+        "mean_wait": 2.61059,
+        "extra": 0,
+        "elapsed": 38.83346
+      },
+      {
+        "window": 32.01314,
+        "queue": 27.08052,
+        "backlog": 182.15596,
+        "remote": 0.0,
+        "mean_wait": 2.90876,
+        "extra": 0,
+        "elapsed": 41.079
+      }
+    ],
+    "env": [
+      {
+        "window": 80.89579,
+        "queue": 0.47699,
+        "backlog": 0.55235,
+        "remote": 0.0,
+        "mean_wait": 0.06098,
+        "extra": 0,
+        "elapsed": 216.19577
+      },
+      {
+        "window": 34.45727,
+        "queue": 4.12102,
+        "backlog": 4.73597,
+        "remote": 0.0,
+        "mean_wait": 0.09066,
+        "extra": 0,
+        "elapsed": 43.39325
+      },
+      {
+        "window": 32.24661,
+        "queue": 7.36266,
+        "backlog": 10.85331,
+        "remote": 49.63447,
+        "mean_wait": 0.18528,
+        "extra": 10,
+        "elapsed": 38.87344
+      },
+      {
+        "window": 30.97431,
+        "queue": 8.7489,
+        "backlog": 13.83152,
+        "remote": 91.18043,
+        "mean_wait": 0.23389,
+        "extra": 17,
+        "elapsed": 38.2009
+      },
+      {
+        "window": 30.65048,
+        "queue": 11.50133,
+        "backlog": 22.59411,
+        "remote": 116.98744,
+        "mean_wait": 0.36549,
+        "extra": 22,
+        "elapsed": 37.98941
+      },
+      {
+        "window": 32.633,
+        "queue": 13.72794,
+        "backlog": 35.52167,
+        "remote": 184.05267,
+        "mean_wait": 0.59021,
+        "extra": 28,
+        "elapsed": 40.65834
+      },
+      {
+        "window": 31.25891,
+        "queue": 11.14352,
+        "backlog": 28.03238,
+        "remote": 166.4382,
+        "mean_wait": 0.52669,
+        "extra": 28,
+        "elapsed": 39.07206
+      },
+      {
+        "window": 31.60892,
+        "queue": 9.90777,
+        "backlog": 17.75306,
+        "remote": 166.72001,
+        "mean_wait": 0.35793,
+        "extra": 26,
+        "elapsed": 40.56576
+      },
+      {
+        "window": 32.97095,
+        "queue": 13.01174,
+        "backlog": 37.37161,
+        "remote": 166.06055,
+        "mean_wait": 0.68037,
+        "extra": 29,
+        "elapsed": 41.50058
+      },
+      {
+        "window": 32.19788,
+        "queue": 11.75289,
+        "backlog": 27.18082,
+        "remote": 168.17795,
+        "mean_wait": 0.48717,
+        "extra": 28,
+        "elapsed": 41.15908
+      }
+    ]
+  },
+  "mixed_placement": {
+    "command": [
+      {
+        "window": 74.5716,
+        "queue": 0.91755,
+        "backlog": 1.13239,
+        "remote": 0.0,
+        "mean_wait": 0.06356,
+        "extra": 0,
+        "elapsed": 208.64978
+      },
+      {
+        "window": 39.75276,
+        "queue": 3.31105,
+        "backlog": 3.91766,
+        "remote": 0.0,
+        "mean_wait": 0.081,
+        "extra": 0,
+        "elapsed": 47.98756
+      },
+      {
+        "window": 34.19117,
+        "queue": 7.77278,
+        "backlog": 13.62707,
+        "remote": 0.0,
+        "mean_wait": 0.21975,
+        "extra": 0,
+        "elapsed": 40.184
+      },
+      {
+        "window": 31.35695,
+        "queue": 13.17833,
+        "backlog": 25.76333,
+        "remote": 0.0,
+        "mean_wait": 0.41305,
+        "extra": 0,
+        "elapsed": 38.3531
+      },
+      {
+        "window": 30.35045,
+        "queue": 8.93666,
+        "backlog": 18.30124,
+        "remote": 0.0,
+        "mean_wait": 0.28757,
+        "extra": 0,
+        "elapsed": 37.05462
+      },
+      {
+        "window": 32.71524,
+        "queue": 7.88205,
+        "backlog": 13.6728,
+        "remote": 0.0,
+        "mean_wait": 0.23113,
+        "extra": 0,
+        "elapsed": 40.16452
+      },
+      {
+        "window": 33.62698,
+        "queue": 8.68402,
+        "backlog": 21.15906,
+        "remote": 0.0,
+        "mean_wait": 0.34023,
+        "extra": 0,
+        "elapsed": 41.39952
+      },
+      {
+        "window": 30.02914,
+        "queue": 9.39235,
+        "backlog": 20.2325,
+        "remote": 0.0,
+        "mean_wait": 0.31893,
+        "extra": 0,
+        "elapsed": 37.81831
+      },
+      {
+        "window": 34.69456,
+        "queue": 6.60495,
+        "backlog": 12.00575,
+        "remote": 0.0,
+        "mean_wait": 0.20516,
+        "extra": 0,
+        "elapsed": 44.45085
+      },
+      {
+        "window": 42.61931,
+        "queue": 6.73271,
+        "backlog": 12.99164,
+        "remote": 0.0,
+        "mean_wait": 0.23096,
+        "extra": 0,
+        "elapsed": 51.20621
+      }
+    ],
+    "env": [
+      {
+        "window": 78.05185,
+        "queue": 1.04462,
+        "backlog": 1.24107,
+        "remote": 0.0,
+        "mean_wait": 0.07937,
+        "extra": 0,
+        "elapsed": 219.24226
+      },
+      {
+        "window": 40.15139,
+        "queue": 4.06612,
+        "backlog": 6.02302,
+        "remote": 0.0,
+        "mean_wait": 0.114,
+        "extra": 0,
+        "elapsed": 49.27446
+      },
+      {
+        "window": 37.1772,
+        "queue": 10.54687,
+        "backlog": 14.56099,
+        "remote": 0.0,
+        "mean_wait": 0.24213,
+        "extra": 0,
+        "elapsed": 44.56694
+      },
+      {
+        "window": 31.8074,
+        "queue": 9.8834,
+        "backlog": 20.80896,
+        "remote": 0.0,
+        "mean_wait": 0.36347,
+        "extra": 0,
+        "elapsed": 38.7119
+      },
+      {
+        "window": 32.58264,
+        "queue": 15.38567,
+        "backlog": 42.10165,
+        "remote": 0.0,
+        "mean_wait": 0.66672,
+        "extra": 0,
+        "elapsed": 39.91319
+      },
+      {
+        "window": 34.07082,
+        "queue": 12.34607,
+        "backlog": 23.61091,
+        "remote": 0.0,
+        "mean_wait": 0.38678,
+        "extra": 0,
+        "elapsed": 41.96743
+      },
+      {
+        "window": 33.45949,
+        "queue": 7.59467,
+        "backlog": 23.21256,
+        "remote": 0.0,
+        "mean_wait": 0.36633,
+        "extra": 0,
+        "elapsed": 41.57688
+      },
+      {
+        "window": 31.2441,
+        "queue": 10.56929,
+        "backlog": 23.95136,
+        "remote": 0.0,
+        "mean_wait": 0.39734,
+        "extra": 0,
+        "elapsed": 40.30699
+      },
+      {
+        "window": 32.76821,
+        "queue": 14.04364,
+        "backlog": 36.56204,
+        "remote": 0.0,
+        "mean_wait": 0.59096,
+        "extra": 0,
+        "elapsed": 41.84348
+      },
+      {
+        "window": 36.36533,
+        "queue": 6.96516,
+        "backlog": 15.86908,
+        "remote": 0.0,
+        "mean_wait": 0.28136,
+        "extra": 0,
+        "elapsed": 45.94051
+      }
+    ]
+  },
+  "language_pool": {
+    "command": [
+      {
+        "window": 91.16252,
+        "queue": 0,
+        "backlog": 0,
+        "remote": 0.0,
+        "mean_wait": 0.0509,
+        "extra": 0,
+        "elapsed": 231.88687
+      },
+      {
+        "window": 41.08147,
+        "queue": 7.60679,
+        "backlog": 12.32227,
+        "remote": 0.0,
+        "mean_wait": 0.23363,
+        "extra": 0,
+        "elapsed": 49.68286
+      },
+      {
+        "window": 47.02506,
+        "queue": 37.28432,
+        "backlog": 102.1511,
+        "remote": 0.0,
+        "mean_wait": 1.62068,
+        "extra": 0,
+        "elapsed": 54.06757
+      },
+      {
+        "window": 44.21263,
+        "queue": 36.99116,
+        "backlog": 194.79415,
+        "remote": 0.0,
+        "mean_wait": 3.0881,
+        "extra": 0,
+        "elapsed": 51.12706
+      },
+      {
+        "window": 37.24339,
+        "queue": 31.91444,
+        "backlog": 226.16537,
+        "remote": 0.0,
+        "mean_wait": 3.6176,
+        "extra": 0,
+        "elapsed": 45.84587
+      },
+      {
+        "window": 38.9618,
+        "queue": 33.27872,
+        "backlog": 237.02265,
+        "remote": 0.0,
+        "mean_wait": 3.77597,
+        "extra": 0,
+        "elapsed": 46.95547
+      },
+      {
+        "window": 36.93794,
+        "queue": 32.01527,
+        "backlog": 229.26539,
+        "remote": 0.0,
+        "mean_wait": 3.62056,
+        "extra": 0,
+        "elapsed": 45.22061
+      },
+      {
+        "window": 35.64835,
+        "queue": 29.76863,
+        "backlog": 208.76163,
+        "remote": 0.0,
+        "mean_wait": 3.37247,
+        "extra": 0,
+        "elapsed": 44.72615
+      },
+      {
+        "window": 36.27838,
+        "queue": 30.9481,
+        "backlog": 211.81086,
+        "remote": 0.0,
+        "mean_wait": 3.36265,
+        "extra": 0,
+        "elapsed": 45.03515
+      },
+      {
+        "window": 38.55607,
+        "queue": 32.53297,
+        "backlog": 215.68914,
+        "remote": 0.0,
+        "mean_wait": 3.42087,
+        "extra": 0,
+        "elapsed": 48.03054
+      }
+    ],
+    "env": [
+      {
+        "window": 92.63512,
+        "queue": 1.35471,
+        "backlog": 1.56028,
+        "remote": 0.0,
+        "mean_wait": 0.06708,
+        "extra": 0,
+        "elapsed": 226.33873
+      },
+      {
+        "window": 42.10641,
+        "queue": 3.76437,
+        "backlog": 5.65743,
+        "remote": 16.10723,
+        "mean_wait": 0.11164,
+        "extra": 3,
+        "elapsed": 51.2602
+      },
+      {
+        "window": 35.67429,
+        "queue": 7.02144,
+        "backlog": 9.64325,
+        "remote": 92.19036,
+        "mean_wait": 0.15988,
+        "extra": 19,
+        "elapsed": 41.98093
+      },
+      {
+        "window": 35.80842,
+        "queue": 8.34582,
+        "backlog": 16.06349,
+        "remote": 157.72092,
+        "mean_wait": 0.28892,
+        "extra": 23,
+        "elapsed": 43.53909
+      },
+      {
+        "window": 33.7854,
+        "queue": 15.57781,
+        "backlog": 35.94595,
+        "remote": 194.09919,
+        "mean_wait": 0.60801,
+        "extra": 29,
+        "elapsed": 41.14717
+      },
+      {
+        "window": 32.55505,
+        "queue": 14.92045,
+        "backlog": 32.8312,
+        "remote": 172.71534,
+        "mean_wait": 0.54064,
+        "extra": 27,
+        "elapsed": 40.52741
+      },
+      {
+        "window": 35.10551,
+        "queue": 9.55708,
+        "backlog": 20.04392,
+        "remote": 192.45756,
+        "mean_wait": 0.36342,
+        "extra": 26,
+        "elapsed": 43.07669
+      },
+      {
+        "window": 34.85655,
+        "queue": 12.12629,
+        "backlog": 33.13045,
+        "remote": 201.65119,
+        "mean_wait": 0.57818,
+        "extra": 28,
+        "elapsed": 44.16751
+      },
+      {
+        "window": 35.62703,
+        "queue": 12.24845,
+        "backlog": 30.23274,
+        "remote": 203.49523,
+        "mean_wait": 0.56915,
+        "extra": 28,
+        "elapsed": 45.30045
+      },
+      {
+        "window": 34.5186,
+        "queue": 10.9713,
+        "backlog": 24.16556,
+        "remote": 166.52365,
+        "mean_wait": 0.41771,
+        "extra": 29,
+        "elapsed": 45.10655
+      }
+    ]
+  },
+  "language_placement": {
+    "command": [
+      {
+        "window": 99.72997,
+        "queue": 22.95792,
+        "backlog": 48.39861,
+        "remote": 0.0,
+        "mean_wait": 0.8808,
+        "extra": 0,
+        "elapsed": 244.69247
+      },
+      {
+        "window": 57.7021,
+        "queue": 49.0234,
+        "backlog": 328.85817,
+        "remote": 0.0,
+        "mean_wait": 5.68765,
+        "extra": 0,
+        "elapsed": 66.54629
+      },
+      {
+        "window": 51.25073,
+        "queue": 42.42041,
+        "backlog": 451.27504,
+        "remote": 0.0,
+        "mean_wait": 7.87497,
+        "extra": 0,
+        "elapsed": 58.09766
+      },
+      {
+        "window": 54.58973,
+        "queue": 45.12415,
+        "backlog": 488.56846,
+        "remote": 0.0,
+        "mean_wait": 8.5414,
+        "extra": 0,
+        "elapsed": 61.92899
+      },
+      {
+        "window": 49.05914,
+        "queue": 39.63823,
+        "backlog": 424.92409,
+        "remote": 0.0,
+        "mean_wait": 7.56369,
+        "extra": 0,
+        "elapsed": 56.84437
+      },
+      {
+        "window": 50.80574,
+        "queue": 40.45762,
+        "backlog": 424.84986,
+        "remote": 0.0,
+        "mean_wait": 7.71875,
+        "extra": 0,
+        "elapsed": 58.51301
+      },
+      {
+        "window": 50.37763,
+        "queue": 39.12184,
+        "backlog": 418.26446,
+        "remote": 0.0,
+        "mean_wait": 7.7514,
+        "extra": 0,
+        "elapsed": 58.29662
+      },
+      {
+        "window": 50.49232,
+        "queue": 39.22608,
+        "backlog": 411.75401,
+        "remote": 0.0,
+        "mean_wait": 7.54429,
+        "extra": 0,
+        "elapsed": 58.2631
+      },
+      {
+        "window": 49.89114,
+        "queue": 39.18254,
+        "backlog": 416.8052,
+        "remote": 0.0,
+        "mean_wait": 7.7324,
+        "extra": 0,
+        "elapsed": 58.45382
+      },
+      {
+        "window": 49.08918,
+        "queue": 37.56987,
+        "backlog": 407.04122,
+        "remote": 0.0,
+        "mean_wait": 7.58501,
+        "extra": 0,
+        "elapsed": 58.07638
+      }
+    ],
+    "env": [
+      {
+        "window": 71.55156,
+        "queue": 1.94311,
+        "backlog": 2.70769,
+        "remote": 48.75137,
+        "mean_wait": 0.08662,
+        "extra": 14,
+        "elapsed": 217.49914
+      },
+      {
+        "window": 42.1425,
+        "queue": 17.78707,
+        "backlog": 34.74282,
+        "remote": 206.48418,
+        "mean_wait": 0.62741,
+        "extra": 38,
+        "elapsed": 51.26
+      },
+      {
+        "window": 35.14901,
+        "queue": 17.93551,
+        "backlog": 45.72508,
+        "remote": 245.2249,
+        "mean_wait": 0.80785,
+        "extra": 43,
+        "elapsed": 42.0828
+      },
+      {
+        "window": 32.80153,
+        "queue": 15.7404,
+        "backlog": 50.32363,
+        "remote": 255.55882,
+        "mean_wait": 0.89644,
+        "extra": 43,
+        "elapsed": 40.69434
+      },
+      {
+        "window": 34.44942,
+        "queue": 17.38697,
+        "backlog": 60.60202,
+        "remote": 255.00133,
+        "mean_wait": 1.10003,
+        "extra": 43,
+        "elapsed": 41.27683
+      },
+      {
+        "window": 34.95229,
+        "queue": 18.89779,
+        "backlog": 60.3863,
+        "remote": 261.54183,
+        "mean_wait": 1.05847,
+        "extra": 43,
+        "elapsed": 43.22436
+      },
+      {
+        "window": 35.45814,
+        "queue": 17.49901,
+        "backlog": 43.56756,
+        "remote": 269.05248,
+        "mean_wait": 0.7774,
+        "extra": 44,
+        "elapsed": 44.18755
+      },
+      {
+        "window": 34.65496,
+        "queue": 16.98637,
+        "backlog": 55.53278,
+        "remote": 247.07694,
+        "mean_wait": 1.00112,
+        "extra": 44,
+        "elapsed": 43.92819
+      },
+      {
+        "window": 35.95906,
+        "queue": 12.4017,
+        "backlog": 33.92219,
+        "remote": 268.7743,
+        "mean_wait": 0.7123,
+        "extra": 43,
+        "elapsed": 45.58301
+      },
+      {
+        "window": 39.86734,
+        "queue": 18.56339,
+        "backlog": 61.41573,
+        "remote": 292.07752,
+        "mean_wait": 1.17578,
+        "extra": 44,
+        "elapsed": 50.48558
+      }
+    ]
+  }
+}
