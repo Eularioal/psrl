@@ -51,6 +51,10 @@ class EnvironmentPool:
         max_size: Maximum resident owners, including startup and failed cleanup.
         warm_size: Optional initial count, independent of subsequent growth.
         creation_parallelism: Maximum simultaneous startup operations.
+        late_bind: Defer assigning new containers until startup capacity is available so a
+            waiting session can use a returned, reset container in the meantime.
+        first_ready: Let the pool own in-flight starts. Any waiter can take a reset
+            resource even while a new one is being built. Implies late binding.
         operation_timeout_s: Deadline for each startup, reset and teardown.
     """
 
@@ -61,6 +65,8 @@ class EnvironmentPool:
         max_size: int,
         warm_size: int = 0,
         creation_parallelism: int = 2,
+        late_bind: bool = False,
+        first_ready: bool = False,
         operation_timeout_s: float = 120,
     ):
         if max_size < 1 or not 0 <= warm_size <= max_size or creation_parallelism < 1:
@@ -71,6 +77,10 @@ class EnvironmentPool:
         self.max_size = max_size
         self.warm_size = warm_size
         self.operation_timeout_s = operation_timeout_s
+        self._first_ready = first_ready
+        self._waiting = 0
+        self._start_errors: list[BaseException] = []
+        self._start_bound = creation_parallelism if late_bind or first_ready else max_size
         self._creation = asyncio.Semaphore(creation_parallelism)
         self._changed = asyncio.Condition()
         self._slots: dict[str, _Slot] = {}
@@ -81,7 +91,7 @@ class EnvironmentPool:
         """Return counts on the owning event loop, including quarantined owners."""
         return dict(Counter(slot.state for slot in self._slots.values()))
 
-    async def _owned(self, operation):
+    def _track(self, operation):
         task = asyncio.create_task(operation)
         self._maintenance.add(task)
 
@@ -91,7 +101,10 @@ class EnvironmentPool:
                 done.exception()
 
         task.add_done_callback(completed)
-        return await asyncio.shield(task)
+        return task
+
+    async def _owned(self, operation):
+        return await asyncio.shield(self._track(operation))
 
     async def _stop(self, key: str) -> None:
         slot = self._slots[key]
@@ -127,7 +140,54 @@ class EnvironmentPool:
                     except TimeoutError:
                         pass
 
+    async def _prepare_idle(self, key: str) -> None:
+        """Publish only reset resources. A timed-out waiter never owns this task."""
+        slot = self._slots[key]
+        try:
+            async with self._creation:
+                async with asyncio.timeout(self.operation_timeout_s):
+                    await slot.resource.start()
+                    await slot.resource.reset()
+        except BaseException as error:
+            try:
+                await self._retire(key)
+            except BaseException as cleanup_error:
+                cleanup_error.add_note(f"Startup also failed: {error!r}")
+                error = cleanup_error
+            async with self._changed:
+                self._start_errors.append(error)
+                self._changed.notify_all()
+        else:
+            async with self._changed:
+                slot.idle_since = time.monotonic()
+                slot.state = "idle"
+                self._changed.notify_all()
+
+    async def _claim_ready(self) -> tuple[str, ReusableEnvironment]:
+        async with self._changed:
+            self._waiting += 1
+            try:
+                while True:
+                    if self._closed:
+                        raise RuntimeError("Environment pool is closed.")
+                    if self._start_errors:
+                        raise self._start_errors.pop(0)
+                    for key, slot in self._slots.items():
+                        if slot.state == "idle":
+                            slot.state = "busy"
+                            return key, slot.resource
+                    starting = sum(slot.state == "creating" for slot in self._slots.values())
+                    if len(self._slots) < self.max_size and starting < min(self._waiting, self._start_bound):
+                        key = "env-pool-" + uuid.uuid4().hex
+                        self._slots[key] = _Slot(self.factory(key))
+                        self._track(self._prepare_idle(key))
+                    await self._changed.wait()
+            finally:
+                self._waiting -= 1
+
     async def _claim_and_start(self) -> tuple[str, ReusableEnvironment]:
+        if self._first_ready:
+            return await self._claim_ready()
         async with self._changed:
             while True:
                 if self._closed:
@@ -136,7 +196,11 @@ class EnvironmentPool:
                     if slot.state == "idle":
                         slot.state = "busy"
                         return key, slot.resource
-                if len(self._slots) < self.max_size:
+                # Waiters without a startup permit can reuse a returned owner.
+                # The condition also protects this count until the new slot exists.
+                if len(self._slots) < self.max_size and sum(
+                    s.state == "creating" for s in self._slots.values()
+                ) < self._start_bound:
                     key = "env-pool-" + uuid.uuid4().hex
                     slot = _Slot(self.factory(key))
                     self._slots[key] = slot
@@ -236,6 +300,8 @@ class EnvironmentPool:
                     self._slots[key].state = "deleting"
             results = await asyncio.gather(*(self._owned(self._stop(key)) for key in keys), return_exceptions=True)
             errors = [result for result in results if isinstance(result, BaseException)]
+            errors.extend(error for error in self._start_errors if not isinstance(error, PoolAdmissionDeferred))
+            self._start_errors.clear()
             if errors:
                 raise BaseExceptionGroup("Environment pool cleanup failed.", errors)
 
