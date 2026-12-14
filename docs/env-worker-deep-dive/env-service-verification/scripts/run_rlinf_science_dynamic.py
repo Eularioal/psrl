@@ -106,7 +106,18 @@ def run_arm(root, name):
     os.environ["RAY_TMPDIR"] = ray_dir
     os.environ["PSRL_RLINF_NODE_GPU_BUDGET"] = "4"
     os.environ.pop("RAY_ADDRESS", None)
+    staged = None
     try:
+        if settings.get("local_tf"):
+            import tempfile
+
+            staged = tempfile.TemporaryDirectory(prefix="psrl-tf-", dir="/tmp")
+            directory = Path(staged.name) / "lib"
+            record = subprocess.check_output(
+                [settings["python"], "-B", str(root / "source/science_tf_local.py"), str(directory)],
+                text=True, timeout=120,
+            )
+            write(arm / "tf-stage.json", dict(json.loads(record), directory=str(directory)))
         context = ray.init(address="local", _node_ip_address=settings["node_ip"], _temp_dir=ray_dir,
                            num_gpus=4, num_cpus=32, include_dashboard=False)
         nodes = [n["NodeManagerAddress"] for n in ray.nodes() if n["Alive"]]
@@ -183,6 +194,9 @@ def run_arm(root, name):
         if ids:
             subprocess.run(["docker", "rm", "-f", *ids], timeout=30, check=True, capture_output=True)
         ray.shutdown()
+        if staged is not None:
+            staged.cleanup()
+            status["local_removed"] = not Path(staged.name).exists()
         final = None
         for _ in range(30):
             try:

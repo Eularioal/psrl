@@ -37,12 +37,18 @@ def evaluate(mode, data, checkpoint, private, *, task, model_root, upstream_path
         model = upstream.Model(upstream.ModelConfig(vocab_size=256, n_layer=2, n_head=2, n_embd=64)).cuda()
         selected = dict(model.named_parameters())
     else:
+        phase("bert_classes")
         from transformers import AutoTokenizer, BertForSequenceClassification
 
+        phase("bert_tokenizer")
         tokenizer = AutoTokenizer.from_pretrained(model_root, local_files_only=True)
+        phase("bert_cpu_model")
         model = BertForSequenceClassification.from_pretrained(
             model_root, num_labels=3, local_files_only=True, attn_implementation="eager"
-        ).cuda()
+        )
+        phase("bert_to_gpu")
+        model = model.cuda()
+        phase("bert_select")
         for parameter in model.parameters():
             parameter.requires_grad_(False)
         selected = {k: v for k, v in model.named_parameters() if k.startswith("classifier.")}
@@ -50,6 +56,7 @@ def evaluate(mode, data, checkpoint, private, *, task, model_root, upstream_path
             parameter.requires_grad_(True)
     model.eval()
     if not training:
+        phase("restore_head")
         state = load_file(str(checkpoint), device="cuda")
         if set(state) != set(selected):
             raise ValueError("Checkpoint keys do not match the fixed architecture.")

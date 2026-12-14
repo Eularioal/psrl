@@ -65,7 +65,27 @@ class ScienceCommandService:
                     (str(Path(settings["output"]) / "episodes"), "/artifact", "rw"),
                     (settings["bootstrap"], "/bootstrap", "ro"),
                 ]
+                if settings.get("local_tf"):
+                    stage = json.loads((Path(settings["output"]) / "tf-stage.json").read_text())
+                    mounts.append((stage["directory"], "/opt/psrl-dependency", "ro"))
+                    main["environment"].append("PSRL_LOCAL_TF=1")
                 python = Path(settings["python"])
+                provider = EnvWorkerEnvironment
+                if settings.get("cpu_import_parent"):
+                    main["environment"] += [
+                        "JE_ARROW_MALLOC_CONF=background_thread:false",
+                        "PSRL_BERT_MODE=" + settings.get("bert_mode", "off"),
+                    ]
+                    language = settings.get("base_language_import", False)
+                    from dataclasses import replace
+
+                    class ImportEnvironment(EnvWorkerEnvironment):
+                        def _spec(self):
+                            return replace(super()._spec(),startup_timeout_s=120,initial_process=(
+                                str(python),"-u","/study/science_import_parent.py",
+                                "serve","language" if language else "vision"))
+
+                    provider = ImportEnvironment
                 for prefix in dict.fromkeys((python.parent.parent, python.resolve().parent.parent)):
                     mounts.append((str(prefix), str(prefix), "ro"))
                 main["volumes"] += [f"{host}:{target}:{mode}" for host, target, mode in mounts]
@@ -81,7 +101,7 @@ class ScienceCommandService:
                 folder = Path(settings["output"]) / "pool-containers" / key
                 folder.mkdir(parents=True)
                 self.events.append({"event": "create", "at": time.time(), "slot": key, "unit": lease.unit_id})
-                return EnvWorkerEnvironment(
+                return provider(
                     environment_dir=folder,
                     environment_name=key,
                     session_id=key,
@@ -100,15 +120,24 @@ class ScienceCommandService:
                 )
 
             async def reset(environment):
-                await controlled_reset(environment, settings["python"])
+                await controlled_reset(environment, settings["python"],import_parent=settings.get("cpu_import_parent",False))
 
             def factory(key):
                 return ManagedEnvironmentSlot(
                     key, client=client, demand=demand, build_environment=build, reset_task=reset
                 )
 
-            self.pool = EnvironmentPool(factory, max_size=settings["pool_slots"],
-                                        warm_size=settings.get("warm_size", 0), operation_timeout_s=90)
+            binding = settings.get("env_binding", "default")
+            if binding != "default" and settings.get("resource_policy") != "env_full":
+                raise ValueError("Env-specific pool scheduling requires the full Env arm.")
+            self.pool = EnvironmentPool(
+                factory,
+                max_size=settings["pool_slots"],
+                warm_size=settings.get("warm_size", 0),
+                operation_timeout_s=90,
+                late_bind=settings.get("late_bind", False) or binding == "late",
+                first_ready=binding == "first_ready",
+            )
             self.executor = CommandToolPool(self.pool)
             if settings.get("reservation") == "episode":
                 from science_episode_pool import EpisodePooledOwners
@@ -168,8 +197,11 @@ class ScienceCommandService:
                     wait_timeout_sec=settings["gpu_wait_timeout_s"],
                 )
             else:
+                argv = command(settings, task, mode)
+                if settings.get("cpu_import_parent"):
+                    argv[1] = "/study/science_import_parent.py"
                 result = await environment.exec_gpu(
-                    shlex.join(command(settings, task, mode)),
+                    shlex.join(argv),
                     timeout_sec=285,
                     wait_timeout_sec=settings["gpu_wait_timeout_s"],
                     overlap_return=False,

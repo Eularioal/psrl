@@ -76,6 +76,13 @@ class SandboxSpec:
     tmpfs: tuple[str, ...] = ()
     devices: tuple[str, ...] = ()
     ipc: str = "private"
+    initial_process: tuple[str, ...] = ("/bin/bash", "-l")
+
+    def __post_init__(self):
+        if not isinstance(self.initial_process, tuple) or not self.initial_process or not all(
+            isinstance(arg, str) and arg and "\0" not in arg for arg in self.initial_process
+        ):
+            raise ValueError("initial_process must be a nonempty argument tuple")
 
 
 @dataclass
@@ -215,5 +222,5 @@ def build_docker_run_argv(
     for device in spec.devices:
         argv.extend(["--device", device])
     argv.extend(build_gpu_argv(gpu_device_indices, driver_libs, nvidia_smi_path))
-    argv.extend([spec.image, "/bin/bash", "-l"])
+    argv.extend([spec.image, *spec.initial_process])
     return argv

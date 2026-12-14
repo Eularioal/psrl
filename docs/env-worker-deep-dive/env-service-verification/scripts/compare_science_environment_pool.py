@@ -68,7 +68,7 @@ def seal_or_check_artifact(folder, task, settings, mode):
         check_artifact(folder, task, settings)
 
 
-async def controlled_reset(environment, python):
+async def controlled_reset(environment, python, *, import_parent=False):
     source = """
 import os, pathlib
 pid = os.getpid()
@@ -76,10 +76,17 @@ allowed = {1}
 while pid > 1:
     allowed.add(pid)
     pid = int(pathlib.Path(f'/proc/{pid}/stat').read_text().rsplit(')', 1)[1].split()[1])
+if EXPECT_IMPORT_PARENT:
+    shell = int(pathlib.Path('/tmp/cpu-shell.pid').read_text())
+    assert pathlib.Path(f'/proc/{shell}/stat').read_text().split()[3] == '1'
+    assert pathlib.Path(f'/proc/{shell}/cmdline').read_bytes() == b'/bin/bash\\x00-l\\x00'
+    assert b'/study/science_import_parent.py\\x00serve\\x00' in pathlib.Path('/proc/1/cmdline').read_bytes()
+    allowed.add(shell)
 extra = [p.name for p in pathlib.Path('/proc').iterdir() if p.name.isdigit() and int(p.name) not in allowed]
 assert not extra, f'Unfinished processes: {extra}'
 pathlib.Path('/tmp/psrl-pool-task').unlink(missing_ok=True)
 """
+    source = source.replace("EXPECT_IMPORT_PARENT",str(bool(import_parent)))
     result = await environment.exec(shlex.join([python, "-I", "-S", "-c", source]), timeout_sec=10)
     if result.return_code:
         raise RuntimeError(f"Controlled Science reset failed: {result.stdout!r} {result.stderr!r}.")

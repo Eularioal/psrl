@@ -24,14 +24,15 @@ async def test_real_training_adapter_restores_only_its_matching_checkpoint(tmp_p
     folder = tmp_path / "episodes" / task["id"]
     (folder / "artifact").mkdir(parents=True)
     service = ScienceCommandService(
-        {"output": str(tmp_path), "python": "python", "protocol_digest": "frozen", "gpu_wait_timeout_s": 10}
+        {"output": str(tmp_path), "python": "python", "protocol_digest": "frozen", "gpu_wait_timeout_s": 10,
+         "benchmarks": [task["benchmark"]]}
     )
     service._setup = AsyncMock()
     service.pool = SimpleNamespace(snapshot=lambda: {"idle": 1})
     environment = SimpleNamespace(
         exec=AsyncMock(return_value=SimpleNamespace(return_code=0)),
         _gpu_container_id=AsyncMock(return_value="container-a"),
-        last_gpu_command={"capacity_released": True},
+        last_gpu_command={"capacity_released": True, "reservation_mode": "command", "gpu_indices": [5], "unit_id": "gpu-5"},
     )
     calls = []
 
@@ -44,7 +45,7 @@ async def test_real_training_adapter_restores_only_its_matching_checkpoint(tmp_p
         )
 
     environment.exec_gpu = execute
-    owner = SimpleNamespace(environment=environment, handle=SimpleNamespace(lease=SimpleNamespace(unit_id="gpu-5")))
+    owner = SimpleNamespace(environment=environment, handle=SimpleNamespace(lease=SimpleNamespace(unit_id="gpu-4")))
 
     async def run(key, operation, **kwargs):
         assert key == task["id"]
