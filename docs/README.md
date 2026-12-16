@@ -532,7 +532,7 @@
 **`tools/codex/session-management`**
 
 - [Codex 终端与历史恢复](tools/codex/session-management/README.md)（目录导航）
-- [01 · Codex会话：恢复命名与历史回看](tools/codex/session-management/01-Codex会话_恢复命名与历史回看.md)，含 [Fork 与多会话上下文汇总](tools/codex/session-management/01-Codex会话_恢复命名与历史回看.md#fork-与多会话上下文汇总)
+- [01 · Codex会话：恢复命名与历史回看](tools/codex/session-management/01-Codex会话_恢复命名与历史回看.md)，含 [Fork 与多会话上下文汇总](tools/codex/session-management/01-Codex会话_恢复命名与历史回看.md#fork-与多会话上下文汇总)、[/goal 持续目标与结束条件](tools/codex/session-management/01-Codex会话_恢复命名与历史回看.md#持续目标与结束条件)
 - [02 · Codex终端：滚动与Tmux排查](tools/codex/session-management/02-Codex终端_滚动与Tmux排查.md)
 - [03 · Codex故障：会话数据库与SIGBUS排查](tools/codex/session-management/03-Codex故障_会话数据库与SIGBUS排查.md)，含[code 26、名称与老会话修复](tools/codex/session-management/03-Codex故障_会话数据库与SIGBUS排查.md#再次出现-code-26状态库正常时只重建历史)、[索引重置与历史页损坏](tools/codex/session-management/03-Codex故障_会话数据库与SIGBUS排查.md#状态索引重置与历史页损坏)
 
